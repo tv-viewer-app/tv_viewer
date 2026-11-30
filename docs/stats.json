@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T14:48:15.952257+00:00",
-  "total_channels": 24816,
+  "updated_at": "2026-11-30T17:53:45.202334+00:00",
+  "total_channels": 24838,
   "countries": 67,
   "categories": 47,
   "top_countries": [
@@ -88,11 +88,11 @@
   "top_categories": [
     {
       "name": "Education",
-      "count": 368
+      "count": 367
     },
     {
       "name": "Documentary",
-      "count": 218
+      "count": 219
     },
     {
       "name": "Culture",
