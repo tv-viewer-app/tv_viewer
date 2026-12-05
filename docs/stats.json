@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T06:36:56.122284+00:00",
-  "total_channels": 24852,
+  "updated_at": "2026-12-05T14:56:38.340581+00:00",
+  "total_channels": 24888,
   "countries": 67,
   "categories": 47,
   "top_countries": [
@@ -10,7 +10,7 @@
     },
     {
       "name": "France",
-      "count": 115
+      "count": 112
     },
     {
       "name": "Brazil",
@@ -88,7 +88,7 @@
   "top_categories": [
     {
       "name": "Education",
-      "count": 367
+      "count": 358
     },
     {
       "name": "Documentary",
@@ -139,12 +139,12 @@
       "count": 12
     },
     {
-      "name": "Azerbaijan",
-      "count": 10
+      "name": "Croatia",
+      "count": 11
     },
     {
-      "name": "Belarus",
-      "count": 8
+      "name": "Azerbaijan",
+      "count": 10
     }
   ]
 }
