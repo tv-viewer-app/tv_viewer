@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../l10n/l10n.dart';
 import '../config/app_distribution.dart';
 import '../services/analytics_service.dart';
 import '../utils/prefs_lock.dart';
@@ -52,9 +54,9 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
         children: [
           Icon(Icons.tv, color: Theme.of(context).colorScheme.primary),
           const SizedBox(width: 8),
-          const Expanded(
+          Expanded(
             child: Text(
-              'Welcome to TV Viewer',
+              context.l10n.welcome,
               style: TextStyle(fontSize: 18),
             ),
           ),
@@ -81,7 +83,7 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
                       Icon(Icons.warning_amber, size: 18, color: Colors.orange.shade700),
                       const SizedBox(width: 6),
                       Text(
-                        'Content Notice',
+                        context.l10n.contentNotice,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.orange.shade700,
@@ -90,9 +92,8 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'This app streams publicly available IPTV channels. '
-                    'Some content may be intended for mature audiences.',
+                  Text(
+                    context.l10n.contentNoticeDescription,
                     style: TextStyle(fontSize: 13),
                   ),
                 ],
@@ -105,12 +106,12 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
               CheckboxListTile(
                 value: _ageConfirmed,
                 onChanged: (v) => setState(() => _ageConfirmed = v ?? false),
-                title: const Text(
-                  'I confirm I am 18 years or older',
+                title: Text(
+                  context.l10n.confirmAdult,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
-                subtitle: const Text(
-                  'Required to use this app',
+                subtitle: Text(
+                  context.l10n.requiredToUseApp,
                   style: TextStyle(fontSize: 12),
                 ),
                 controlAffinity: ListTileControlAffinity.leading,
@@ -124,13 +125,12 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
             CheckboxListTile(
               value: _analyticsOptIn,
               onChanged: (v) => setState(() => _analyticsOptIn = v ?? false),
-              title: const Text(
-                'Help improve TV Viewer',
+              title: Text(
+                context.l10n.helpImproveApp,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
-              subtitle: const Text(
-                'Share usage, channel names and URL hashes, and error reports. '
-                'Hashes can match known streams. You can change this in Settings.',
+              subtitle: Text(
+                context.l10n.consentAnalyticsDescription,
                 style: TextStyle(fontSize: 12),
               ),
               controlAffinity: ListTileControlAffinity.leading,
@@ -149,8 +149,8 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
                 );
               },
               icon: const Icon(Icons.privacy_tip, size: 16),
-              label: const Text(
-                'Privacy Policy',
+              label: Text(
+                context.l10n.privacyPolicy,
                 style: TextStyle(fontSize: 12),
               ),
               style: TextButton.styleFrom(
@@ -163,11 +163,11 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Exit'),
+          child: Text(context.l10n.exit),
         ),
         FilledButton(
           onPressed: _ageConfirmed ? () => _accept(context) : null,
-          child: const Text('Continue'),
+          child: Text(context.l10n.continueAction),
         ),
       ],
     );

@@ -1,8 +1,11 @@
 import 'dart:io';
 import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
+
+import '../l10n/l10n.dart';
 
 /// Error codes for categorizing different types of errors
 class ErrorCode {
@@ -43,20 +46,26 @@ class ErrorCode {
 /// Application-specific error class with user-friendly messages and recovery suggestions
 class AppError implements Exception {
   final String code;
-  final String userMessage;
+  final LocalizedMessage _userMessage;
   final String technicalDetails;
-  final String recoverySuggestion;
+  final LocalizedMessage _recoverySuggestion;
   final Exception? originalException;
   final StackTrace? stackTrace;
   
   AppError({
     required this.code,
-    required this.userMessage,
+    required LocalizedMessage userMessage,
     required this.technicalDetails,
-    required this.recoverySuggestion,
+    required LocalizedMessage recoverySuggestion,
     this.originalException,
     this.stackTrace,
-  });
+  }) : _userMessage = userMessage,
+       _recoverySuggestion = recoverySuggestion;
+
+  String get userMessage => _userMessage(englishLocalizations);
+  String get recoverySuggestion => _recoverySuggestion(englishLocalizations);
+  String localizedUserMessage(AppLocalizations l10n) => _userMessage(l10n);
+  String localizedRecoverySuggestion(AppLocalizations l10n) => _recoverySuggestion(l10n);
   
   @override
   String toString() {
@@ -126,9 +135,9 @@ class ErrorHandler {
     // Generic error
     return AppError(
       code: ErrorCode.unknown,
-      userMessage: 'An unexpected error occurred',
+      userMessage: (l10n) => l10n.unexpectedError,
       technicalDetails: error.toString(),
-      recoverySuggestion: 'Please try again. If the problem persists, restart the app.',
+      recoverySuggestion: (l10n) => l10n.unexpectedErrorRecovery,
       originalException: error is Exception ? error : null,
       stackTrace: stackTrace,
     );
@@ -137,26 +146,23 @@ class ErrorHandler {
   /// Handle SocketException (no internet, connection refused, etc.)
   static AppError _handleSocketException(SocketException error, StackTrace? stackTrace) {
     String code;
-    String userMessage;
-    String recoverySuggestion;
+    LocalizedMessage userMessage;
+    LocalizedMessage recoverySuggestion;
     
     if (error.osError?.errorCode == 7 || error.osError?.errorCode == 8) {
       // No address associated with hostname / nodename nor servname provided
       code = ErrorCode.noInternet;
-      userMessage = 'No internet connection detected';
-      recoverySuggestion = 'Check your WiFi or mobile data connection and try again.';
+      userMessage = (l10n) => l10n.noInternetDetected;
+      recoverySuggestion = (l10n) => l10n.wifiRecovery;
     } else if (error.osError?.errorCode == 111 || error.osError?.errorCode == 61) {
       // Connection refused
       code = ErrorCode.connectionRefused;
-      userMessage = 'Cannot connect to the server';
-      recoverySuggestion = 'The server may be down. Try again later or contact support.';
+      userMessage = (l10n) => l10n.cannotConnectServer;
+      recoverySuggestion = (l10n) => l10n.serverDownRecovery;
     } else {
       code = ErrorCode.noInternet;
-      userMessage = 'Network connection problem';
-      recoverySuggestion = 'Check your internet connection:\n'
-          '• Verify WiFi or mobile data is enabled\n'
-          '• Try restarting your router\n'
-          '• Check if other apps can connect';
+      userMessage = (l10n) => l10n.networkProblem;
+      recoverySuggestion = (l10n) => l10n.networkProblemRecovery;
     }
     
     return AppError(
@@ -173,12 +179,9 @@ class ErrorHandler {
   static AppError _handleTimeoutException(TimeoutException error, StackTrace? stackTrace) {
     return AppError(
       code: ErrorCode.timeout,
-      userMessage: 'Connection timed out',
+      userMessage: (l10n) => l10n.connectionTimedOut,
       technicalDetails: 'TimeoutException: ${error.message}',
-      recoverySuggestion: 'The server is taking too long to respond:\n'
-          '• Check your internet speed\n'
-          '• Try again in a moment\n'
-          '• The server may be overloaded',
+      recoverySuggestion: (l10n) => l10n.timeoutRecovery,
       originalException: error,
       stackTrace: stackTrace,
     );
@@ -188,9 +191,9 @@ class ErrorHandler {
   static AppError _handleClientException(http.ClientException error, StackTrace? stackTrace) {
     return AppError(
       code: ErrorCode.serverError,
-      userMessage: 'Failed to communicate with server',
+      userMessage: (l10n) => l10n.serverCommunicationFailed,
       technicalDetails: 'ClientException: ${error.message}',
-      recoverySuggestion: 'Check your internet connection and try again.',
+      recoverySuggestion: (l10n) => l10n.internetRetryRecovery,
       originalException: error,
       stackTrace: stackTrace,
     );
@@ -200,9 +203,9 @@ class ErrorHandler {
   static AppError _handleHttpException(HttpException error, StackTrace? stackTrace) {
     return AppError(
       code: ErrorCode.serverError,
-      userMessage: 'Server communication error',
+      userMessage: (l10n) => l10n.serverCommunicationError,
       technicalDetails: 'HttpException: ${error.message}',
-      recoverySuggestion: 'The server encountered an issue. Try again later.',
+      recoverySuggestion: (l10n) => l10n.serverIssueRecovery,
       originalException: error,
       stackTrace: stackTrace,
     );
@@ -212,11 +215,9 @@ class ErrorHandler {
   static AppError _handleFormatException(FormatException error, StackTrace? stackTrace) {
     return AppError(
       code: ErrorCode.m3uInvalid,
-      userMessage: 'Invalid data format',
+      userMessage: (l10n) => l10n.invalidDataFormat,
       technicalDetails: 'FormatException: ${error.message}',
-      recoverySuggestion: 'The playlist or stream format is not supported:\n'
-          '• Verify the M3U URL is correct\n'
-          '• Try a different playlist source',
+      recoverySuggestion: (l10n) => l10n.dataFormatRecovery,
       originalException: error,
       stackTrace: stackTrace,
     );
@@ -226,12 +227,9 @@ class ErrorHandler {
   static AppError _handleFileSystemException(FileSystemException error, StackTrace? stackTrace) {
     return AppError(
       code: ErrorCode.storageFailed,
-      userMessage: 'Storage access failed',
+      userMessage: (l10n) => l10n.storageAccessFailed,
       technicalDetails: 'FileSystemException: ${error.message}',
-      recoverySuggestion: 'Cannot access device storage:\n'
-          '• Check available storage space\n'
-          '• Verify app permissions\n'
-          '• Try clearing app cache',
+      recoverySuggestion: (l10n) => l10n.storageAccessRecovery,
       originalException: error,
       stackTrace: stackTrace,
     );
@@ -243,31 +241,23 @@ class ErrorHandler {
     StackTrace? stackTrace,
   ) {
     String code;
-    String userMessage;
-    String recoverySuggestion;
+    LocalizedMessage userMessage;
+    LocalizedMessage recoverySuggestion;
     
     final errorMessage = error.toString().toLowerCase();
     
     if (errorMessage.contains('format') || errorMessage.contains('codec')) {
       code = ErrorCode.streamCodecError;
-      userMessage = 'Stream format not supported';
-      recoverySuggestion = 'This video format cannot be played:\n'
-          '• Try a different stream\n'
-          '• The codec may not be supported on your device';
+      userMessage = (l10n) => l10n.unsupportedStreamFormat;
+      recoverySuggestion = (l10n) => l10n.codecRecovery;
     } else if (errorMessage.contains('network') || errorMessage.contains('source')) {
       code = ErrorCode.streamNotAvailable;
-      userMessage = 'Stream is not available';
-      recoverySuggestion = 'Cannot load the stream:\n'
-          '• The stream may be offline\n'
-          '• Try another channel\n'
-          '• Check your internet connection';
+      userMessage = (l10n) => l10n.streamUnavailable;
+      recoverySuggestion = (l10n) => l10n.streamUnavailableRecovery;
     } else {
       code = ErrorCode.streamPlaybackError;
-      userMessage = 'Playback error occurred';
-      recoverySuggestion = 'The stream cannot be played:\n'
-          '• Try restarting playback\n'
-          '• Select a different stream\n'
-          '• Check if the stream is still active';
+      userMessage = (l10n) => l10n.playbackErrorOccurred;
+      recoverySuggestion = (l10n) => l10n.playbackRecovery;
     }
     
     return AppError(
@@ -283,48 +273,42 @@ class ErrorHandler {
   /// Handle HTTP status code errors
   static AppError handleHttpStatusCode(int statusCode, String url) {
     String code;
-    String userMessage;
-    String recoverySuggestion;
+    LocalizedMessage userMessage;
+    LocalizedMessage recoverySuggestion;
     
     switch (statusCode) {
       case 400:
         code = ErrorCode.invalidInput;
-        userMessage = 'Invalid request';
-        recoverySuggestion = 'The request format is incorrect. Please verify the URL.';
+        userMessage = (l10n) => l10n.invalidRequest;
+        recoverySuggestion = (l10n) => l10n.invalidRequestRecovery;
         break;
       case 401:
         code = ErrorCode.unauthorized;
-        userMessage = 'Authentication required';
-        recoverySuggestion = 'This content requires authentication:\n'
-            '• Check if credentials are needed\n'
-            '• Verify the URL is correct';
+        userMessage = (l10n) => l10n.authenticationRequired;
+        recoverySuggestion = (l10n) => l10n.authenticationRecovery;
         break;
       case 403:
         code = ErrorCode.forbidden;
-        userMessage = 'Access denied';
-        recoverySuggestion = 'You do not have permission to access this content.';
+        userMessage = (l10n) => l10n.accessDenied;
+        recoverySuggestion = (l10n) => l10n.accessDeniedRecovery;
         break;
       case 404:
         code = ErrorCode.notFound;
-        userMessage = 'Content not found';
-        recoverySuggestion = 'The requested content does not exist:\n'
-            '• Verify the URL is correct\n'
-            '• The content may have been removed';
+        userMessage = (l10n) => l10n.contentNotFound;
+        recoverySuggestion = (l10n) => l10n.contentNotFoundRecovery;
         break;
       case 500:
       case 502:
       case 503:
       case 504:
         code = ErrorCode.serverError;
-        userMessage = 'Server error';
-        recoverySuggestion = 'The server is experiencing issues:\n'
-            '• Try again in a few minutes\n'
-            '• The server may be under maintenance';
+        userMessage = (l10n) => l10n.serverError;
+        recoverySuggestion = (l10n) => l10n.serverErrorRecovery;
         break;
       default:
         code = ErrorCode.serverError;
-        userMessage = 'Server returned error $statusCode';
-        recoverySuggestion = 'An unexpected server error occurred. Try again later.';
+        userMessage = (l10n) => l10n.serverStatusError(statusCode);
+        recoverySuggestion = (l10n) => l10n.serverUnexpectedRecovery;
     }
     
     return AppError(
@@ -338,43 +322,34 @@ class ErrorHandler {
   /// Create custom M3U error
   static AppError m3uError(String type, String details) {
     String code;
-    String userMessage;
-    String recoverySuggestion;
+    LocalizedMessage userMessage;
+    LocalizedMessage recoverySuggestion;
     
     switch (type) {
       case 'empty':
         code = ErrorCode.m3uEmpty;
-        userMessage = 'Playlist is empty';
-        recoverySuggestion = 'The M3U playlist contains no channels:\n'
-            '• Verify the playlist URL\n'
-            '• Try a different playlist';
+        userMessage = (l10n) => l10n.playlistEmpty;
+        recoverySuggestion = (l10n) => l10n.playlistEmptyRecovery;
         break;
       case 'invalid':
         code = ErrorCode.m3uInvalid;
-        userMessage = 'Invalid playlist format';
-        recoverySuggestion = 'The playlist format is not valid:\n'
-            '• Ensure it is a valid M3U file\n'
-            '• Check the file encoding\n'
-            '• Try downloading it to verify content';
+        userMessage = (l10n) => l10n.invalidPlaylistFormat;
+        recoverySuggestion = (l10n) => l10n.playlistFormatRecovery;
         break;
       case 'parse':
         code = ErrorCode.m3uParseFailed;
-        userMessage = 'Failed to parse playlist';
-        recoverySuggestion = 'Cannot read the playlist:\n'
-            '• The file may be corrupted\n'
-            '• Try a different source';
+        userMessage = (l10n) => l10n.playlistParseFailed;
+        recoverySuggestion = (l10n) => l10n.playlistParseRecovery;
         break;
       case 'no_channels':
         code = ErrorCode.m3uNoChannels;
-        userMessage = 'No valid channels found';
-        recoverySuggestion = 'No playable channels in the playlist:\n'
-            '• All channels may be offline\n'
-            '• Try a different playlist';
+        userMessage = (l10n) => l10n.noValidChannels;
+        recoverySuggestion = (l10n) => l10n.noValidChannelsRecovery;
         break;
       default:
         code = ErrorCode.m3uParseFailed;
-        userMessage = 'Playlist error';
-        recoverySuggestion = 'Cannot process the playlist. Try again.';
+        userMessage = (l10n) => l10n.playlistError;
+        recoverySuggestion = (l10n) => l10n.playlistRecovery;
     }
     
     return AppError(
@@ -388,43 +363,34 @@ class ErrorHandler {
   /// Create custom stream error
   static AppError streamError(String type, String details) {
     String code;
-    String userMessage;
-    String recoverySuggestion;
+    LocalizedMessage userMessage;
+    LocalizedMessage recoverySuggestion;
     
     switch (type) {
       case 'not_available':
         code = ErrorCode.streamNotAvailable;
-        userMessage = 'Stream is not available';
-        recoverySuggestion = 'This stream cannot be accessed:\n'
-            '• The channel may be offline\n'
-            '• Try another channel';
+        userMessage = (l10n) => l10n.streamUnavailable;
+        recoverySuggestion = (l10n) => l10n.streamAccessRecovery;
         break;
       case 'timeout':
         code = ErrorCode.streamTimeout;
-        userMessage = 'Stream loading timed out';
-        recoverySuggestion = 'The stream took too long to load:\n'
-            '• Check your internet speed\n'
-            '• The stream server may be slow\n'
-            '• Try again later';
+        userMessage = (l10n) => l10n.streamLoadTimeout;
+        recoverySuggestion = (l10n) => l10n.streamTimeoutRecovery;
         break;
       case 'format':
         code = ErrorCode.streamFormatUnsupported;
-        userMessage = 'Stream format not supported';
-        recoverySuggestion = 'This stream format cannot be played on your device:\n'
-            '• Try a different channel\n'
-            '• The codec may not be supported';
+        userMessage = (l10n) => l10n.unsupportedStreamFormat;
+        recoverySuggestion = (l10n) => l10n.streamFormatRecovery;
         break;
       case 'init_failed':
         code = ErrorCode.streamInitFailed;
-        userMessage = 'Failed to initialize stream';
-        recoverySuggestion = 'Cannot start the stream:\n'
-            '• Try restarting playback\n'
-            '• Select a different stream';
+        userMessage = (l10n) => l10n.streamInitFailed;
+        recoverySuggestion = (l10n) => l10n.streamInitRecovery;
         break;
       default:
         code = ErrorCode.streamPlaybackError;
-        userMessage = 'Stream playback error';
-        recoverySuggestion = 'Cannot play the stream. Try another channel.';
+        userMessage = (l10n) => l10n.streamPlaybackError;
+        recoverySuggestion = (l10n) => l10n.streamPlaybackRecovery;
     }
     
     return AppError(
@@ -439,12 +405,9 @@ class ErrorHandler {
   static AppError storageError(String operation, String details) {
     return AppError(
       code: ErrorCode.storageFailed,
-      userMessage: 'Storage operation failed',
+      userMessage: (l10n) => l10n.storageOperationFailed,
       technicalDetails: '$operation: $details',
-      recoverySuggestion: 'Cannot access storage:\n'
-          '• Check available storage space\n'
-          '• Verify app permissions\n'
-          '• Try clearing cache in settings',
+      recoverySuggestion: (l10n) => l10n.storageOperationRecovery,
     );
   }
 }

@@ -1,6 +1,9 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../l10n/l10n.dart';
 import '../data/channel_descriptions.dart';
 import '../models/channel.dart';
 import '../models/epg_info.dart';
@@ -65,7 +68,7 @@ class ChannelTile extends StatelessWidget {
                     : null;
         final reliabilityTooltip = reliability == null
             ? null
-            : 'Reliability ${(reliability * 100).toStringAsFixed(0)}%';
+            : context.l10n.reliability(NumberFormat.percentPattern(context.l10n.localeName).format(reliability));
 
         return Dismissible(
           key: ValueKey('dismiss_${channel.url}'),
@@ -78,10 +81,10 @@ class ChannelTile extends StatelessWidget {
             alignment: Alignment.centerRight,
             padding: const EdgeInsets.only(right: 20),
             color: Colors.red.shade700,
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Report Broken', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                Text(context.l10n.reportBroken, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 SizedBox(width: 8),
                 Icon(Icons.report_problem, color: Colors.white),
               ],
@@ -157,7 +160,7 @@ class ChannelTile extends StatelessWidget {
           ),
         if (currentProgram != null)
           Text(
-            '▶ ${currentProgram.programTitle}',
+            '▶ ${currentProgram.localizedTitle(context.l10n)}',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Colors.green.shade700,
                   fontSize: 11,
@@ -206,7 +209,7 @@ class ChannelTile extends StatelessWidget {
             return InkWell(
               onTap: () => _showInfoSnackBar(
                 ctx,
-                description ?? '${channel.name} — no additional information available.',
+                description ?? context.l10n.noChannelDescription((channel.name).toString()),
               ),
               borderRadius: BorderRadius.circular(12),
               child: Padding(
@@ -286,13 +289,13 @@ class ChannelTile extends StatelessWidget {
         offset.dy + size.height,
       ),
       items: [
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'misclassified',
           child: Row(
             children: [
               Icon(Icons.label_off, color: Colors.orange, size: 20),
               SizedBox(width: 8),
-              Text('Wrong Info 🏷️'),
+              Text(context.l10n.wrongInfo),
             ],
           ),
         ),
@@ -321,7 +324,7 @@ class ChannelTile extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text('Channel reported as broken. Thanks! 🙏'),
+          content: Text(context.l10n.brokenReportThanks),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -343,17 +346,17 @@ class ChannelTile extends StatelessWidget {
         return StatefulBuilder(
           builder: (ctx, setDialogState) {
             final currentValue = selectedField == 'Country'
-                ? (channel.country ?? 'Unknown')
+                ? (channel.country ?? context.l10n.unknown)
                 : selectedField == 'Category'
-                    ? (channel.category ?? 'Unknown')
+                    ? (channel.category ?? context.l10n.unknown)
                     : selectedField == 'Name'
                         ? channel.name
                         : selectedField == 'Language'
-                            ? (channel.language ?? 'Unknown')
+                            ? (channel.language ?? context.l10n.unknown)
                             : '';
 
             return AlertDialog(
-              title: const Text('Report Wrong Info'),
+              title: Text(context.l10n.reportWrongInfo),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -364,13 +367,13 @@ class ChannelTile extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                     const SizedBox(height: 16),
-                    const Text('What\'s wrong?', style: TextStyle(fontWeight: FontWeight.w500)),
+                    Text(context.l10n.whatsWrong, style: TextStyle(fontWeight: FontWeight.w500)),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
                       runSpacing: 4,
                       children: fields.map((f) => ChoiceChip(
-                        label: Text(f),
+                        label: Text(reportFieldLabel(context.l10n, f)),
                         selected: selectedField == f,
                         onSelected: (_) => setDialogState(() => selectedField = f),
                       )).toList(),
@@ -378,7 +381,7 @@ class ChannelTile extends StatelessWidget {
                     if (currentValue.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Text(
-                        'Current: $currentValue',
+                        context.l10n.currentValue((currentValue).toString()),
                         style: TextStyle(color: Colors.grey.shade400, fontSize: 13),
                       ),
                     ],
@@ -386,12 +389,12 @@ class ChannelTile extends StatelessWidget {
                     TextField(
                       controller: correctionController,
                       decoration: InputDecoration(
-                        labelText: 'Correct value (optional)',
+                        labelText: context.l10n.correctValueOptional,
                         hintText: selectedField == 'Country'
-                            ? 'e.g. United States'
+                            ? context.l10n.countryExample
                             : selectedField == 'Category'
-                                ? 'e.g. Sports'
-                                : 'Leave blank for "doesn\'t belong"',
+                                ? context.l10n.categoryExample
+                                : context.l10n.leaveBlankCorrection,
                         border: const OutlineInputBorder(),
                       ),
                     ),
@@ -401,7 +404,7 @@ class ChannelTile extends StatelessWidget {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 FilledButton.icon(
                   onPressed: () {
@@ -413,7 +416,7 @@ class ChannelTile extends StatelessWidget {
                     );
                   },
                   icon: const Icon(Icons.send, size: 18),
-                  label: const Text('Submit'),
+                  label: Text(context.l10n.submit),
                 ),
               ],
             );
@@ -430,31 +433,24 @@ class ChannelTile extends StatelessWidget {
     String correction,
   ) {
     final currentValue = field == 'Country'
-        ? (channel.country ?? 'Unknown')
+        ? (channel.country ?? context.l10n.unknown)
         : field == 'Category'
-            ? (channel.category ?? 'Unknown')
+            ? (channel.category ?? context.l10n.unknown)
             : field == 'Name'
                 ? channel.name
                 : field == 'Language'
-                    ? (channel.language ?? 'Unknown')
-                    : 'N/A';
+                    ? (channel.language ?? context.l10n.unknown)
+                    : context.l10n.notApplicable;
 
     final correctionText = correction.isEmpty
-        ? "doesn't belong to this $field"
+        ? context.l10n.doesNotBelong(reportFieldLabel(context.l10n, field))
         : correction;
 
     final title = Uri.encodeComponent(
-      '[Channel] ${channel.name} — wrong $field',
+      context.l10n.channelIssueTitle((channel.name).toString(), reportFieldLabel(context.l10n, field)),
     );
     final body = Uri.encodeComponent(
-      '### Issue type\n\nChannel name or category is wrong\n\n'
-      '### Channel name\n\n${channel.name}\n\n'
-      '### Country / Region\n\n${channel.country ?? "Unknown"}\n\n'
-      '### Additional details\n\n'
-      '**Field:** $field\n'
-      '**Current value:** $currentValue\n'
-      '**Suggested correction:** $correctionText\n\n'
-      '_Reported from TV Viewer app_',
+      context.l10n.channelIssueBody((channel.name).toString(), (channel.country ?? context.l10n.unknown).toString(), reportFieldLabel(context.l10n, field), (currentValue).toString(), (correctionText).toString()),
     );
 
     final url = Uri.parse(
@@ -467,7 +463,7 @@ class ChannelTile extends StatelessWidget {
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: const Text('Opening GitHub to submit report... 📝'),
+            content: Text(context.l10n.openingGithubReport),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -481,7 +477,7 @@ class ChannelTile extends StatelessWidget {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: const Text('Could not open browser. Report at github.com/tv-viewer-app/tv_viewer'),
+              content: Text(context.l10n.browserReportFailed),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -509,7 +505,7 @@ class ChannelTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
           action: SnackBarAction(
-            label: 'OK',
+            label: context.l10n.ok,
             onPressed: () {},
           ),
         ),
@@ -576,7 +572,7 @@ class ChannelTile extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Program Guide',
+                context.l10n.programGuide,
                 style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                       color: Colors.grey,
                     ),
@@ -586,7 +582,7 @@ class ChannelTile extends StatelessWidget {
 
               // "Now" section
               _EpgProgramRow(
-                label: 'Now',
+                label: context.l10n.now,
                 labelColor: Colors.green,
                 program: current,
                 showProgress: true,
@@ -596,7 +592,7 @@ class ChannelTile extends StatelessWidget {
 
               // "Next" section
               _EpgProgramRow(
-                label: 'Next',
+                label: context.l10n.next,
                 labelColor: Colors.blue,
                 program: next,
                 showProgress: false,
@@ -605,7 +601,7 @@ class ChannelTile extends StatelessWidget {
               if (current == null && next == null) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'No schedule available for this channel.',
+                  context.l10n.noSchedule,
                   style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                         color: Colors.grey,
                         fontStyle: FontStyle.italic,
@@ -643,7 +639,7 @@ class _EpgProgramRow extends StatelessWidget {
           _buildLabel(context),
           const SizedBox(width: 12),
           Text(
-            'No data available',
+            context.l10n.noData,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Colors.grey,
                   fontStyle: FontStyle.italic,
@@ -666,7 +662,7 @@ class _EpgProgramRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    program!.programTitle,
+                    program!.localizedTitle(context.l10n),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
@@ -680,11 +676,11 @@ class _EpgProgramRow extends StatelessWidget {
                           color: Colors.grey.shade600,
                         ),
                   ),
-                  if (program!.description != null &&
-                      program!.description!.isNotEmpty) ...[
+                  if (program!.localizedDescription(context.l10n) != null &&
+                      program!.localizedDescription(context.l10n)!.isNotEmpty) ...[
                     const SizedBox(height: 2),
                     Text(
-                      program!.description!,
+                      program!.localizedDescription(context.l10n)!,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: Colors.grey,
                             fontSize: 11,
@@ -705,8 +701,8 @@ class _EpgProgramRow extends StatelessWidget {
               ),
               child: Text(
                 showProgress && program!.isCurrentlyAiring
-                    ? '${program!.remainingMinutes}m left'
-                    : program!.duration,
+                    ? context.l10n.minutesLeftShort(program!.remainingMinutes)
+                    : program!.localizedDuration(context.l10n),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: labelColor,
                       fontWeight: FontWeight.w500,

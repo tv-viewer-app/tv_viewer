@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:tv_viewer/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
+import '../l10n/l10n.dart';
 import '../config/app_distribution.dart';
 import '../providers/channel_provider.dart';
 import '../models/channel.dart';
@@ -150,12 +151,12 @@ class _HomeScreenState extends State<HomeScreen> {
     switch (tooltipId) {
       case 'scan_button':
         targetKey = _scanButtonKey;
-        message = 'Tap to check which channels are working';
+        message = context.l10n.scanTooltip;
         position = ArrowPosition.top;
         break;
       case 'filter_area':
         targetKey = _filterAreaKey;
-        message = 'Filter by category, country, or type';
+        message = context.l10n.filterTooltip;
         position = ArrowPosition.top;
         break;
       case 'favorite_button':
@@ -536,12 +537,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildErrorBanner() {
     return Consumer<ChannelProvider>(
       builder: (context, provider, _) {
-        if (provider.errorMessage.isEmpty) {
+        if (provider.errorMessageFor(context.l10n).isEmpty) {
           return const SizedBox.shrink();
         }
         return MaterialBanner(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          content: Text(provider.errorMessage),
+          content: Text(provider.errorMessageFor(context.l10n)),
           leading: Icon(
             provider.isOffline ? Icons.wifi_off : Icons.error_outline,
             color: provider.isOffline ? Colors.orange : Colors.red,
@@ -715,14 +716,14 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         if (working.isNotEmpty)
           _buildHorizontalSection(
-            'Popular Now',
+            context.l10n.popularNow,
             working.take(15).toList(),
             onChannelTap: onChannelTap,
             compact: compact,
           ),
         if (sports.isNotEmpty)
           _buildHorizontalSection(
-            'Sports',
+            context.l10n.categorySports,
             sports,
             showAvailabilityWarning: _categoryHasAvailabilityWarning(channels, 'Sports'),
             onChannelTap: onChannelTap,
@@ -730,7 +731,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         if (movies.isNotEmpty)
           _buildHorizontalSection(
-            'Movies',
+            context.l10n.categoryMovies,
             movies,
             showAvailabilityWarning: _categoryHasAvailabilityWarning(channels, 'Movies'),
             onChannelTap: onChannelTap,
@@ -738,7 +739,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         if (news.isNotEmpty)
           _buildHorizontalSection(
-            'News',
+            context.l10n.categoryNews,
             news,
             showAvailabilityWarning: _categoryHasAvailabilityWarning(channels, 'News'),
             onChannelTap: onChannelTap,
@@ -775,7 +776,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(title, style: titleStyle),
                 if (showAvailabilityWarning)
                   Text(
-                    '(some channels may be unavailable)',
+                    context.l10n.availabilityWarning,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                       fontSize: compact ? 10 : 11,
@@ -861,7 +862,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  meta.isEmpty ? 'Working first' : meta,
+                  meta.isEmpty ? context.l10n.workingFirst : meta,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -903,14 +904,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Loading channels...',
+                  context.l10n.loadingChannels,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Please wait',
+                  context.l10n.pleaseWait,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                   ),
@@ -934,14 +935,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'No channels found',
+                    context.l10n.noChannelsFound,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Try adjusting your filters or refresh to load channels',
+                    context.l10n.adjustFiltersHint,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
                     ),
@@ -1210,7 +1211,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedMediaType,
                           items: provider.mediaTypes,
-                          hint: 'Type',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                          hint: context.l10n.mediaType,
                           icon: Icons.live_tv,
                           onChanged: (value) => provider.setMediaType(value!),
                         ),
@@ -1218,7 +1220,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedStatus,
                           items: provider.statusOptions,
-                          hint: 'Status',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                          hint: context.l10n.status,
                           icon: Icons.check_circle_outline,
                           onChanged: (value) => provider.setStatus(value!),
                         ),
@@ -1226,7 +1229,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedCategory,
                           items: provider.categories,
-                          hint: 'Category',
+                          hint: context.l10n.category,
                           icon: Icons.category,
                           onChanged: (value) => provider.setCategory(value!),
                         ),
@@ -1234,7 +1237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedCountry,
                           items: provider.countries,
-                          hint: 'Country',
+                          hint: context.l10n.country,
                           icon: Icons.flag,
                           onChanged: (value) => provider.setCountry(value!),
                         ),
@@ -1242,14 +1245,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedLanguage,
                           items: provider.languages,
-                          hint: 'Language',
+                          hint: context.l10n.language,
                           icon: Icons.language,
                           onChanged: (value) => provider.setLanguage(value!),
                         ),
                         const SizedBox(height: 12),
                         FilterChip(
                           label: Text(
-                            '★ Favorites (${provider.favoritesCount})',
+                            context.l10n.favoritesCount(provider.favoritesCount),
                             style: TextStyle(
                               fontSize: 12,
                               color: provider.showFavoritesOnly ? Colors.amber.shade900 : null,
@@ -1351,7 +1354,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  'Filters',
+                  context.l10n.filters,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -1368,7 +1371,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          'Active',
+                          context.l10n.active,
                           style: TextStyle(
                             fontSize: 10,
                             color: Theme.of(context).colorScheme.primary,
@@ -1436,7 +1439,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           color: Theme.of(context).colorScheme.primary),
                       const SizedBox(width: 4),
                       Text(
-                        'Recently Played (${_recentChannels.length})',
+                        context.l10n.recentlyPlayedCount(_recentChannels.length),
                         style: Theme.of(context).textTheme.labelMedium?.copyWith(
                               color: Theme.of(context).colorScheme.primary,
                               fontWeight: FontWeight.w600,
@@ -1587,14 +1590,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'Select a channel to play',
+                              context.l10n.selectChannelToPlay,
                               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Tap any channel from the list',
+                              context.l10n.tapChannelHint,
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
                               ),
@@ -1631,7 +1634,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  'Filters',
+                  context.l10n.filters,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -1648,7 +1651,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          'Active',
+                          context.l10n.active,
                           style: TextStyle(
                             fontSize: 10,
                             color: Theme.of(context).colorScheme.primary,
@@ -1707,7 +1710,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: Theme.of(context).colorScheme.primary),
                     const SizedBox(width: 6),
                     Text(
-                      'Recently Played',
+                      context.l10n.recentlyPlayed,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -1779,7 +1782,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedMediaType,
                   items: provider.mediaTypes,
-                  hint: 'Type',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                  hint: context.l10n.mediaType,
                   icon: Icons.live_tv,
                   onChanged: (value) => provider.setMediaType(value!),
                 ),
@@ -1790,7 +1794,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedStatus,
                   items: provider.statusOptions,
-                  hint: 'Status',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                  hint: context.l10n.status,
                   icon: Icons.check_circle_outline,
                   onChanged: (value) => provider.setStatus(value!),
                 ),
@@ -1802,7 +1807,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedCategory,
                   items: provider.categories,
-                  hint: 'Category',
+                  hint: context.l10n.category,
                   icon: Icons.category,
                   onChanged: (value) => provider.setCategory(value!),
                 ),
@@ -1814,7 +1819,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedCountry,
                   items: provider.countries,
-                  hint: 'Country',
+                  hint: context.l10n.country,
                   icon: Icons.flag,
                   onChanged: (value) => provider.setCountry(value!),
                 ),
@@ -1829,7 +1834,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedLanguage,
                   items: provider.languages,
-                  hint: 'Language',
+                  hint: context.l10n.language,
                   icon: Icons.language,
                   onChanged: (value) => provider.setLanguage(value!),
                 ),
@@ -1838,7 +1843,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // Favorites toggle button
               FilterChip(
                 label: Text(
-                  '★ Favorites (${provider.favoritesCount})',
+                  context.l10n.favoritesCount(provider.favoritesCount),
                   style: TextStyle(
                     fontSize: 12,
                     color: provider.showFavoritesOnly
@@ -1892,8 +1897,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _showParentalPinForChannel(Channel channel, [int? index]) async {
     final verified = await PinDialog.show(
       context,
-      title: 'Content Blocked',
-      subtitle: 'This channel is restricted by parental controls.\nEnter PIN to watch.',
+      title: context.l10n.contentBlocked,
+      subtitle: context.l10n.contentBlockedHint,
       onSubmit: (pin) async {
         return ParentalControlsService.instance.verifyPin(pin);
       },
@@ -1938,13 +1943,12 @@ class _HomeScreenState extends State<HomeScreen> {
       applicationVersion: version,
       applicationIcon: const Icon(Icons.tv, size: 48),
       children: [
-        const Text(
-          'A free IPTV streaming app that discovers and validates '
-          'publicly available TV streams from open repositories.',
+        Text(
+          context.l10n.appDescription,
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Built with Flutter for Android.',
+        Text(
+          context.l10n.builtWithFlutter,
           style: TextStyle(fontStyle: FontStyle.italic),
         ),
       ],
@@ -1964,16 +1968,16 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Sort Channels',
+                  context.l10n.sortChannels,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-              _buildSortOption(context, provider, 'Smart', SortField.smart, true),
-              _buildSortOption(context, provider, 'Name (A→Z)', SortField.name, true),
-              _buildSortOption(context, provider, 'Name (Z→A)', SortField.name, false),
-              _buildSortOption(context, provider, 'Recently Added', SortField.recent, true),
+              _buildSortOption(context, provider, context.l10n.sortSmart, SortField.smart, true),
+              _buildSortOption(context, provider, context.l10n.sortNameAscending, SortField.name, true),
+              _buildSortOption(context, provider, context.l10n.sortNameDescending, SortField.name, false),
+              _buildSortOption(context, provider, context.l10n.recentlyAdded, SortField.recent, true),
               const SizedBox(height: 8),
             ],
           ),

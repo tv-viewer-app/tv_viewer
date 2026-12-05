@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
+import 'package:package_info_plus/package_info_plus.dart' show PackageInfo;
+import 'package:share_plus/share_plus.dart';
+
+import '../utils/error_handler.dart';
+import '../l10n/l10n.dart';
 import '../providers/channel_provider.dart';
 import '../services/onboarding_service.dart';
 import '../services/feedback_service.dart';
 import '../services/parental_controls_service.dart';
-import 'package:package_info_plus/package_info_plus.dart' show PackageInfo;
 import '../utils/logger_service.dart';
-import 'package:share_plus/share_plus.dart';
 
 class HelpScreen extends StatefulWidget {
   const HelpScreen({super.key});
@@ -18,7 +21,8 @@ class HelpScreen extends StatefulWidget {
 }
 
 class _HelpScreenState extends State<HelpScreen> {
-  String _appVersion = 'Loading...';
+  LocalizedMessage _appVersionText = (l10n) => l10n.loading;
+  String get _appVersion => _appVersionText(context.l10n);
   bool _isLoadingLogs = false;
 
   @override
@@ -32,12 +36,12 @@ class _HelpScreenState extends State<HelpScreen> {
       final packageInfo = await PackageInfo.fromPlatform();
       if (!mounted) return;
       setState(() {
-        _appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
+        _appVersionText = (l10n) => '${packageInfo.version} (${packageInfo.buildNumber})';
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _appVersion = '2.6.1+31'; // Fallback to hardcoded version
+        _appVersionText = (l10n) => '2.6.1+31'; // Fallback to hardcoded version
       });
     }
   }
@@ -49,7 +53,7 @@ class _HelpScreenState extends State<HelpScreen> {
       pathSegments: ['tv-viewer-app', 'tv_viewer', 'issues', 'new'],
       queryParameters: {
         'template': 'bug_report.yml',
-        'title': 'Support Request (v$_appVersion)',
+        'title': context.l10n.supportRequest((_appVersion).toString()),
       },
     );
 
@@ -59,8 +63,8 @@ class _HelpScreenState extends State<HelpScreen> {
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Could not open GitHub Issues'),
+            SnackBar(
+              content: Text(context.l10n.githubOpenFailed),
               backgroundColor: Colors.red,
             ),
           );
@@ -69,8 +73,8 @@ class _HelpScreenState extends State<HelpScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Something went wrong. Please try again.'),
+          SnackBar(
+            content: Text(context.l10n.somethingWentWrong),
             backgroundColor: Colors.red,
           ),
         );
@@ -93,16 +97,16 @@ class _HelpScreenState extends State<HelpScreen> {
         // Share the log file
         await Share.shareXFiles(
           [XFile(exportedFile.path)],
-          subject: 'TV Viewer App Logs',
-          text: 'Exported logs from TV Viewer app',
+          subject: context.l10n.appLogsShareSubject,
+          text: context.l10n.appLogsShareText,
         );
         
         logger.info('Logs exported and shared successfully');
         
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Logs exported successfully'),
+            SnackBar(
+              content: Text(context.l10n.logsExported),
               backgroundColor: Colors.green,
             ),
           );
@@ -110,8 +114,8 @@ class _HelpScreenState extends State<HelpScreen> {
       } else if (mounted) {
         logger.warning('No logs available to export');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No logs available to export'),
+          SnackBar(
+            content: Text(context.l10n.noLogsToExport),
             backgroundColor: Colors.orange,
           ),
         );
@@ -122,7 +126,7 @@ class _HelpScreenState extends State<HelpScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to export logs: $e'),
+            content: Text(context.l10n.logsExportFailed(ErrorHandler.handle(e).localizedUserMessage(context.l10n))),
             backgroundColor: Colors.red,
           ),
         );
@@ -140,18 +144,18 @@ class _HelpScreenState extends State<HelpScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reset Onboarding'),
-        content: const Text(
-          'This will show the onboarding tooltips again on the home screen. Continue?',
+        title: Text(context.l10n.resetOnboarding),
+        content: Text(
+          context.l10n.resetOnboardingConfirm,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Reset'),
+            child: Text(context.l10n.reset),
           ),
         ],
       ),
@@ -161,8 +165,8 @@ class _HelpScreenState extends State<HelpScreen> {
       await OnboardingService.resetOnboarding();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Onboarding reset. Restart the app to see tooltips.'),
+          SnackBar(
+            content: Text(context.l10n.onboardingReset),
             duration: Duration(seconds: 3),
           ),
         );
@@ -174,7 +178,7 @@ class _HelpScreenState extends State<HelpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Help & Support'),
+        title: Text(context.l10n.helpSupport),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -185,104 +189,104 @@ class _HelpScreenState extends State<HelpScreen> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           children: [
           // FAQ Section
-          _buildSectionHeader('Frequently Asked Questions'),
+          _buildSectionHeader(context.l10n.faq),
           _buildFaqItem(
-            question: 'How do I add channels to the app?',
+            question: context.l10n.faqAddChannelsQuestion,
             answer:
-                'The app automatically loads channels from public IPTV sources. Tap the "Scan" button to check which channels are currently working.',
+                context.l10n.faqAddChannelsAnswer,
           ),
           _buildFaqItem(
-            question: 'Why are some channels not working?',
+            question: context.l10n.faqUnavailableQuestion,
             answer:
-                'IPTV streams can go offline due to various reasons: server maintenance, expired links, or geographic restrictions. Use the Scan feature to check stream availability.',
+                context.l10n.faqUnavailableAnswer,
           ),
           _buildFaqItem(
-            question: 'How do I save my favorite channels?',
+            question: context.l10n.faqFavoritesQuestion,
             answer:
-                'Tap the heart icon next to any channel to add it to your favorites. Access favorites by tapping the heart icon in the top bar.',
+                context.l10n.faqFavoritesAnswer,
           ),
           _buildFaqItem(
-            question: 'Can I use an external player?',
+            question: context.l10n.faqExternalQuestion,
             answer:
-                'Yes! Go to Settings and enable "Use External Player". The app supports VLC, MX Player, MPV, and Just Player.',
+                context.l10n.faqExternalAnswer,
           ),
           _buildFaqItem(
-            question: 'How do I filter channels?',
+            question: context.l10n.faqFilterQuestion,
             answer:
-                'Use the three dropdown filters at the top: Media Type (TV/Radio), Category (News, Sports, etc.), and Country. You can also use the search bar.',
+                context.l10n.faqFilterAnswer,
           ),
           _buildFaqItem(
-            question: 'Does the app support Picture-in-Picture (PiP)?',
+            question: context.l10n.faqPipQuestion,
             answer:
-                'Yes, on Android 8.0+ devices. While watching a channel, press the home button or tap the PiP icon to enable floating window mode.',
+                context.l10n.faqPipAnswer,
           ),
           _buildFaqItem(
-            question: 'Why does the app request network permissions?',
+            question: context.l10n.faqNetworkQuestion,
             answer:
-                'Network access is required to fetch channel lists and stream video content. No personal data is collected or transmitted.',
+                context.l10n.faqNetworkAnswer,
           ),
           _buildFaqItem(
-            question: 'Can I export the channel list?',
+            question: context.l10n.faqExportQuestion,
             answer:
-                'Yes, use the export function (three-dot menu on home screen) to save the channel list as an M3U file for use in other apps.',
+                context.l10n.faqExportAnswer,
           ),
           _buildFaqItem(
-            question: 'The video is buffering constantly. What can I do?',
+            question: context.l10n.faqBufferingQuestion,
             answer:
-                'Buffering is usually caused by slow internet or overloaded servers. Try:\n• Connecting to a faster network\n• Choosing a different channel\n• Using an external player with better buffering\n• Lowering video quality in settings',
+                context.l10n.faqBufferingAnswer,
           ),
           _buildFaqItem(
-            question: 'How do I report a bug or request a feature?',
+            question: context.l10n.faqReportQuestion,
             answer:
-                'Use the "Contact Support" option below to send an email. Please include app version, device model, and steps to reproduce the issue.',
+                context.l10n.faqReportAnswer,
           ),
 
           const SizedBox(height: 16),
 
           // Troubleshooting Section
-          _buildSectionHeader('Troubleshooting'),
+          _buildSectionHeader(context.l10n.troubleshooting),
           _buildTroubleshootingItem(
             icon: Icons.wifi_off,
-            title: 'No Internet Connection',
+            title: context.l10n.noInternetConnection,
             description:
-                'Check your WiFi or mobile data connection. The app requires internet to load channels and stream content.',
+                context.l10n.troubleshootNetwork,
           ),
           _buildTroubleshootingItem(
             icon: Icons.play_circle_outline,
-            title: 'Video Won\'t Play',
+            title: context.l10n.videoWontPlay,
             description:
-                'Try these steps:\n1. Check if the channel is marked as working (green checkmark)\n2. Run a scan to verify stream status\n3. Try playing in an external player\n4. Restart the app',
+                context.l10n.troubleshootPlayback,
           ),
           _buildTroubleshootingItem(
             icon: Icons.slow_motion_video,
-            title: 'Poor Video Quality',
+            title: context.l10n.poorVideoQuality,
             description:
-                'This depends on the source stream quality. Some channels only broadcast in SD. Check the channel subtitle for resolution info.',
+                context.l10n.troubleshootQuality,
           ),
           _buildTroubleshootingItem(
             icon: Icons.sync_problem,
-            title: 'Scan Taking Too Long',
+            title: context.l10n.scanTakingTooLong,
             description:
-                'Scanning 5000+ channels can take 5-10 minutes. The app checks streams in batches of 5. You can cancel anytime and work with partial results.',
+                context.l10n.troubleshootScan,
           ),
           _buildTroubleshootingItem(
             icon: Icons.error_outline,
-            title: 'App Crashes or Freezes',
+            title: context.l10n.appCrashes,
             description:
-                'Try:\n1. Clear app cache in device settings\n2. Update to the latest version\n3. Restart your device\n4. Contact support if issue persists',
+                context.l10n.troubleshootCrashes,
           ),
 
           const SizedBox(height: 16),
 
           // Support & Info Section
-          _buildSectionHeader('Support & Information'),
+          _buildSectionHeader(context.l10n.supportInformation),
           ListTile(
             leading: Icon(
               Icons.feedback_outlined,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: const Text('Send Feedback'),
-            subtitle: const Text('Share your thoughts and suggestions'),
+            title: Text(context.l10n.sendFeedback),
+            subtitle: Text(context.l10n.feedbackDescription),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => FeedbackService.showFeedbackDialog(context),
           ),
@@ -291,8 +295,8 @@ class _HelpScreenState extends State<HelpScreen> {
               Icons.star_outline,
               color: Colors.amber,
             ),
-            title: const Text('Rate App'),
-            subtitle: const Text('Rate us on the Play Store'),
+            title: Text(context.l10n.rateApp),
+            subtitle: Text(context.l10n.ratePlayStore),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => FeedbackService.openAppStore(),
           ),
@@ -301,8 +305,8 @@ class _HelpScreenState extends State<HelpScreen> {
               Icons.email_outlined,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: const Text('Contact Support'),
-            subtitle: const Text('Send us an email'),
+            title: Text(context.l10n.contactSupport),
+            subtitle: Text(context.l10n.emailSupport),
             trailing: const Icon(Icons.chevron_right),
             onTap: _launchEmail,
           ),
@@ -311,8 +315,8 @@ class _HelpScreenState extends State<HelpScreen> {
               Icons.file_download_outlined,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: const Text('Export Logs'),
-            subtitle: const Text('Share logs with support team'),
+            title: Text(context.l10n.exportLogs),
+            subtitle: Text(context.l10n.shareLogsSupport),
             trailing: _isLoadingLogs
                 ? const SizedBox(
                     width: 24,
@@ -327,8 +331,8 @@ class _HelpScreenState extends State<HelpScreen> {
               Icons.refresh,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: const Text('Reset Onboarding'),
-            subtitle: const Text('Show welcome tooltips again'),
+            title: Text(context.l10n.resetOnboarding),
+            subtitle: Text(context.l10n.showWelcomeTooltips),
             trailing: const Icon(Icons.chevron_right),
             onTap: _resetOnboarding,
           ),
@@ -337,14 +341,14 @@ class _HelpScreenState extends State<HelpScreen> {
               Icons.info_outlined,
               color: Theme.of(context).colorScheme.primary,
             ),
-            title: const Text('App Version'),
+            title: Text(context.l10n.appVersion),
             subtitle: Text(_appVersion),
           ),
 
           const SizedBox(height: 16),
 
           // Support the Developer Section
-          _buildSectionHeader('Support the Developer'),
+          _buildSectionHeader(context.l10n.supportDeveloper),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Card(
@@ -364,7 +368,7 @@ class _HelpScreenState extends State<HelpScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Love TV Viewer?\nBuy the developer a beer!',
+                      context.l10n.buyDeveloperBeer,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -386,8 +390,8 @@ class _HelpScreenState extends State<HelpScreen> {
                           } catch (e) {
                             if (mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Could not open the link'),
+                                SnackBar(
+                                  content: Text(context.l10n.linkOpenFailed),
                                 ),
                               );
                             }
@@ -406,7 +410,7 @@ class _HelpScreenState extends State<HelpScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        child: const Text('Buy Me a Beer 🍺'),
+                        child: Text(context.l10n.buyBeer),
                       ),
                     ),
                   ],
@@ -430,8 +434,8 @@ class _HelpScreenState extends State<HelpScreen> {
                 children: [
                   const Icon(Icons.live_tv, size: 36, color: Colors.lightBlueAccent),
                   const SizedBox(height: 10),
-                  const Text(
-                    'Missing channels from your country?',
+                  Text(
+                    context.l10n.missingCountryChannels,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -452,13 +456,13 @@ class _HelpScreenState extends State<HelpScreen> {
                         } catch (e) {
                           if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Could not open the link')),
+                              SnackBar(content: Text(context.l10n.linkOpenFailed)),
                             );
                           }
                         }
                       },
                       icon: const Icon(Icons.add_circle_outline),
-                      label: const Text('Request Channels'),
+                      label: Text(context.l10n.requestChannels),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.lightBlueAccent,
                         side: const BorderSide(color: Colors.lightBlueAccent),
@@ -470,8 +474,8 @@ class _HelpScreenState extends State<HelpScreen> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Our bot will find and add them automatically!',
+                  Text(
+                    context.l10n.requestChannelsDescription,
                     style: TextStyle(fontSize: 12, color: Colors.white38),
                   ),
                 ],
@@ -482,13 +486,11 @@ class _HelpScreenState extends State<HelpScreen> {
           const SizedBox(height: 16),
 
           // Legal Section
-          _buildSectionHeader('Legal'),
+          _buildSectionHeader(context.l10n.legal),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
-              'TV Viewer is a free, open-source application that aggregates publicly available IPTV streams. '
-              'The app does not host or provide any content. All streams are sourced from public repositories. '
-              'Users are responsible for ensuring compliance with local laws and regulations.',
+              context.l10n.legalDescription,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context)
                         .colorScheme

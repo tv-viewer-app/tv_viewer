@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../l10n/l10n.dart';
 import '../providers/channel_provider.dart';
 import '../services/parental_controls_service.dart';
 import '../widgets/pin_dialog.dart';
@@ -56,7 +58,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Parental Controls'),
+        title: Text(context.l10n.parentalControls),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -122,7 +124,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isActive ? 'Parental Controls Active' : 'Parental Controls Off',
+                    isActive ? context.l10n.parentalActive : context.l10n.parentalOff,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -130,9 +132,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
                   const SizedBox(height: 4),
                   Text(
                     isActive
-                        ? '${_service.blockedCategories.length} categories blocked • '
-                            'Over 18: ${_service.isOver18 ? "Yes" : "No"}'
-                        : 'Set up a PIN to restrict content',
+                        ? context.l10n.parentalStatus(_service.blockedCategories.length, (_service.isOver18 ? context.l10n.yes : context.l10n.no).toString())
+                        : context.l10n.setupPinRestrict,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -149,11 +150,11 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
   Widget _buildEnableToggle(ThemeData theme) {
     return Card(
       child: SwitchListTile(
-        title: const Text('Enable Parental Controls'),
+        title: Text(context.l10n.enableParentalControls),
         subtitle: Text(
           _service.hasPin
-              ? 'Require PIN to access blocked content'
-              : 'Set up a PIN first to enable',
+              ? context.l10n.requirePinBlocked
+              : context.l10n.setupPinFirst,
           style: theme.textTheme.bodySmall,
         ),
         value: _service.enabled,
@@ -163,8 +164,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
                   // Require PIN to disable
                   final verified = await PinDialog.show(
                     context,
-                    title: 'Verify PIN',
-                    subtitle: 'Enter your PIN to disable parental controls',
+                    title: context.l10n.verifyPin,
+                    subtitle: context.l10n.disableParentalPin,
                     onSubmit: (pin) async => _service.verifyPin(pin),
                   );
                   if (verified) {
@@ -189,11 +190,11 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
         children: [
           ListTile(
             leading: const Icon(Icons.pin),
-            title: Text(_service.hasPin ? 'Change PIN' : 'Set Up PIN'),
+            title: Text(_service.hasPin ? context.l10n.changePin : context.l10n.setupPin),
             subtitle: Text(
               _service.hasPin
-                  ? 'Change your 4-digit parental controls PIN'
-                  : 'Create a 4-digit PIN to protect settings',
+                  ? context.l10n.changePinDescription
+                  : context.l10n.createPinProtect,
               style: theme.textTheme.bodySmall,
             ),
             trailing: const Icon(Icons.chevron_right),
@@ -216,7 +217,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
                 Icon(Icons.category, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Text(
-                  'Blocked Categories',
+                  context.l10n.blockedCategories,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -225,7 +226,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Channels in these categories will be hidden',
+              context.l10n.blockedCategoriesDescription,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -237,7 +238,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
               children: _availableCategories.map((category) {
                 final isSelected = _selectedCategories.contains(category);
                 return FilterChip(
-                  label: Text(category),
+                  label: Text(categoryLabel(context.l10n, category)),
                   selected: isSelected,
                   onSelected: (selected) {
                     setState(() {
@@ -274,7 +275,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
                 Icon(Icons.eighteen_up_rating, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Text(
-                  'Age Verification',
+                  context.l10n.ageVerification,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -283,7 +284,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Confirm your age to access adult content settings',
+              context.l10n.confirmAgeSettings,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -291,10 +292,10 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
             const SizedBox(height: 12),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('I confirm I am 18 or older'),
+              title: Text(context.l10n.confirmAdult),
               subtitle: _service.isOver18
                   ? Text(
-                      'This enables access to adult content settings',
+                      context.l10n.adultSettingsEnabled,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.error,
                       ),
@@ -318,7 +319,7 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     return OutlinedButton.icon(
       onPressed: _showResetConfirmation,
       icon: const Icon(Icons.restore),
-      label: const Text('Reset Parental Controls'),
+      label: Text(context.l10n.resetParentalControls),
       style: OutlinedButton.styleFrom(
         foregroundColor: theme.colorScheme.error,
         side: BorderSide(color: theme.colorScheme.error),
@@ -337,8 +338,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     // Step 1: Enter new PIN
     final entered = await PinDialog.show(
       context,
-      title: 'Create PIN',
-      subtitle: 'Enter a 4-digit PIN for parental controls',
+      title: context.l10n.createPin,
+      subtitle: context.l10n.createPinHint,
       onSubmit: (pin) async {
         if (!ParentalControlsService.validatePinFormat(pin)) {
           return false;
@@ -352,8 +353,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     // Step 2: Confirm PIN
     final confirmed = await PinDialog.show(
       context,
-      title: 'Confirm PIN',
-      subtitle: 'Re-enter your PIN to confirm',
+      title: context.l10n.confirmPin,
+      subtitle: context.l10n.confirmPinHint,
       onSubmit: (pin) async {
         return pin == firstPin;
       },
@@ -364,8 +365,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     await _service.setupPin(firstPin!);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Parental controls PIN set successfully'),
+        SnackBar(
+          content: Text(context.l10n.pinSetupSuccess),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -376,8 +377,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     // Step 1: Verify current PIN
     final verified = await PinDialog.show(
       context,
-      title: 'Current PIN',
-      subtitle: 'Enter your current PIN',
+      title: context.l10n.currentPin,
+      subtitle: context.l10n.currentPinHint,
       onSubmit: (pin) async => _service.verifyPin(pin),
     );
     if (!verified || !mounted) return;
@@ -386,8 +387,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     String? newPin;
     final entered = await PinDialog.show(
       context,
-      title: 'New PIN',
-      subtitle: 'Enter your new 4-digit PIN',
+      title: context.l10n.newPin,
+      subtitle: context.l10n.newPinHint,
       onSubmit: (pin) async {
         if (!ParentalControlsService.validatePinFormat(pin)) {
           return false;
@@ -401,8 +402,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     // Step 3: Confirm new PIN
     final confirmed = await PinDialog.show(
       context,
-      title: 'Confirm New PIN',
-      subtitle: 'Re-enter your new PIN to confirm',
+      title: context.l10n.confirmNewPin,
+      subtitle: context.l10n.confirmNewPinHint,
       onSubmit: (pin) async {
         return pin == newPin;
       },
@@ -413,8 +414,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     await _service.setupPin(newPin!);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('PIN changed successfully'),
+        SnackBar(
+          content: Text(context.l10n.pinChanged),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -425,22 +426,21 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reset Parental Controls?'),
-        content: const Text(
-          'This will remove your PIN and all blocking settings. '
-          'You will need to set up parental controls again.',
+        title: Text(context.l10n.resetParentalTitle),
+        content: Text(
+          context.l10n.resetParentalConfirm,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(context).colorScheme.error,
             ),
-            child: const Text('Reset'),
+            child: Text(context.l10n.reset),
           ),
         ],
       ),
@@ -451,8 +451,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
     // Require PIN verification to reset
     final verified = await PinDialog.show(
       context,
-      title: 'Verify PIN',
-      subtitle: 'Enter your PIN to confirm reset',
+      title: context.l10n.verifyPin,
+      subtitle: context.l10n.resetPinHint,
       onSubmit: (pin) async => _service.verifyPin(pin),
     );
 
@@ -469,8 +469,8 @@ class _ParentalSettingsScreenState extends State<ParentalSettingsScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Parental controls have been reset'),
+        SnackBar(
+          content: Text(context.l10n.parentalReset),
           behavior: SnackBarBehavior.floating,
         ),
       );

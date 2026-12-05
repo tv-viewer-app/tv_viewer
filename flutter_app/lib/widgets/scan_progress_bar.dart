@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 /// Scan progress indicator widget (BL-015)
 class ScanProgressBar extends StatelessWidget {
   final int progress;
@@ -28,7 +30,7 @@ class ScanProgressBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Scanning: $progress/$total',
+                context.l10n.scanProgress(progress, total),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               Text(

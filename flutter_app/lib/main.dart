@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:io' show HttpException, SocketException;
+
 import 'package:flutter/material.dart';
-import 'package:tv_viewer/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
+
+import 'l10n/l10n.dart';
 import 'screens/home_screen.dart';
 import 'providers/channel_provider.dart';
 import 'utils/logger_service.dart';
@@ -31,7 +33,9 @@ void main() async {
   
   // Initialize background audio service (foreground notification for playback)
   try {
-    await initAudioService();
+    await initAudioService(
+      localizationsForLocale(WidgetsBinding.instance.platformDispatcher.locale),
+    );
     logger.info('Background audio service initialized');
   } catch (e) {
     logger.warning('Audio service init failed (non-fatal)', e);
@@ -254,6 +258,10 @@ class TVViewerApp extends StatelessWidget {
       create: (_) => ChannelProvider(),
       child: MaterialApp(
         title: 'TV Viewer',
+        builder: (context, child) {
+          BackgroundAudioHandler.instance?.updateLocalizations(context.l10n);
+          return child!;
+        },
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,

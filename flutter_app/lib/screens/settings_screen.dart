@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:tv_viewer/l10n/generated/app_localizations.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../l10n/l10n.dart';
 import '../services/parental_controls_service.dart';
 import '../services/settings_service.dart';
 import '../widgets/pin_dialog.dart';
@@ -86,8 +87,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildSectionHeader(context, AppLocalizations.of(context)!.streamSettings, Icons.stream),
                 _buildSliderTile(
                   context,
-                  title: 'Stream check timeout',
-                  subtitle: '${_streamTimeout.round()}s',
+                  title: context.l10n.streamCheckTimeout,
+                  subtitle: context.l10n.secondsShort(_streamTimeout.round()),
                   value: _streamTimeout,
                   min: 3,
                   max: 30,
@@ -98,8 +99,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 _buildSliderTile(
                   context,
-                  title: 'Request timeout',
-                  subtitle: '${_requestTimeout.round()}s',
+                  title: context.l10n.requestTimeout,
+                  subtitle: context.l10n.secondsShort(_requestTimeout.round()),
                   value: _requestTimeout,
                   min: 3,
                   max: 30,
@@ -109,8 +110,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
                 SwitchListTile(
-                  title: const Text('Background playback'),
-                  subtitle: const Text('Continue audio when app is minimized (shows notification)'),
+                  title: Text(context.l10n.backgroundPlayback),
+                  subtitle: Text(context.l10n.backgroundPlaybackDescription),
                   value: _backgroundPlayback,
                   onChanged: (v) {
                     setState(() => _backgroundPlayback = v);
@@ -122,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 // ── Display ─────────────────────────────────────
                 _buildSectionHeader(context, AppLocalizations.of(context)!.displaySettings, Icons.palette),
                 ListTile(
-                  title: const Text('Theme'),
+                  title: Text(context.l10n.theme),
                   subtitle: Text(_themeModeLabel(_themeMode)),
                   trailing: SegmentedButton<String>(
                     segments: const [
@@ -143,14 +144,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 ListTile(
-                  title: const Text('Default group by'),
-                  subtitle: Text(_defaultGroupBy == 'category' ? 'Category' : 'Country'),
+                  title: Text(context.l10n.defaultGroupBy),
+                  subtitle: Text(_defaultGroupBy == 'category' ? context.l10n.category : context.l10n.country),
                   trailing: DropdownButton<String>(
                     value: _defaultGroupBy,
                     underline: const SizedBox.shrink(),
-                    items: const [
-                      DropdownMenuItem(value: 'category', child: Text('Category')),
-                      DropdownMenuItem(value: 'country', child: Text('Country')),
+                    items: [
+                      DropdownMenuItem(value: 'category', child: Text(context.l10n.category)),
+                      DropdownMenuItem(value: 'country', child: Text(context.l10n.country)),
                     ],
                     onChanged: (v) {
                       if (v != null) {
@@ -182,10 +183,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 // ── Privacy ─────────────────────────────────────
                 _buildSectionHeader(context, AppLocalizations.of(context)!.privacy, Icons.shield),
                 SwitchListTile(
-                  title: const Text('Analytics & Telemetry'),
-                  subtitle: const Text(
-                    'Off by default. Shares usage, channel names and URL '
-                    'hashes, and error reports. Hashes can match known streams.',
+                  title: Text(context.l10n.analyticsTelemetry),
+                  subtitle: Text(
+                    context.l10n.analyticsDescription,
                   ),
                   value: _analyticsEnabled,
                   onChanged: (v) {
@@ -194,11 +194,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
                 SwitchListTile(
-                  title: const Text('Share community channel data'),
-                  subtitle: const Text(
-                    'Off by default. Sends URL hashes for health reports and '
-                    'may share raw URLs for new playlist channels. Hashes can '
-                    'match known streams.',
+                  title: Text(context.l10n.shareCommunityData),
+                  subtitle: Text(
+                    context.l10n.communityDataDescription,
                   ),
                   value: _communityChannelSharingEnabled,
                   onChanged: (v) {
@@ -306,8 +304,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (parentalService.hasPin && parentalService.enabled) {
       final verified = await PinDialog.show(
         context,
-        title: 'Enter PIN',
-        subtitle: 'Enter your PIN to access parental control settings',
+        title: context.l10n.enterPin,
+        subtitle: context.l10n.parentalSettingsPinHint,
         onSubmit: (pin) async => parentalService.verifyPin(pin),
       );
       if (!verified || !mounted) return;
@@ -335,18 +333,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
       title: Text(title),
       subtitle: Row(
         children: [
-          Text('${min.round()}s'),
+          Text(context.l10n.secondsShort(min.round())),
           Expanded(
             child: Slider(
               value: value,
               min: min,
               max: max,
               divisions: (max - min).round(),
-              label: '${value.round()}s',
+              label: context.l10n.secondsShort(value.round()),
               onChanged: onChanged,
             ),
           ),
-          Text('${max.round()}s'),
+          Text(context.l10n.secondsShort(max.round())),
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -370,11 +368,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _themeModeLabel(String mode) {
     switch (mode) {
       case 'dark':
-        return 'Dark';
+        return context.l10n.themeDark;
       case 'light':
-        return 'Light';
+        return context.l10n.themeLight;
       default:
-        return 'System default';
+        return context.l10n.themeSystem;
     }
   }
 }

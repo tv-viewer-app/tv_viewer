@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
 import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../l10n/l10n.dart';
 
 /// Position of the arrow relative to the tooltip
 enum ArrowPosition {
@@ -201,7 +204,7 @@ class _OnboardingTooltipState extends State<OnboardingTooltip>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 ),
-                child: const Text('Got it'),
+                child: Text(context.l10n.gotIt),
               ),
             ),
           ],

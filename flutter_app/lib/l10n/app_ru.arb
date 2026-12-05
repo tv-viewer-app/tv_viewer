@@ -191,5 +191,2255 @@
   "sourceCodeDescription": "Посмотреть исходный код и сообщить о проблемах",
   "@sourceCodeDescription": {
     "description": "View source code & report issues — home control or settings entry point."
+  },
+  "loading": "Загрузка…",
+  "@loading": {
+    "description": "loading: user-visible application text."
+  },
+  "checking": "Проверка…",
+  "@checking": {
+    "description": "checking: user-visible application text."
+  },
+  "unknown": "Неизвестно",
+  "@unknown": {
+    "description": "unknown: user-visible application text."
+  },
+  "deviceInfoError": "Не удалось загрузить сведения об устройстве",
+  "@deviceInfoError": {
+    "description": "deviceInfoError: user-visible application text."
+  },
+  "errorDetail": "Ошибка: {value}",
+  "@errorDetail": {
+    "description": "errorDetail: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wifi": "Wi-Fi",
+  "@wifi": {
+    "description": "wifi: user-visible application text."
+  },
+  "connected": "Подключено",
+  "@connected": {
+    "description": "connected: user-visible application text."
+  },
+  "mobileData": "Мобильные данные",
+  "@mobileData": {
+    "description": "mobileData: user-visible application text."
+  },
+  "ethernet": "Ethernet",
+  "@ethernet": {
+    "description": "ethernet: user-visible application text."
+  },
+  "noConnection": "Нет подключения",
+  "@noConnection": {
+    "description": "noConnection: user-visible application text."
+  },
+  "disconnected": "Отключено",
+  "@disconnected": {
+    "description": "disconnected: user-visible application text."
+  },
+  "enterUrl": "Введите URL",
+  "@enterUrl": {
+    "description": "enterUrl: user-visible application text."
+  },
+  "testingUrl": "Проверка URL…",
+  "@testingUrl": {
+    "description": "testingUrl: user-visible application text."
+  },
+  "diagnosticReport": "Диагностический отчёт TV Viewer",
+  "@diagnosticReport": {
+    "description": "diagnosticReport: user-visible application text."
+  },
+  "exportReport": "Экспорт отчёта",
+  "@exportReport": {
+    "description": "exportReport: user-visible application text."
+  },
+  "deviceInformation": "Сведения об устройстве",
+  "@deviceInformation": {
+    "description": "deviceInformation: user-visible application text."
+  },
+  "deviceModel": "Модель",
+  "@deviceModel": {
+    "description": "deviceModel: user-visible application text."
+  },
+  "osVersion": "Версия ОС",
+  "@osVersion": {
+    "description": "osVersion: user-visible application text."
+  },
+  "screenSize": "Размер экрана",
+  "@screenSize": {
+    "description": "screenSize: user-visible application text."
+  },
+  "appVersion": "Версия приложения",
+  "@appVersion": {
+    "description": "appVersion: user-visible application text."
+  },
+  "networkStatus": "Состояние сети",
+  "@networkStatus": {
+    "description": "networkStatus: user-visible application text."
+  },
+  "connectionType": "Тип подключения",
+  "@connectionType": {
+    "description": "connectionType: user-visible application text."
+  },
+  "status": "Состояние",
+  "@status": {
+    "description": "status: user-visible application text."
+  },
+  "refreshNetworkStatus": "Обновить состояние сети",
+  "@refreshNetworkStatus": {
+    "description": "refreshNetworkStatus: user-visible application text."
+  },
+  "streamUrlTester": "Проверка URL потока",
+  "@streamUrlTester": {
+    "description": "streamUrlTester: user-visible application text."
+  },
+  "streamUrl": "URL потока",
+  "@streamUrl": {
+    "description": "streamUrl: user-visible application text."
+  },
+  "streamUrlHint": "Введите URL потока для проверки",
+  "@streamUrlHint": {
+    "description": "streamUrlHint: user-visible application text."
+  },
+  "testing": "Проверка…",
+  "@testing": {
+    "description": "testing: user-visible application text."
+  },
+  "testStream": "Проверить поток",
+  "@testStream": {
+    "description": "testStream: user-visible application text."
+  },
+  "exportFullReport": "Экспорт полного диагностического отчёта",
+  "@exportFullReport": {
+    "description": "exportFullReport: user-visible application text."
+  },
+  "supportRequest": "Запрос в поддержку (v{version})",
+  "@supportRequest": {
+    "description": "supportRequest: user-visible application text.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "githubOpenFailed": "Не удалось открыть GitHub Issues",
+  "@githubOpenFailed": {
+    "description": "githubOpenFailed: user-visible application text."
+  },
+  "somethingWentWrong": "Что-то пошло не так. Повторите попытку.",
+  "@somethingWentWrong": {
+    "description": "somethingWentWrong: user-visible application text."
+  },
+  "appLogsShareSubject": "Журналы приложения TV Viewer",
+  "@appLogsShareSubject": {
+    "description": "appLogsShareSubject: user-visible application text."
+  },
+  "appLogsShareText": "Журналы, экспортированные из TV Viewer",
+  "@appLogsShareText": {
+    "description": "appLogsShareText: user-visible application text."
+  },
+  "logsExported": "Журналы экспортированы",
+  "@logsExported": {
+    "description": "logsExported: user-visible application text."
+  },
+  "noLogsToExport": "Нет журналов для экспорта",
+  "@noLogsToExport": {
+    "description": "noLogsToExport: user-visible application text."
+  },
+  "logsExportFailed": "Не удалось экспортировать журналы: {value}",
+  "@logsExportFailed": {
+    "description": "logsExportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "resetOnboarding": "Сбросить обучение",
+  "@resetOnboarding": {
+    "description": "resetOnboarding: user-visible application text."
+  },
+  "resetOnboardingConfirm": "Подсказки на главном экране будут показаны снова. Продолжить?",
+  "@resetOnboardingConfirm": {
+    "description": "resetOnboardingConfirm: user-visible application text."
+  },
+  "cancel": "Отмена",
+  "@cancel": {
+    "description": "cancel: user-visible application text."
+  },
+  "reset": "Сбросить",
+  "@reset": {
+    "description": "reset: user-visible application text."
+  },
+  "onboardingReset": "Обучение сброшено. Перезапустите приложение, чтобы увидеть подсказки.",
+  "@onboardingReset": {
+    "description": "onboardingReset: user-visible application text."
+  },
+  "faq": "Частые вопросы",
+  "@faq": {
+    "description": "faq: user-visible application text."
+  },
+  "troubleshooting": "Устранение неполадок",
+  "@troubleshooting": {
+    "description": "troubleshooting: user-visible application text."
+  },
+  "noInternetConnection": "Нет подключения к интернету",
+  "@noInternetConnection": {
+    "description": "noInternetConnection: user-visible application text."
+  },
+  "videoWontPlay": "Видео не воспроизводится",
+  "@videoWontPlay": {
+    "description": "videoWontPlay: user-visible application text."
+  },
+  "poorVideoQuality": "Низкое качество видео",
+  "@poorVideoQuality": {
+    "description": "poorVideoQuality: user-visible application text."
+  },
+  "scanTakingTooLong": "Сканирование длится слишком долго",
+  "@scanTakingTooLong": {
+    "description": "scanTakingTooLong: user-visible application text."
+  },
+  "appCrashes": "Приложение вылетает или зависает",
+  "@appCrashes": {
+    "description": "appCrashes: user-visible application text."
+  },
+  "supportInformation": "Поддержка и информация",
+  "@supportInformation": {
+    "description": "supportInformation: user-visible application text."
+  },
+  "feedbackDescription": "Поделитесь мнением и предложениями",
+  "@feedbackDescription": {
+    "description": "feedbackDescription: user-visible application text."
+  },
+  "ratePlayStore": "Оцените нас в Play Store",
+  "@ratePlayStore": {
+    "description": "ratePlayStore: user-visible application text."
+  },
+  "contactSupport": "Связаться с поддержкой",
+  "@contactSupport": {
+    "description": "contactSupport: user-visible application text."
+  },
+  "emailSupport": "Напишите нам письмо",
+  "@emailSupport": {
+    "description": "emailSupport: user-visible application text."
+  },
+  "exportLogs": "Экспорт журналов",
+  "@exportLogs": {
+    "description": "exportLogs: user-visible application text."
+  },
+  "shareLogsSupport": "Отправить журналы в поддержку",
+  "@shareLogsSupport": {
+    "description": "shareLogsSupport: user-visible application text."
+  },
+  "showWelcomeTooltips": "Снова показать приветственные подсказки",
+  "@showWelcomeTooltips": {
+    "description": "showWelcomeTooltips: user-visible application text."
+  },
+  "supportDeveloper": "Поддержать разработчика",
+  "@supportDeveloper": {
+    "description": "supportDeveloper: user-visible application text."
+  },
+  "buyDeveloperBeer": "Нравится TV Viewer?\nУгостите разработчика пивом!",
+  "@buyDeveloperBeer": {
+    "description": "buyDeveloperBeer: user-visible application text."
+  },
+  "linkOpenFailed": "Не удалось открыть ссылку",
+  "@linkOpenFailed": {
+    "description": "linkOpenFailed: user-visible application text."
+  },
+  "buyBeer": "Угостить пивом 🍺",
+  "@buyBeer": {
+    "description": "buyBeer: user-visible application text."
+  },
+  "missingCountryChannels": "Не хватает каналов из вашей страны?",
+  "@missingCountryChannels": {
+    "description": "missingCountryChannels: user-visible application text."
+  },
+  "requestChannels": "Запросить каналы",
+  "@requestChannels": {
+    "description": "requestChannels: user-visible application text."
+  },
+  "requestChannelsDescription": "Наш бот найдёт и добавит их автоматически!",
+  "@requestChannelsDescription": {
+    "description": "requestChannelsDescription: user-visible application text."
+  },
+  "legal": "Правовая информация",
+  "@legal": {
+    "description": "legal: user-visible application text."
+  },
+  "scanTooltip": "Нажмите, чтобы проверить доступность каналов",
+  "@scanTooltip": {
+    "description": "scanTooltip: user-visible application text."
+  },
+  "filterTooltip": "Фильтруйте по категории, стране или типу",
+  "@filterTooltip": {
+    "description": "filterTooltip: user-visible application text."
+  },
+  "popularNow": "Сейчас популярно",
+  "@popularNow": {
+    "description": "popularNow: user-visible application text."
+  },
+  "categorySports": "Спорт",
+  "@categorySports": {
+    "description": "categorySports: user-visible application text."
+  },
+  "categoryMovies": "Фильмы",
+  "@categoryMovies": {
+    "description": "categoryMovies: user-visible application text."
+  },
+  "categoryNews": "Новости",
+  "@categoryNews": {
+    "description": "categoryNews: user-visible application text."
+  },
+  "availabilityWarning": "(некоторые каналы могут быть недоступны)",
+  "@availabilityWarning": {
+    "description": "availabilityWarning: user-visible application text."
+  },
+  "workingFirst": "Сначала доступные",
+  "@workingFirst": {
+    "description": "workingFirst: user-visible application text."
+  },
+  "loadingChannels": "Загрузка каналов…",
+  "@loadingChannels": {
+    "description": "loadingChannels: user-visible application text."
+  },
+  "pleaseWait": "Подождите",
+  "@pleaseWait": {
+    "description": "pleaseWait: user-visible application text."
+  },
+  "adjustFiltersHint": "Измените фильтры или обновите список каналов",
+  "@adjustFiltersHint": {
+    "description": "adjustFiltersHint: user-visible application text."
+  },
+  "mediaType": "Тип",
+  "@mediaType": {
+    "description": "mediaType: user-visible application text."
+  },
+  "category": "Категория",
+  "@category": {
+    "description": "category: user-visible application text."
+  },
+  "country": "Страна",
+  "@country": {
+    "description": "country: user-visible application text."
+  },
+  "language": "Язык",
+  "@language": {
+    "description": "language: user-visible application text."
+  },
+  "favoritesCount": "★ Избранное ({count})",
+  "@favoritesCount": {
+    "description": "favoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "active": "Активно",
+  "@active": {
+    "description": "active: user-visible application text."
+  },
+  "recentlyPlayedCount": "Недавно просмотренные ({count})",
+  "@recentlyPlayedCount": {
+    "description": "recentlyPlayedCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "selectChannelToPlay": "Выберите канал для просмотра",
+  "@selectChannelToPlay": {
+    "description": "selectChannelToPlay: user-visible application text."
+  },
+  "tapChannelHint": "Нажмите на любой канал в списке",
+  "@tapChannelHint": {
+    "description": "tapChannelHint: user-visible application text."
+  },
+  "contentBlocked": "Контент заблокирован",
+  "@contentBlocked": {
+    "description": "contentBlocked: user-visible application text."
+  },
+  "contentBlockedHint": "Канал заблокирован родительским контролем.\nВведите PIN для просмотра.",
+  "@contentBlockedHint": {
+    "description": "contentBlockedHint: user-visible application text."
+  },
+  "appDescription": "Бесплатное IPTV-приложение для поиска и проверки общедоступных телепотоков из открытых репозиториев.",
+  "@appDescription": {
+    "description": "appDescription: user-visible application text."
+  },
+  "builtWithFlutter": "Создано на Flutter для Android.",
+  "@builtWithFlutter": {
+    "description": "builtWithFlutter: user-visible application text."
+  },
+  "sortNameAscending": "Название (А→Я)",
+  "@sortNameAscending": {
+    "description": "sortNameAscending: user-visible application text."
+  },
+  "sortNameDescending": "Название (Я→А)",
+  "@sortNameDescending": {
+    "description": "sortNameDescending: user-visible application text."
+  },
+  "logsLoadFailed": "Не удалось загрузить журналы: {value}",
+  "@logsLoadFailed": {
+    "description": "logsLoadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsShareSubject": "Журналы TV Viewer",
+  "@logsShareSubject": {
+    "description": "logsShareSubject: user-visible application text."
+  },
+  "logsShareText": "Журналы приложения для диагностики",
+  "@logsShareText": {
+    "description": "logsShareText: user-visible application text."
+  },
+  "exportFailed": "Ошибка экспорта: {value}",
+  "@exportFailed": {
+    "description": "exportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsCopied": "Журналы скопированы в буфер обмена",
+  "@logsCopied": {
+    "description": "logsCopied: user-visible application text."
+  },
+  "clearLogs": "Очистить журналы",
+  "@clearLogs": {
+    "description": "clearLogs: user-visible application text."
+  },
+  "clearLogsConfirm": "Удалить все файлы журналов?",
+  "@clearLogsConfirm": {
+    "description": "clearLogsConfirm: user-visible application text."
+  },
+  "clear": "Очистить",
+  "@clear": {
+    "description": "clear: user-visible application text."
+  },
+  "logsCleared": "Все журналы очищены",
+  "@logsCleared": {
+    "description": "logsCleared: user-visible application text."
+  },
+  "logLevelChanged": "Уровень журнала изменён на: {level}",
+  "@logLevelChanged": {
+    "description": "logLevelChanged: user-visible application text.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "applicationLogs": "Журналы приложения",
+  "@applicationLogs": {
+    "description": "applicationLogs: user-visible application text."
+  },
+  "refresh": "Обновить",
+  "@refresh": {
+    "description": "refresh: user-visible application text."
+  },
+  "copyToClipboard": "Копировать в буфер обмена",
+  "@copyToClipboard": {
+    "description": "copyToClipboard: user-visible application text."
+  },
+  "clearAllLogs": "Очистить все журналы",
+  "@clearAllLogs": {
+    "description": "clearAllLogs: user-visible application text."
+  },
+  "files": "Файлы",
+  "@files": {
+    "description": "files: user-visible application text."
+  },
+  "size": "Размер",
+  "@size": {
+    "description": "size: user-visible application text."
+  },
+  "lines": "Строки",
+  "@lines": {
+    "description": "lines: user-visible application text."
+  },
+  "logLevel": "Уровень журнала: ",
+  "@logLevel": {
+    "description": "logLevel: user-visible application text."
+  },
+  "logDebug": "Отладка",
+  "@logDebug": {
+    "description": "logDebug: user-visible application text."
+  },
+  "logInfo": "Информация",
+  "@logInfo": {
+    "description": "logInfo: user-visible application text."
+  },
+  "logWarning": "Предупреждение",
+  "@logWarning": {
+    "description": "logWarning: user-visible application text."
+  },
+  "logError": "Ошибка",
+  "@logError": {
+    "description": "logError: user-visible application text."
+  },
+  "noLogs": "Нет журналов",
+  "@noLogs": {
+    "description": "noLogs: user-visible application text."
+  },
+  "export": "Экспорт",
+  "@export": {
+    "description": "export: user-visible application text."
+  },
+  "copy": "Копировать",
+  "@copy": {
+    "description": "copy: user-visible application text."
+  },
+  "mapUnavailable": "Карта недоступна — проверьте подключение к сети",
+  "@mapUnavailable": {
+    "description": "mapUnavailable: user-visible application text."
+  },
+  "browseWithoutMap": "Вы можете продолжить просмотр списка каналов без карты.",
+  "@browseWithoutMap": {
+    "description": "browseWithoutMap: user-visible application text."
+  },
+  "mapTitle": "🗺️ Карта мира",
+  "@mapTitle": {
+    "description": "mapTitle: user-visible application text."
+  },
+  "favorites": "Избранное",
+  "@favorites": {
+    "description": "favorites: user-visible application text."
+  },
+  "working": "Доступные",
+  "@working": {
+    "description": "working: user-visible application text."
+  },
+  "total": "всего",
+  "@total": {
+    "description": "total: user-visible application text."
+  },
+  "liveCountLabel": "в эфире",
+  "@liveCountLabel": {
+    "description": "liveCountLabel: user-visible application text."
+  },
+  "workingStatus": "Доступен ✅",
+  "@workingStatus": {
+    "description": "workingStatus: user-visible application text."
+  },
+  "offlineStatus": "Не в сети ❌",
+  "@offlineStatus": {
+    "description": "offlineStatus: user-visible application text."
+  },
+  "resolution": "Разрешение",
+  "@resolution": {
+    "description": "resolution: user-visible application text."
+  },
+  "unfavorite": "Убрать из избранного",
+  "@unfavorite": {
+    "description": "unfavorite: user-visible application text."
+  },
+  "favorite": "В избранное",
+  "@favorite": {
+    "description": "favorite: user-visible application text."
+  },
+  "play": "Воспроизвести",
+  "@play": {
+    "description": "play: user-visible application text."
+  },
+  "countries": "Страны",
+  "@countries": {
+    "description": "countries: user-visible application text."
+  },
+  "channels": "Каналы",
+  "@channels": {
+    "description": "channels: user-visible application text."
+  },
+  "parentalActive": "Родительский контроль включён",
+  "@parentalActive": {
+    "description": "parentalActive: user-visible application text."
+  },
+  "parentalOff": "Родительский контроль выключен",
+  "@parentalOff": {
+    "description": "parentalOff: user-visible application text."
+  },
+  "parentalStatus": "{count, plural, one{Заблокирована {count} категория • Старше 18: {ageConfirmed}} few{Заблокированы {count} категории • Старше 18: {ageConfirmed}} many{Заблокировано {count} категорий • Старше 18: {ageConfirmed}} other{Заблокировано {count} категории • Старше 18: {ageConfirmed}}}",
+  "@parentalStatus": {
+    "description": "parentalStatus: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "ageConfirmed": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "setupPinRestrict": "Задайте PIN для ограничения контента",
+  "@setupPinRestrict": {
+    "description": "setupPinRestrict: user-visible application text."
+  },
+  "enableParentalControls": "Включить родительский контроль",
+  "@enableParentalControls": {
+    "description": "enableParentalControls: user-visible application text."
+  },
+  "requirePinBlocked": "Требовать PIN для заблокированного контента",
+  "@requirePinBlocked": {
+    "description": "requirePinBlocked: user-visible application text."
+  },
+  "setupPinFirst": "Сначала задайте PIN",
+  "@setupPinFirst": {
+    "description": "setupPinFirst: user-visible application text."
+  },
+  "verifyPin": "Подтвердите PIN",
+  "@verifyPin": {
+    "description": "verifyPin: user-visible application text."
+  },
+  "disableParentalPin": "Введите PIN для отключения родительского контроля",
+  "@disableParentalPin": {
+    "description": "disableParentalPin: user-visible application text."
+  },
+  "changePin": "Изменить PIN",
+  "@changePin": {
+    "description": "changePin: user-visible application text."
+  },
+  "setupPin": "Задать PIN",
+  "@setupPin": {
+    "description": "setupPin: user-visible application text."
+  },
+  "changePinDescription": "Изменить четырёхзначный PIN родительского контроля",
+  "@changePinDescription": {
+    "description": "changePinDescription: user-visible application text."
+  },
+  "createPinProtect": "Создайте четырёхзначный PIN для защиты настроек",
+  "@createPinProtect": {
+    "description": "createPinProtect: user-visible application text."
+  },
+  "blockedCategories": "Заблокированные категории",
+  "@blockedCategories": {
+    "description": "blockedCategories: user-visible application text."
+  },
+  "blockedCategoriesDescription": "Каналы этих категорий будут скрыты",
+  "@blockedCategoriesDescription": {
+    "description": "blockedCategoriesDescription: user-visible application text."
+  },
+  "ageVerification": "Подтверждение возраста",
+  "@ageVerification": {
+    "description": "ageVerification: user-visible application text."
+  },
+  "confirmAgeSettings": "Подтвердите возраст для доступа к настройкам контента для взрослых",
+  "@confirmAgeSettings": {
+    "description": "confirmAgeSettings: user-visible application text."
+  },
+  "confirmAdult": "Я подтверждаю, что мне исполнилось 18 лет",
+  "@confirmAdult": {
+    "description": "confirmAdult: user-visible application text."
+  },
+  "adultSettingsEnabled": "Это открывает доступ к настройкам контента для взрослых",
+  "@adultSettingsEnabled": {
+    "description": "adultSettingsEnabled: user-visible application text."
+  },
+  "resetParentalControls": "Сбросить родительский контроль",
+  "@resetParentalControls": {
+    "description": "resetParentalControls: user-visible application text."
+  },
+  "createPin": "Создать PIN",
+  "@createPin": {
+    "description": "createPin: user-visible application text."
+  },
+  "createPinHint": "Введите четырёхзначный PIN для родительского контроля",
+  "@createPinHint": {
+    "description": "createPinHint: user-visible application text."
+  },
+  "confirmPin": "Подтвердить PIN",
+  "@confirmPin": {
+    "description": "confirmPin: user-visible application text."
+  },
+  "confirmPinHint": "Введите PIN ещё раз для подтверждения",
+  "@confirmPinHint": {
+    "description": "confirmPinHint: user-visible application text."
+  },
+  "pinSetupSuccess": "PIN родительского контроля задан",
+  "@pinSetupSuccess": {
+    "description": "pinSetupSuccess: user-visible application text."
+  },
+  "currentPin": "Текущий PIN",
+  "@currentPin": {
+    "description": "currentPin: user-visible application text."
+  },
+  "currentPinHint": "Введите текущий PIN",
+  "@currentPinHint": {
+    "description": "currentPinHint: user-visible application text."
+  },
+  "newPin": "Новый PIN",
+  "@newPin": {
+    "description": "newPin: user-visible application text."
+  },
+  "newPinHint": "Введите новый четырёхзначный PIN",
+  "@newPinHint": {
+    "description": "newPinHint: user-visible application text."
+  },
+  "confirmNewPin": "Подтвердить новый PIN",
+  "@confirmNewPin": {
+    "description": "confirmNewPin: user-visible application text."
+  },
+  "confirmNewPinHint": "Введите новый PIN ещё раз",
+  "@confirmNewPinHint": {
+    "description": "confirmNewPinHint: user-visible application text."
+  },
+  "pinChanged": "PIN изменён",
+  "@pinChanged": {
+    "description": "pinChanged: user-visible application text."
+  },
+  "resetParentalTitle": "Сбросить родительский контроль?",
+  "@resetParentalTitle": {
+    "description": "resetParentalTitle: user-visible application text."
+  },
+  "resetParentalConfirm": "PIN и все ограничения будут удалены. Родительский контроль потребуется настроить заново.",
+  "@resetParentalConfirm": {
+    "description": "resetParentalConfirm: user-visible application text."
+  },
+  "resetPinHint": "Введите PIN для подтверждения сброса",
+  "@resetPinHint": {
+    "description": "resetPinHint: user-visible application text."
+  },
+  "parentalReset": "Родительский контроль сброшен",
+  "@parentalReset": {
+    "description": "parentalReset: user-visible application text."
+  },
+  "tryingAlternativeSource": "Пробуем другой источник…",
+  "@tryingAlternativeSource": {
+    "description": "tryingAlternativeSource: user-visible application text."
+  },
+  "invalidStreamUrl": "Недопустимый или неподдерживаемый URL потока",
+  "@invalidStreamUrl": {
+    "description": "invalidStreamUrl: user-visible application text."
+  },
+  "noExternalPlayer": "Видеоплеер не найден. URL скопирован. Установите VLC.",
+  "@noExternalPlayer": {
+    "description": "noExternalPlayer: user-visible application text."
+  },
+  "castChannel": "Трансляция «{channelName}»",
+  "@castChannel": {
+    "description": "castChannel: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "vlcNotFound": "VLC не найден. Установите VLC для трансляции.",
+  "@vlcNotFound": {
+    "description": "vlcNotFound: user-visible application text."
+  },
+  "castViaVlc": "Транслировать через VLC",
+  "@castViaVlc": {
+    "description": "castViaVlc: user-visible application text."
+  },
+  "vlcCastInstructions": "Откройте поток в VLC → ≡ Меню → Устройство вывода → выберите Chromecast",
+  "@vlcCastInstructions": {
+    "description": "vlcCastInstructions: user-visible application text."
+  },
+  "urlCopiedCast": "URL потока скопирован — вставьте его в приложение для трансляции",
+  "@urlCopiedCast": {
+    "description": "urlCopiedCast: user-visible application text."
+  },
+  "openOtherPlayer": "Открыть в другом плеере",
+  "@openOtherPlayer": {
+    "description": "openOtherPlayer: user-visible application text."
+  },
+  "streamUrlCopied": "URL потока скопирован в буфер обмена",
+  "@streamUrlCopied": {
+    "description": "streamUrlCopied: user-visible application text."
+  },
+  "copyStreamUrl": "Копировать URL потока",
+  "@copyStreamUrl": {
+    "description": "copyStreamUrl: user-visible application text."
+  },
+  "pipUnsupported": "Режим «картинка в картинке» не поддерживается (нужен Android 8.0+)",
+  "@pipUnsupported": {
+    "description": "pipUnsupported: user-visible application text."
+  },
+  "pipFailed": "Не удалось включить режим «картинка в картинке»",
+  "@pipFailed": {
+    "description": "pipFailed: user-visible application text."
+  },
+  "exitFullscreen": "Выйти из полноэкранного режима",
+  "@exitFullscreen": {
+    "description": "exitFullscreen: user-visible application text."
+  },
+  "fullscreen": "Полный экран",
+  "@fullscreen": {
+    "description": "fullscreen: user-visible application text."
+  },
+  "more": "Ещё",
+  "@more": {
+    "description": "more: user-visible application text."
+  },
+  "pictureInPicture": "Картинка в картинке",
+  "@pictureInPicture": {
+    "description": "pictureInPicture: user-visible application text."
+  },
+  "cast": "Трансляция",
+  "@cast": {
+    "description": "cast: user-visible application text."
+  },
+  "reported": "Отправлено",
+  "@reported": {
+    "description": "reported: user-visible application text."
+  },
+  "reportBroken": "Сообщить о неработающем канале",
+  "@reportBroken": {
+    "description": "reportBroken: user-visible application text."
+  },
+  "openExternalApp": "Открыть во внешнем приложении",
+  "@openExternalApp": {
+    "description": "openExternalApp: user-visible application text."
+  },
+  "previousChannel": "Предыдущий канал",
+  "@previousChannel": {
+    "description": "previousChannel: user-visible application text."
+  },
+  "pause": "Пауза",
+  "@pause": {
+    "description": "pause: user-visible application text."
+  },
+  "nextChannel": "Следующий канал",
+  "@nextChannel": {
+    "description": "nextChannel: user-visible application text."
+  },
+  "sourceLabel": "Источник:",
+  "@sourceLabel": {
+    "description": "sourceLabel: user-visible application text."
+  },
+  "playerGestureHint": "Нажмите, чтобы скрыть управление • Дважды — для воспроизведения/паузы",
+  "@playerGestureHint": {
+    "description": "playerGestureHint: user-visible application text."
+  },
+  "loadingStream": "Загрузка потока…",
+  "@loadingStream": {
+    "description": "loadingStream: user-visible application text."
+  },
+  "whatToDo": "Что можно сделать:",
+  "@whatToDo": {
+    "description": "whatToDo: user-visible application text."
+  },
+  "errorCodeLabel": "Код ошибки: {code}",
+  "@errorCodeLabel": {
+    "description": "errorCodeLabel: user-visible application text.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "tryDifferentSource": "Попробуйте другой источник:",
+  "@tryDifferentSource": {
+    "description": "tryDifferentSource: user-visible application text."
+  },
+  "sourceNumber": "Источник {index}",
+  "@sourceNumber": {
+    "description": "sourceNumber: user-visible application text.",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "externalPlayer": "Внешний плеер",
+  "@externalPlayer": {
+    "description": "externalPlayer: user-visible application text."
+  },
+  "playerNotInitialized": "Плеер не инициализирован",
+  "@playerNotInitialized": {
+    "description": "playerNotInitialized: user-visible application text."
+  },
+  "noStreamUrl": "Нет URL потока",
+  "@noStreamUrl": {
+    "description": "noStreamUrl: user-visible application text."
+  },
+  "playbackError": "Ошибка воспроизведения",
+  "@playbackError": {
+    "description": "playbackError: user-visible application text."
+  },
+  "stationPlayFailed": "Не удалось воспроизвести станцию",
+  "@stationPlayFailed": {
+    "description": "stationPlayFailed: user-visible application text."
+  },
+  "radioTitle": "📻 Радио",
+  "@radioTitle": {
+    "description": "radioTitle: user-visible application text."
+  },
+  "showAllStations": "Показать все станции",
+  "@showAllStations": {
+    "description": "showAllStations: user-visible application text."
+  },
+  "showFavoritesCount": "Показать избранное ({count})",
+  "@showFavoritesCount": {
+    "description": "showFavoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filterGenre": "Фильтр по жанру",
+  "@filterGenre": {
+    "description": "filterGenre: user-visible application text."
+  },
+  "searchStationsHint": "Поиск радиостанций…",
+  "@searchStationsHint": {
+    "description": "searchStationsHint: user-visible application text."
+  },
+  "noFavoriteStations": "Избранных радиостанций пока нет.\nНажмите ♥ рядом со станцией.",
+  "@noFavoriteStations": {
+    "description": "noFavoriteStations: user-visible application text."
+  },
+  "noStations": "Радиостанции не найдены.\nЗапустите сканирование каналов.",
+  "@noStations": {
+    "description": "noStations: user-visible application text."
+  },
+  "noStationsMatch": "Нет станций, соответствующих фильтру.",
+  "@noStationsMatch": {
+    "description": "noStationsMatch: user-visible application text."
+  },
+  "removeFavorite": "Убрать из избранного",
+  "@removeFavorite": {
+    "description": "removeFavorite: user-visible application text."
+  },
+  "addFavorite": "Добавить в избранное",
+  "@addFavorite": {
+    "description": "addFavorite: user-visible application text."
+  },
+  "repositoriesReset": "Репозитории сброшены к стандартным",
+  "@repositoriesReset": {
+    "description": "repositoriesReset: user-visible application text."
+  },
+  "addRepository": "Добавить репозиторий",
+  "@addRepository": {
+    "description": "addRepository: user-visible application text."
+  },
+  "repositoryUrl": "URL репозитория",
+  "@repositoryUrl": {
+    "description": "repositoryUrl: user-visible application text."
+  },
+  "add": "Добавить",
+  "@add": {
+    "description": "add: user-visible application text."
+  },
+  "repositoryExists": "Репозиторий уже добавлен",
+  "@repositoryExists": {
+    "description": "repositoryExists: user-visible application text."
+  },
+  "invalidUrlFormat": "Неверный формат URL",
+  "@invalidUrlFormat": {
+    "description": "invalidUrlFormat: user-visible application text."
+  },
+  "urlSchemeRequired": "URL должен использовать http или https",
+  "@urlSchemeRequired": {
+    "description": "urlSchemeRequired: user-visible application text."
+  },
+  "urlHostRequired": "URL должен содержать допустимый хост",
+  "@urlHostRequired": {
+    "description": "urlHostRequired: user-visible application text."
+  },
+  "repositoryRemoved": "Репозиторий удалён",
+  "@repositoryRemoved": {
+    "description": "repositoryRemoved: user-visible application text."
+  },
+  "undo": "Отменить",
+  "@undo": {
+    "description": "undo: user-visible application text."
+  },
+  "manageRepositoriesTitle": "Управление репозиториями",
+  "@manageRepositoriesTitle": {
+    "description": "manageRepositoriesTitle: user-visible application text."
+  },
+  "resetDefaults": "Восстановить стандартные",
+  "@resetDefaults": {
+    "description": "resetDefaults: user-visible application text."
+  },
+  "customRepositoriesCount": "{count, plural, one{Свой репозиторий ({count})} few{Свои репозитории ({count})} many{Своих репозиториев ({count})} other{Свои репозитории ({count})}}",
+  "@customRepositoriesCount": {
+    "description": "customRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "defaultRepositoriesCount": "{count, plural, one{Стандартный репозиторий ({count})} few{Стандартные репозитории ({count})} many{Стандартных репозиториев ({count})} other{Стандартные репозитории ({count})}}",
+  "@defaultRepositoriesCount": {
+    "description": "defaultRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "noRepositories": "Нет репозиториев",
+  "@noRepositories": {
+    "description": "noRepositories: user-visible application text."
+  },
+  "streamCheckTimeout": "Тайм-аут проверки потока",
+  "@streamCheckTimeout": {
+    "description": "streamCheckTimeout: user-visible application text."
+  },
+  "secondsShort": "{seconds} с",
+  "@secondsShort": {
+    "description": "secondsShort: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "requestTimeout": "Тайм-аут запроса",
+  "@requestTimeout": {
+    "description": "requestTimeout: user-visible application text."
+  },
+  "backgroundPlayback": "Фоновое воспроизведение",
+  "@backgroundPlayback": {
+    "description": "backgroundPlayback: user-visible application text."
+  },
+  "backgroundPlaybackDescription": "Продолжать звук при свёрнутом приложении (с уведомлением)",
+  "@backgroundPlaybackDescription": {
+    "description": "backgroundPlaybackDescription: user-visible application text."
+  },
+  "theme": "Тема",
+  "@theme": {
+    "description": "theme: user-visible application text."
+  },
+  "defaultGroupBy": "Группировка по умолчанию",
+  "@defaultGroupBy": {
+    "description": "defaultGroupBy: user-visible application text."
+  },
+  "analyticsTelemetry": "Аналитика и телеметрия",
+  "@analyticsTelemetry": {
+    "description": "analyticsTelemetry: user-visible application text."
+  },
+  "analyticsDescription": "По умолчанию выключено. Передаются данные об использовании, названия каналов, хеши URL и отчёты об ошибках. Хеши могут быть сопоставлены с известными потоками.",
+  "@analyticsDescription": {
+    "description": "analyticsDescription: user-visible application text."
+  },
+  "shareCommunityData": "Делиться данными каналов с сообществом",
+  "@shareCommunityData": {
+    "description": "shareCommunityData: user-visible application text."
+  },
+  "communityDataDescription": "По умолчанию выключено. Отправляются хеши URL для отчётов о доступности и могут передаваться исходные URL новых каналов плейлиста. Хеши могут быть сопоставлены с известными потоками.",
+  "@communityDataDescription": {
+    "description": "communityDataDescription: user-visible application text."
+  },
+  "enterPin": "Введите PIN",
+  "@enterPin": {
+    "description": "enterPin: user-visible application text."
+  },
+  "parentalSettingsPinHint": "Введите PIN для доступа к настройкам родительского контроля",
+  "@parentalSettingsPinHint": {
+    "description": "parentalSettingsPinHint: user-visible application text."
+  },
+  "themeDark": "Тёмная",
+  "@themeDark": {
+    "description": "themeDark: user-visible application text."
+  },
+  "themeLight": "Светлая",
+  "@themeLight": {
+    "description": "themeLight: user-visible application text."
+  },
+  "themeSystem": "Системная",
+  "@themeSystem": {
+    "description": "themeSystem: user-visible application text."
+  },
+  "statisticsLoadFailed": "Не удалось загрузить статистику",
+  "@statisticsLoadFailed": {
+    "description": "statisticsLoadFailed: user-visible application text."
+  },
+  "statisticsWebFallback": "Статистика сообщества доступна в веб-клиенте.\n\nПолную статистику смотрите на tvviewer.app.",
+  "@statisticsWebFallback": {
+    "description": "statisticsWebFallback: user-visible application text."
+  },
+  "unknownChannel": "Неизвестный канал",
+  "@unknownChannel": {
+    "description": "unknownChannel: user-visible application text."
+  },
+  "statisticsWebsiteFailed": "Не удалось открыть tvviewer.app",
+  "@statisticsWebsiteFailed": {
+    "description": "statisticsWebsiteFailed: user-visible application text."
+  },
+  "statisticsTitle": "📊 Статистика сообщества",
+  "@statisticsTitle": {
+    "description": "statisticsTitle: user-visible application text."
+  },
+  "platformsTitle": "📱 Платформы",
+  "@platformsTitle": {
+    "description": "platformsTitle: user-visible application text."
+  },
+  "countriesTitle": "🌍 Страны",
+  "@countriesTitle": {
+    "description": "countriesTitle: user-visible application text."
+  },
+  "topChannelsTitle": "🔥 Популярные каналы",
+  "@topChannelsTitle": {
+    "description": "topChannelsTitle: user-visible application text."
+  },
+  "countryLastAccessTitle": "🕒 Последний доступ по странам",
+  "@countryLastAccessTitle": {
+    "description": "countryLastAccessTitle: user-visible application text."
+  },
+  "topChannelsCountryTitle": "🏁 Популярные каналы по странам",
+  "@topChannelsCountryTitle": {
+    "description": "topChannelsCountryTitle: user-visible application text."
+  },
+  "statisticsAccessHint": "Статистике сообщества нужен анонимный доступ к материализованным представлениям. Если доступ ещё не открыт, используйте tvviewer.app.",
+  "@statisticsAccessHint": {
+    "description": "statisticsAccessHint: user-visible application text."
+  },
+  "statisticsConnectionHint": "Для статистики требуется подключение к интернету.",
+  "@statisticsConnectionHint": {
+    "description": "statisticsConnectionHint: user-visible application text."
+  },
+  "openStatisticsWebsite": "Открыть tvviewer.app",
+  "@openStatisticsWebsite": {
+    "description": "openStatisticsWebsite: user-visible application text."
+  },
+  "statisticsPeriod": "За последние 30 дней • Анонимные сводные данные",
+  "@statisticsPeriod": {
+    "description": "statisticsPeriod: user-visible application text."
+  },
+  "plays": "Воспроизведения",
+  "@plays": {
+    "description": "plays: user-visible application text."
+  },
+  "events": "События",
+  "@events": {
+    "description": "events: user-visible application text."
+  },
+  "playsCount": "{count, plural, one{{count} воспроизведение} few{{count} воспроизведения} many{{count} воспроизведений} other{{count} воспроизведения}}",
+  "@playsCount": {
+    "description": "playsCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "statisticsPrivacy": "Все данные анонимны и представлены в сводном виде.\nЛичные сведения не собираются.",
+  "@statisticsPrivacy": {
+    "description": "statisticsPrivacy: user-visible application text."
+  },
+  "liveTv": "Прямой телеэфир",
+  "@liveTv": {
+    "description": "liveTv: user-visible application text."
+  },
+  "playbackNotificationName": "Воспроизведение TV Viewer",
+  "@playbackNotificationName": {
+    "description": "playbackNotificationName: user-visible application text."
+  },
+  "playbackNotificationDescription": "Отображается при воспроизведении ТВ или радио",
+  "@playbackNotificationDescription": {
+    "description": "playbackNotificationDescription: user-visible application text."
+  },
+  "enjoyingApp": "Нравится TV Viewer?",
+  "@enjoyingApp": {
+    "description": "enjoyingApp: user-visible application text."
+  },
+  "ratingPrompt": "Надеемся, вам нравится приложение! Оцените его в Play Store — это поможет нам улучшить его и привлечь новых пользователей.",
+  "@ratingPrompt": {
+    "description": "ratingPrompt: user-visible application text."
+  },
+  "noThanks": "Нет, спасибо",
+  "@noThanks": {
+    "description": "noThanks: user-visible application text."
+  },
+  "later": "Позже",
+  "@later": {
+    "description": "later: user-visible application text."
+  },
+  "rateNow": "Оценить сейчас",
+  "@rateNow": {
+    "description": "rateNow: user-visible application text."
+  },
+  "helpImproveApp": "Помогите улучшить TV Viewer",
+  "@helpImproveApp": {
+    "description": "helpImproveApp: user-visible application text."
+  },
+  "rateExperience": "Как вы оцениваете приложение?",
+  "@rateExperience": {
+    "description": "rateExperience: user-visible application text."
+  },
+  "generalFeedback": "Общий отзыв",
+  "@generalFeedback": {
+    "description": "generalFeedback: user-visible application text."
+  },
+  "bugReport": "Сообщение об ошибке",
+  "@bugReport": {
+    "description": "bugReport: user-visible application text."
+  },
+  "featureRequest": "Предложение функции",
+  "@featureRequest": {
+    "description": "featureRequest: user-visible application text."
+  },
+  "yourFeedback": "Ваш отзыв",
+  "@yourFeedback": {
+    "description": "yourFeedback: user-visible application text."
+  },
+  "feedbackHint": "Расскажите, что вы думаете…",
+  "@feedbackHint": {
+    "description": "feedbackHint: user-visible application text."
+  },
+  "send": "Отправить",
+  "@send": {
+    "description": "send: user-visible application text."
+  },
+  "feedbackThanks": "Спасибо за отзыв!",
+  "@feedbackThanks": {
+    "description": "feedbackThanks: user-visible application text."
+  },
+  "githubFeedbackFailed": "Не удалось открыть GitHub Issues. Перейдите на https://github.com/tv-viewer-app/tv_viewer/issues",
+  "@githubFeedbackFailed": {
+    "description": "githubFeedbackFailed: user-visible application text."
+  },
+  "reliability": "Надёжность {percent}",
+  "@reliability": {
+    "description": "reliability: user-visible application text.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "noChannelDescription": "{channelName} — дополнительной информации нет.",
+  "@noChannelDescription": {
+    "description": "noChannelDescription: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wrongInfo": "Неверные сведения 🏷️",
+  "@wrongInfo": {
+    "description": "wrongInfo: user-visible application text."
+  },
+  "brokenReportThanks": "Сообщение о неработающем канале отправлено. Спасибо! 🙏",
+  "@brokenReportThanks": {
+    "description": "brokenReportThanks: user-visible application text."
+  },
+  "reportWrongInfo": "Сообщить о неверных сведениях",
+  "@reportWrongInfo": {
+    "description": "reportWrongInfo: user-visible application text."
+  },
+  "whatsWrong": "Что неверно?",
+  "@whatsWrong": {
+    "description": "whatsWrong: user-visible application text."
+  },
+  "currentValue": "Сейчас: {value}",
+  "@currentValue": {
+    "description": "currentValue: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "correctValueOptional": "Правильное значение (необязательно)",
+  "@correctValueOptional": {
+    "description": "correctValueOptional: user-visible application text."
+  },
+  "countryExample": "Например, США",
+  "@countryExample": {
+    "description": "countryExample: user-visible application text."
+  },
+  "categoryExample": "Например, Спорт",
+  "@categoryExample": {
+    "description": "categoryExample: user-visible application text."
+  },
+  "leaveBlankCorrection": "Оставьте пустым, если не относится к категории",
+  "@leaveBlankCorrection": {
+    "description": "leaveBlankCorrection: user-visible application text."
+  },
+  "submit": "Отправить",
+  "@submit": {
+    "description": "submit: user-visible application text."
+  },
+  "notApplicable": "Неприменимо",
+  "@notApplicable": {
+    "description": "notApplicable: user-visible application text."
+  },
+  "doesNotBelong": "не относится к этому полю: {value}",
+  "@doesNotBelong": {
+    "description": "doesNotBelong: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueTitle": "[Канал] {channelName} — неверное поле: {field}",
+  "@channelIssueTitle": {
+    "description": "channelIssueTitle: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "openingGithubReport": "Открываем GitHub для отправки сообщения… 📝",
+  "@openingGithubReport": {
+    "description": "openingGithubReport: user-visible application text."
+  },
+  "browserReportFailed": "Не удалось открыть браузер. Сообщите на github.com/tv-viewer-app/tv_viewer",
+  "@browserReportFailed": {
+    "description": "browserReportFailed: user-visible application text."
+  },
+  "ok": "ОК",
+  "@ok": {
+    "description": "ok: user-visible application text."
+  },
+  "programGuide": "Телепрограмма",
+  "@programGuide": {
+    "description": "programGuide: user-visible application text."
+  },
+  "now": "Сейчас",
+  "@now": {
+    "description": "now: user-visible application text."
+  },
+  "next": "Далее",
+  "@next": {
+    "description": "next: user-visible application text."
+  },
+  "noSchedule": "Для этого канала нет телепрограммы.",
+  "@noSchedule": {
+    "description": "noSchedule: user-visible application text."
+  },
+  "noData": "Нет данных",
+  "@noData": {
+    "description": "noData: user-visible application text."
+  },
+  "minutesLeftShort": "Осталось {minutes} мин.",
+  "@minutesLeftShort": {
+    "description": "minutesLeftShort: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "welcome": "Добро пожаловать в TV Viewer",
+  "@welcome": {
+    "description": "welcome: user-visible application text."
+  },
+  "contentNotice": "Уведомление о контенте",
+  "@contentNotice": {
+    "description": "contentNotice: user-visible application text."
+  },
+  "contentNoticeDescription": "Приложение воспроизводит общедоступные IPTV-каналы. Часть контента может быть предназначена для взрослых.",
+  "@contentNoticeDescription": {
+    "description": "contentNoticeDescription: user-visible application text."
+  },
+  "requiredToUseApp": "Обязательно для использования приложения",
+  "@requiredToUseApp": {
+    "description": "requiredToUseApp: user-visible application text."
+  },
+  "consentAnalyticsDescription": "Передавайте данные об использовании, названия каналов, хеши URL и отчёты об ошибках. Хеши могут быть сопоставлены с известными потоками. Выбор можно изменить в настройках.",
+  "@consentAnalyticsDescription": {
+    "description": "consentAnalyticsDescription: user-visible application text."
+  },
+  "exit": "Выйти",
+  "@exit": {
+    "description": "exit: user-visible application text."
+  },
+  "continueAction": "Продолжить",
+  "@continueAction": {
+    "description": "continueAction: user-visible application text."
+  },
+  "channelNameRequired": "Введите название канала",
+  "@channelNameRequired": {
+    "description": "channelNameRequired: user-visible application text."
+  },
+  "streamUrlRequired": "Введите URL потока",
+  "@streamUrlRequired": {
+    "description": "streamUrlRequired: user-visible application text."
+  },
+  "validHttpUrl": "Введите допустимый URL http или https",
+  "@validHttpUrl": {
+    "description": "validHttpUrl: user-visible application text."
+  },
+  "channelContributed": "Канал добавлен! Спасибо за помощь! 🎉",
+  "@channelContributed": {
+    "description": "channelContributed: user-visible application text."
+  },
+  "contributeFailed": "Не удалось добавить канал. Повторите попытку.",
+  "@contributeFailed": {
+    "description": "contributeFailed: user-visible application text."
+  },
+  "contributeChannelTitle": "Добавить канал",
+  "@contributeChannelTitle": {
+    "description": "contributeChannelTitle: user-visible application text."
+  },
+  "channelName": "Название канала",
+  "@channelName": {
+    "description": "channelName: user-visible application text."
+  },
+  "channelNameExample": "Например, BBC World News",
+  "@channelNameExample": {
+    "description": "channelNameExample: user-visible application text."
+  },
+  "countryOptional": "Страна (необязательно)",
+  "@countryOptional": {
+    "description": "countryOptional: user-visible application text."
+  },
+  "countryUkExample": "Например, Великобритания",
+  "@countryUkExample": {
+    "description": "countryUkExample: user-visible application text."
+  },
+  "schedule": "ПРОГРАММА",
+  "@schedule": {
+    "description": "schedule: user-visible application text."
+  },
+  "nowPlaying": "СЕЙЧАС В ЭФИРЕ",
+  "@nowPlaying": {
+    "description": "nowPlaying: user-visible application text."
+  },
+  "nextProgramLabel": "ДАЛЕЕ",
+  "@nextProgramLabel": {
+    "description": "nextProgramLabel: user-visible application text."
+  },
+  "minutesRemaining": "{minutes, plural, one{Осталась {minutes} минута} few{Осталось {minutes} минуты} many{Осталось {minutes} минут} other{Осталось {minutes} минуты}}",
+  "@minutesRemaining": {
+    "description": "minutesRemaining: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "nowProgram": "СЕЙЧАС: {programTitle}",
+  "@nowProgram": {
+    "description": "nowProgram: user-visible application text.",
+    "placeholders": {
+      "programTitle": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "minutesLeftCompact": "• Осталось {minutes} мин.",
+  "@minutesLeftCompact": {
+    "description": "minutesLeftCompact: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "live": "В ЭФИРЕ",
+  "@live": {
+    "description": "live: user-visible application text."
+  },
+  "gotIt": "Понятно",
+  "@gotIt": {
+    "description": "gotIt: user-visible application text."
+  },
+  "pinLockout": "{seconds, plural, one{Слишком много попыток. Повторите через {seconds} секунду.} few{Слишком много попыток. Повторите через {seconds} секунды.} many{Слишком много попыток. Повторите через {seconds} секунд.} other{Слишком много попыток. Повторите через {seconds} секунды.}}",
+  "@pinLockout": {
+    "description": "pinLockout: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pinIncorrect": "{attempts, plural, one{Неверный PIN. Осталась {attempts} попытка.} few{Неверный PIN. Осталось {attempts} попытки.} many{Неверный PIN. Осталось {attempts} попыток.} other{Неверный PIN. Осталось {attempts} попытки.}}",
+  "@pinIncorrect": {
+    "description": "pinIncorrect: user-visible application text.",
+    "placeholders": {
+      "attempts": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scanProgress": "Сканирование: {progress}/{total}",
+  "@scanProgress": {
+    "description": "scanProgress: user-visible application text.",
+    "placeholders": {
+      "progress": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} мин.",
+  "@durationMinutes": {
+    "description": "durationMinutes: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} ч {minutes} мин.",
+  "@durationHoursMinutes": {
+    "description": "durationHoursMinutes: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHours": "{hours} ч",
+  "@durationHours": {
+    "description": "durationHours: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "unknownProgram": "Неизвестная передача",
+  "@unknownProgram": {
+    "description": "unknownProgram: user-visible application text."
+  },
+  "liveBroadcast": "Прямой эфир",
+  "@liveBroadcast": {
+    "description": "liveBroadcast: user-visible application text."
+  },
+  "scheduledProgram": "Запланированная передача",
+  "@scheduledProgram": {
+    "description": "scheduledProgram: user-visible application text."
+  },
+  "noEpg": "Для этого канала нет данных телепрограммы",
+  "@noEpg": {
+    "description": "noEpg: user-visible application text."
+  },
+  "offlineCachedChannels": "Нет сети — показаны сохранённые каналы",
+  "@offlineCachedChannels": {
+    "description": "offlineCachedChannels: user-visible application text."
+  },
+  "noInternetRetry": "Нет интернета. Подключитесь к Wi-Fi или мобильной сети и повторите попытку.",
+  "@noInternetRetry": {
+    "description": "noInternetRetry: user-visible application text."
+  },
+  "checkNetworkRetry": "Нет интернета. Проверьте подключение и повторите попытку.",
+  "@checkNetworkRetry": {
+    "description": "checkNetworkRetry: user-visible application text."
+  },
+  "channelsLoadCached": "Не удалось загрузить каналы. При наличии будут использованы сохранённые данные.",
+  "@channelsLoadCached": {
+    "description": "channelsLoadCached: user-visible application text."
+  },
+  "networkErrorCached": "Ошибка сети — показаны сохранённые каналы",
+  "@networkErrorCached": {
+    "description": "networkErrorCached: user-visible application text."
+  },
+  "channelsLoadRetry": "Не удалось загрузить каналы. Проверьте подключение и повторите попытку.",
+  "@channelsLoadRetry": {
+    "description": "channelsLoadRetry: user-visible application text."
+  },
+  "offlineCannotValidate": "Нельзя проверить каналы без сети",
+  "@offlineCannotValidate": {
+    "description": "offlineCannotValidate: user-visible application text."
+  },
+  "unexpectedError": "Произошла непредвиденная ошибка",
+  "@unexpectedError": {
+    "description": "unexpectedError: user-visible application text."
+  },
+  "unexpectedErrorRecovery": "Повторите попытку. Если проблема сохраняется, перезапустите приложение.",
+  "@unexpectedErrorRecovery": {
+    "description": "unexpectedErrorRecovery: user-visible application text."
+  },
+  "noInternetDetected": "Подключение к интернету не обнаружено",
+  "@noInternetDetected": {
+    "description": "noInternetDetected: user-visible application text."
+  },
+  "wifiRecovery": "Проверьте Wi-Fi или мобильные данные и повторите попытку.",
+  "@wifiRecovery": {
+    "description": "wifiRecovery: user-visible application text."
+  },
+  "cannotConnectServer": "Не удаётся подключиться к серверу",
+  "@cannotConnectServer": {
+    "description": "cannotConnectServer: user-visible application text."
+  },
+  "serverDownRecovery": "Возможно, сервер недоступен. Повторите позже или обратитесь в поддержку.",
+  "@serverDownRecovery": {
+    "description": "serverDownRecovery: user-visible application text."
+  },
+  "networkProblem": "Проблема с сетью",
+  "@networkProblem": {
+    "description": "networkProblem: user-visible application text."
+  },
+  "networkProblemRecovery": "Проверьте интернет:\n• Включите Wi-Fi или мобильные данные\n• Перезапустите роутер\n• Проверьте подключение в других приложениях",
+  "@networkProblemRecovery": {
+    "description": "networkProblemRecovery: user-visible application text."
+  },
+  "connectionTimedOut": "Время ожидания подключения истекло",
+  "@connectionTimedOut": {
+    "description": "connectionTimedOut: user-visible application text."
+  },
+  "timeoutRecovery": "Сервер отвечает слишком долго:\n• Проверьте скорость интернета\n• Повторите через некоторое время\n• Возможно, сервер перегружен",
+  "@timeoutRecovery": {
+    "description": "timeoutRecovery: user-visible application text."
+  },
+  "serverCommunicationFailed": "Не удалось связаться с сервером",
+  "@serverCommunicationFailed": {
+    "description": "serverCommunicationFailed: user-visible application text."
+  },
+  "internetRetryRecovery": "Проверьте интернет и повторите попытку.",
+  "@internetRetryRecovery": {
+    "description": "internetRetryRecovery: user-visible application text."
+  },
+  "serverCommunicationError": "Ошибка связи с сервером",
+  "@serverCommunicationError": {
+    "description": "serverCommunicationError: user-visible application text."
+  },
+  "serverIssueRecovery": "На сервере возникла проблема. Повторите позже.",
+  "@serverIssueRecovery": {
+    "description": "serverIssueRecovery: user-visible application text."
+  },
+  "invalidDataFormat": "Неверный формат данных",
+  "@invalidDataFormat": {
+    "description": "invalidDataFormat: user-visible application text."
+  },
+  "dataFormatRecovery": "Формат плейлиста или потока не поддерживается:\n• Проверьте URL M3U\n• Попробуйте другой источник плейлиста",
+  "@dataFormatRecovery": {
+    "description": "dataFormatRecovery: user-visible application text."
+  },
+  "storageAccessFailed": "Ошибка доступа к хранилищу",
+  "@storageAccessFailed": {
+    "description": "storageAccessFailed: user-visible application text."
+  },
+  "storageAccessRecovery": "Нет доступа к хранилищу устройства:\n• Проверьте свободное место\n• Проверьте разрешения приложения\n• Очистите кеш приложения",
+  "@storageAccessRecovery": {
+    "description": "storageAccessRecovery: user-visible application text."
+  },
+  "unsupportedStreamFormat": "Формат потока не поддерживается",
+  "@unsupportedStreamFormat": {
+    "description": "unsupportedStreamFormat: user-visible application text."
+  },
+  "codecRecovery": "Этот формат видео не воспроизводится:\n• Попробуйте другой поток\n• Возможно, устройство не поддерживает кодек",
+  "@codecRecovery": {
+    "description": "codecRecovery: user-visible application text."
+  },
+  "streamUnavailable": "Поток недоступен",
+  "@streamUnavailable": {
+    "description": "streamUnavailable: user-visible application text."
+  },
+  "streamUnavailableRecovery": "Не удаётся загрузить поток:\n• Возможно, он не в сети\n• Попробуйте другой канал\n• Проверьте интернет",
+  "@streamUnavailableRecovery": {
+    "description": "streamUnavailableRecovery: user-visible application text."
+  },
+  "playbackErrorOccurred": "Произошла ошибка воспроизведения",
+  "@playbackErrorOccurred": {
+    "description": "playbackErrorOccurred: user-visible application text."
+  },
+  "playbackRecovery": "Поток не воспроизводится:\n• Перезапустите воспроизведение\n• Выберите другой поток\n• Проверьте, работает ли поток",
+  "@playbackRecovery": {
+    "description": "playbackRecovery: user-visible application text."
+  },
+  "invalidRequest": "Неверный запрос",
+  "@invalidRequest": {
+    "description": "invalidRequest: user-visible application text."
+  },
+  "invalidRequestRecovery": "Неверный формат запроса. Проверьте URL.",
+  "@invalidRequestRecovery": {
+    "description": "invalidRequestRecovery: user-visible application text."
+  },
+  "authenticationRequired": "Требуется авторизация",
+  "@authenticationRequired": {
+    "description": "authenticationRequired: user-visible application text."
+  },
+  "authenticationRecovery": "Для этого контента нужна авторизация:\n• Проверьте, нужны ли учётные данные\n• Проверьте URL",
+  "@authenticationRecovery": {
+    "description": "authenticationRecovery: user-visible application text."
+  },
+  "accessDenied": "Доступ запрещён",
+  "@accessDenied": {
+    "description": "accessDenied: user-visible application text."
+  },
+  "accessDeniedRecovery": "У вас нет разрешения на доступ к этому контенту.",
+  "@accessDeniedRecovery": {
+    "description": "accessDeniedRecovery: user-visible application text."
+  },
+  "contentNotFound": "Контент не найден",
+  "@contentNotFound": {
+    "description": "contentNotFound: user-visible application text."
+  },
+  "contentNotFoundRecovery": "Запрошенный контент не существует:\n• Проверьте URL\n• Возможно, контент удалён",
+  "@contentNotFoundRecovery": {
+    "description": "contentNotFoundRecovery: user-visible application text."
+  },
+  "serverError": "Ошибка сервера",
+  "@serverError": {
+    "description": "serverError: user-visible application text."
+  },
+  "serverErrorRecovery": "На сервере проблемы:\n• Повторите через несколько минут\n• Возможно, идёт обслуживание",
+  "@serverErrorRecovery": {
+    "description": "serverErrorRecovery: user-visible application text."
+  },
+  "serverStatusError": "Сервер вернул ошибку {statusCode}",
+  "@serverStatusError": {
+    "description": "serverStatusError: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "serverUnexpectedRecovery": "Непредвиденная ошибка сервера. Повторите позже.",
+  "@serverUnexpectedRecovery": {
+    "description": "serverUnexpectedRecovery: user-visible application text."
+  },
+  "playlistEmpty": "Плейлист пуст",
+  "@playlistEmpty": {
+    "description": "playlistEmpty: user-visible application text."
+  },
+  "playlistEmptyRecovery": "В плейлисте M3U нет каналов:\n• Проверьте URL плейлиста\n• Попробуйте другой плейлист",
+  "@playlistEmptyRecovery": {
+    "description": "playlistEmptyRecovery: user-visible application text."
+  },
+  "invalidPlaylistFormat": "Неверный формат плейлиста",
+  "@invalidPlaylistFormat": {
+    "description": "invalidPlaylistFormat: user-visible application text."
+  },
+  "playlistFormatRecovery": "Неверный формат плейлиста:\n• Убедитесь, что это файл M3U\n• Проверьте кодировку\n• Скачайте файл и проверьте содержимое",
+  "@playlistFormatRecovery": {
+    "description": "playlistFormatRecovery: user-visible application text."
+  },
+  "playlistParseFailed": "Не удалось разобрать плейлист",
+  "@playlistParseFailed": {
+    "description": "playlistParseFailed: user-visible application text."
+  },
+  "playlistParseRecovery": "Не удаётся прочитать плейлист:\n• Возможно, файл повреждён\n• Попробуйте другой источник",
+  "@playlistParseRecovery": {
+    "description": "playlistParseRecovery: user-visible application text."
+  },
+  "noValidChannels": "Не найдено допустимых каналов",
+  "@noValidChannels": {
+    "description": "noValidChannels: user-visible application text."
+  },
+  "noValidChannelsRecovery": "В плейлисте нет доступных каналов:\n• Возможно, все каналы не в сети\n• Попробуйте другой плейлист",
+  "@noValidChannelsRecovery": {
+    "description": "noValidChannelsRecovery: user-visible application text."
+  },
+  "playlistError": "Ошибка плейлиста",
+  "@playlistError": {
+    "description": "playlistError: user-visible application text."
+  },
+  "playlistRecovery": "Не удаётся обработать плейлист. Повторите попытку.",
+  "@playlistRecovery": {
+    "description": "playlistRecovery: user-visible application text."
+  },
+  "streamAccessRecovery": "Нет доступа к потоку:\n• Возможно, канал не в сети\n• Попробуйте другой канал",
+  "@streamAccessRecovery": {
+    "description": "streamAccessRecovery: user-visible application text."
+  },
+  "streamLoadTimeout": "Время загрузки потока истекло",
+  "@streamLoadTimeout": {
+    "description": "streamLoadTimeout: user-visible application text."
+  },
+  "streamTimeoutRecovery": "Поток загружается слишком долго:\n• Проверьте скорость интернета\n• Возможно, сервер потока работает медленно\n• Повторите позже",
+  "@streamTimeoutRecovery": {
+    "description": "streamTimeoutRecovery: user-visible application text."
+  },
+  "streamFormatRecovery": "Устройство не воспроизводит этот формат:\n• Попробуйте другой канал\n• Возможно, кодек не поддерживается",
+  "@streamFormatRecovery": {
+    "description": "streamFormatRecovery: user-visible application text."
+  },
+  "streamInitFailed": "Не удалось инициализировать поток",
+  "@streamInitFailed": {
+    "description": "streamInitFailed: user-visible application text."
+  },
+  "streamInitRecovery": "Не удаётся запустить поток:\n• Перезапустите воспроизведение\n• Выберите другой поток",
+  "@streamInitRecovery": {
+    "description": "streamInitRecovery: user-visible application text."
+  },
+  "streamPlaybackError": "Ошибка воспроизведения потока",
+  "@streamPlaybackError": {
+    "description": "streamPlaybackError: user-visible application text."
+  },
+  "streamPlaybackRecovery": "Не удаётся воспроизвести поток. Попробуйте другой канал.",
+  "@streamPlaybackRecovery": {
+    "description": "streamPlaybackRecovery: user-visible application text."
+  },
+  "storageOperationFailed": "Ошибка операции с хранилищем",
+  "@storageOperationFailed": {
+    "description": "storageOperationFailed: user-visible application text."
+  },
+  "storageOperationRecovery": "Нет доступа к хранилищу:\n• Проверьте свободное место\n• Проверьте разрешения\n• Очистите кеш в настройках",
+  "@storageOperationRecovery": {
+    "description": "storageOperationRecovery: user-visible application text."
+  },
+  "logsReadFailed": "Ошибка чтения журналов: {value}",
+  "@logsReadFailed": {
+    "description": "logsReadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "faqAddChannelsQuestion": "Как добавить каналы в приложение?",
+  "@faqAddChannelsQuestion": {
+    "description": "faqAddChannelsQuestion: user-visible application text."
+  },
+  "faqAddChannelsAnswer": "Приложение автоматически загружает каналы из общедоступных IPTV-источников. Нажмите «Сканировать», чтобы проверить их доступность.",
+  "@faqAddChannelsAnswer": {
+    "description": "faqAddChannelsAnswer: user-visible application text."
+  },
+  "faqUnavailableQuestion": "Почему некоторые каналы не работают?",
+  "@faqUnavailableQuestion": {
+    "description": "faqUnavailableQuestion: user-visible application text."
+  },
+  "faqUnavailableAnswer": "IPTV-потоки могут быть недоступны из-за обслуживания серверов, устаревших ссылок или региональных ограничений. Проверьте доступность сканированием.",
+  "@faqUnavailableAnswer": {
+    "description": "faqUnavailableAnswer: user-visible application text."
+  },
+  "faqFavoritesQuestion": "Как сохранить избранные каналы?",
+  "@faqFavoritesQuestion": {
+    "description": "faqFavoritesQuestion: user-visible application text."
+  },
+  "faqFavoritesAnswer": "Нажмите сердечко рядом с каналом, чтобы добавить его в избранное. Откройте избранное сердечком на верхней панели.",
+  "@faqFavoritesAnswer": {
+    "description": "faqFavoritesAnswer: user-visible application text."
+  },
+  "faqExternalQuestion": "Можно ли использовать внешний плеер?",
+  "@faqExternalQuestion": {
+    "description": "faqExternalQuestion: user-visible application text."
+  },
+  "faqExternalAnswer": "Да! Включите «Использовать внешний плеер» в настройках. Поддерживаются VLC, MX Player, MPV и Just Player.",
+  "@faqExternalAnswer": {
+    "description": "faqExternalAnswer: user-visible application text."
+  },
+  "faqFilterQuestion": "Как фильтровать каналы?",
+  "@faqFilterQuestion": {
+    "description": "faqFilterQuestion: user-visible application text."
+  },
+  "faqFilterAnswer": "Используйте три фильтра сверху: тип медиа (ТВ/радио), категория (новости, спорт и т. д.) и страна. Также доступна строка поиска.",
+  "@faqFilterAnswer": {
+    "description": "faqFilterAnswer: user-visible application text."
+  },
+  "faqPipQuestion": "Есть ли режим «картинка в картинке» (PiP)?",
+  "@faqPipQuestion": {
+    "description": "faqPipQuestion: user-visible application text."
+  },
+  "faqPipAnswer": "Да, на Android 8.0 и новее. Во время просмотра нажмите кнопку «Домой» или значок PiP для перехода в плавающее окно.",
+  "@faqPipAnswer": {
+    "description": "faqPipAnswer: user-visible application text."
+  },
+  "faqNetworkQuestion": "Зачем приложению доступ к сети?",
+  "@faqNetworkQuestion": {
+    "description": "faqNetworkQuestion: user-visible application text."
+  },
+  "faqNetworkAnswer": "Сеть нужна для загрузки списков каналов и видео. Личные данные не собираются и не передаются.",
+  "@faqNetworkAnswer": {
+    "description": "faqNetworkAnswer: user-visible application text."
+  },
+  "faqExportQuestion": "Можно ли экспортировать список каналов?",
+  "@faqExportQuestion": {
+    "description": "faqExportQuestion: user-visible application text."
+  },
+  "faqExportAnswer": "Да, функция экспорта в меню с тремя точками на главном экране сохраняет список в файл M3U для других приложений.",
+  "@faqExportAnswer": {
+    "description": "faqExportAnswer: user-visible application text."
+  },
+  "faqBufferingQuestion": "Видео постоянно буферизуется. Что делать?",
+  "@faqBufferingQuestion": {
+    "description": "faqBufferingQuestion: user-visible application text."
+  },
+  "faqBufferingAnswer": "Обычно причина в медленном интернете или перегруженных серверах. Попробуйте:\n• Более быструю сеть\n• Другой канал\n• Внешний плеер с лучшей буферизацией\n• Снизить качество видео в настройках",
+  "@faqBufferingAnswer": {
+    "description": "faqBufferingAnswer: user-visible application text."
+  },
+  "faqReportQuestion": "Как сообщить об ошибке или предложить функцию?",
+  "@faqReportQuestion": {
+    "description": "faqReportQuestion: user-visible application text."
+  },
+  "faqReportAnswer": "Выберите «Связаться с поддержкой» ниже, чтобы отправить письмо. Укажите версию приложения, модель устройства и шаги воспроизведения проблемы.",
+  "@faqReportAnswer": {
+    "description": "faqReportAnswer: user-visible application text."
+  },
+  "troubleshootNetwork": "Проверьте Wi-Fi или мобильные данные. Интернет нужен для загрузки каналов и воспроизведения.",
+  "@troubleshootNetwork": {
+    "description": "troubleshootNetwork: user-visible application text."
+  },
+  "troubleshootPlayback": "Попробуйте:\n1. Проверить зелёную отметку доступности канала\n2. Запустить сканирование\n3. Открыть во внешнем плеере\n4. Перезапустить приложение",
+  "@troubleshootPlayback": {
+    "description": "troubleshootPlayback: user-visible application text."
+  },
+  "troubleshootQuality": "Качество зависит от источника. Некоторые каналы вещают только в SD. Разрешение указано под названием канала.",
+  "@troubleshootQuality": {
+    "description": "troubleshootQuality: user-visible application text."
+  },
+  "troubleshootScan": "Проверка более 5000 каналов может занять 5–10 минут. Потоки проверяются по 5 за раз. Можно прервать проверку и использовать частичные результаты.",
+  "@troubleshootScan": {
+    "description": "troubleshootScan: user-visible application text."
+  },
+  "troubleshootCrashes": "Попробуйте:\n1. Очистить кеш приложения в настройках устройства\n2. Обновить приложение\n3. Перезапустить устройство\n4. Обратиться в поддержку, если проблема сохраняется",
+  "@troubleshootCrashes": {
+    "description": "troubleshootCrashes: user-visible application text."
+  },
+  "legalDescription": "TV Viewer — бесплатное приложение с открытым исходным кодом, собирающее общедоступные IPTV-потоки. Оно не размещает и не предоставляет контент. Все потоки взяты из публичных репозиториев. Пользователи отвечают за соблюдение местных законов и правил.",
+  "@legalDescription": {
+    "description": "legalDescription: user-visible application text."
+  },
+  "physicalScreenSize": "{width}x{height} ({physicalWidth}x{physicalHeight} физических пикселей)",
+  "@physicalScreenSize": {
+    "description": "physicalScreenSize: user-visible application text.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "example": "2"
+      },
+      "height": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalWidth": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalHeight": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "streamTestSuccess": "✓ Поток доступен\nСтатус: {statusCode}\nВремя ответа: {milliseconds} мс\nТип содержимого: {contentType}\nДлина содержимого: {contentLength}",
+  "@streamTestSuccess": {
+    "description": "streamTestSuccess: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      },
+      "milliseconds": {
+        "type": "int",
+        "example": "2"
+      },
+      "contentType": {
+        "type": "String",
+        "example": "value"
+      },
+      "contentLength": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "streamTestFailed": "✗ Проверка потока не удалась\nОшибка: {error}\n\nВозможные причины:\n• Неверный URL\n• Поток не в сети\n• Проблемы с сетью\n• Доступ блокирует брандмауэр",
+  "@streamTestFailed": {
+    "description": "streamTestFailed: user-visible application text.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportHeading": "=== Диагностический отчёт TV Viewer ===",
+  "@reportHeading": {
+    "description": "reportHeading: user-visible application text."
+  },
+  "reportGenerated": "Создан: {value}",
+  "@reportGenerated": {
+    "description": "reportGenerated: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportDeviceHeading": "=== Сведения об устройстве ===",
+  "@reportDeviceHeading": {
+    "description": "reportDeviceHeading: user-visible application text."
+  },
+  "reportModel": "Модель: {value}",
+  "@reportModel": {
+    "description": "reportModel: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportOs": "ОС: {value}",
+  "@reportOs": {
+    "description": "reportOs: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportScreen": "Экран: {value}",
+  "@reportScreen": {
+    "description": "reportScreen: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportAppVersion": "Версия приложения: {value}",
+  "@reportAppVersion": {
+    "description": "reportAppVersion: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportNetworkHeading": "=== Сведения о сети ===",
+  "@reportNetworkHeading": {
+    "description": "reportNetworkHeading: user-visible application text."
+  },
+  "reportConnectionType": "Тип подключения: {value}",
+  "@reportConnectionType": {
+    "description": "reportConnectionType: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStatus": "Состояние: {value}",
+  "@reportStatus": {
+    "description": "reportStatus: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStreamHeading": "=== Результаты проверки потока ===",
+  "@reportStreamHeading": {
+    "description": "reportStreamHeading: user-visible application text."
+  },
+  "reportUrl": "URL: {value}",
+  "@reportUrl": {
+    "description": "reportUrl: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportEnd": "=== Конец отчёта ===",
+  "@reportEnd": {
+    "description": "reportEnd: user-visible application text."
+  },
+  "feedbackIssueBody": "**Оценка:** {stars} ({rating}/5)\n**Категория:** {category}\n**Версия приложения:** v{version}\n\n## Отзыв\n\n{feedback}\n\n---\n_Отправлено из TV Viewer ({time})_\n",
+  "@feedbackIssueBody": {
+    "description": "feedbackIssueBody: user-visible application text.",
+    "placeholders": {
+      "stars": {
+        "type": "String",
+        "example": "value"
+      },
+      "rating": {
+        "type": "int",
+        "example": "2"
+      },
+      "category": {
+        "type": "String",
+        "example": "value"
+      },
+      "version": {
+        "type": "String",
+        "example": "2.10.8"
+      },
+      "feedback": {
+        "type": "String",
+        "example": "value"
+      },
+      "time": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueBody": "### Тип проблемы\n\nНеверное название или категория канала\n\n### Название канала\n\n{channelName}\n\n### Страна / регион\n\n{country}\n\n### Подробности\n\n**Поле:** {field}\n**Текущее значение:** {currentValue}\n**Исправление:** {correction}\n\n_Отправлено из TV Viewer_",
+  "@channelIssueBody": {
+    "description": "channelIssueBody: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "country": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      },
+      "currentValue": {
+        "type": "String",
+        "example": "value"
+      },
+      "correction": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "yes": "Да",
+  "@yes": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "no": "Нет",
+  "@no": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "all": "Все",
+  "@all": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "radio": "Радио",
+  "@radio": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "failed": "Недоступные",
+  "@failed": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "unchecked": "Не проверено",
+  "@unchecked": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "name": "Название",
+  "@name": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "other": "Другое",
+  "@other": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAdult": "Для взрослых",
+  "@categoryAdult": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEntertainment": "Развлечения",
+  "@categoryEntertainment": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryMusic": "Музыка",
+  "@categoryMusic": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReligious": "Религия",
+  "@categoryReligious": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryKids": "Детские",
+  "@categoryKids": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDocumentary": "Документальные",
+  "@categoryDocumentary": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryLifestyle": "Образ жизни",
+  "@categoryLifestyle": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryComedy": "Комедия",
+  "@categoryComedy": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDrama": "Драма",
+  "@categoryDrama": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryHorror": "Ужасы",
+  "@categoryHorror": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAnimation": "Мультфильмы",
+  "@categoryAnimation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReality": "Реалити-шоу",
+  "@categoryReality": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryScience": "Наука",
+  "@categoryScience": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGaming": "Игры",
+  "@categoryGaming": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEducation": "Образование",
+  "@categoryEducation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryWeather": "Погода",
+  "@categoryWeather": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGeneral": "Общие",
+  "@categoryGeneral": {
+    "description": "Display label only; never use as a stored or submitted value."
   }
 }

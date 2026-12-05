@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../l10n/l10n.dart';
 import '../models/epg_info.dart';
 
 /// Widget to display EPG (Electronic Program Guide) information
@@ -56,7 +58,7 @@ class EpgDisplay extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'SCHEDULE',
+                context.l10n.schedule,
                 style: TextStyle(
                   color: isDataAvailable ? Colors.greenAccent : Colors.grey,
                   fontSize: 11,
@@ -67,7 +69,7 @@ class EpgDisplay extends StatelessWidget {
               if (!isDataAvailable) ...[
                 const SizedBox(width: 6),
                 Tooltip(
-                  message: 'EPG data not available for this channel',
+                  message: context.l10n.noEpg,
                   child: Icon(
                     Icons.info_outline,
                     color: Colors.grey.shade400,
@@ -82,7 +84,7 @@ class EpgDisplay extends StatelessWidget {
           // Now Playing
           _buildProgramCard(
             context,
-            label: 'NOW PLAYING',
+            label: context.l10n.nowPlaying,
             labelColor: Colors.redAccent,
             program: nowPlaying,
             showProgress: nowPlaying.isCurrentlyAiring,
@@ -93,7 +95,7 @@ class EpgDisplay extends StatelessWidget {
           // Next Program
           _buildProgramCard(
             context,
-            label: 'NEXT',
+            label: context.l10n.nextProgramLabel,
             labelColor: Colors.blueAccent,
             program: nextProgram,
             showProgress: false,
@@ -153,7 +155,7 @@ class EpgDisplay extends StatelessWidget {
                 ),
               ),
               Text(
-                program.duration,
+                program.localizedDuration(context.l10n),
                 style: const TextStyle(
                   color: Colors.white54,
                   fontSize: 10,
@@ -166,7 +168,7 @@ class EpgDisplay extends StatelessWidget {
           
           // Program title
           Text(
-            program.programTitle,
+            program.localizedTitle(context.l10n),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 14,
@@ -177,10 +179,10 @@ class EpgDisplay extends StatelessWidget {
           ),
           
           // Description (if available)
-          if (program.description != null && program.description!.isNotEmpty) ...[
+          if (program.localizedDescription(context.l10n) != null && program.localizedDescription(context.l10n)!.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
-              program.description!,
+              program.localizedDescription(context.l10n)!,
               style: const TextStyle(
                 color: Colors.white60,
                 fontSize: 12,
@@ -229,7 +231,7 @@ class EpgDisplay extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${program.remainingMinutes} min remaining',
+                  context.l10n.minutesRemaining(program.remainingMinutes),
                   style: const TextStyle(
                     color: Colors.white54,
                     fontSize: 10,
@@ -295,7 +297,7 @@ class CompactEpgDisplay extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'NOW: ${nowPlaying.programTitle}',
+                context.l10n.nowProgram((nowPlaying.localizedTitle(context.l10n)).toString()),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 11,
@@ -319,7 +321,7 @@ class CompactEpgDisplay extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  '• ${nowPlaying.remainingMinutes} min left',
+                  context.l10n.minutesLeftCompact(nowPlaying.remainingMinutes),
                   style: const TextStyle(
                     color: Colors.white54,
                     fontSize: 9,
