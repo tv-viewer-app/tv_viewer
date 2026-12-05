@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SEC-007: Restrict cleartext traffic to known streaming CDN domains only -->
+<!-- Cleartext is permitted: M3U playlists reference stream hosts that cannot
+     be enumerated in advance, and many public IPTV streams are HTTP-only.
+     Restricting cleartext to a CDN allowlist blocks those channels. -->
 <network-security-config>
-    <!-- Default: require HTTPS for all traffic -->
-    <base-config cleartextTrafficPermitted="false">
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system"/>
         </trust-anchors>
