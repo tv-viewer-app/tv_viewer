@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../repositories/channel_repository.dart';
 import '../services/analytics_service.dart';
@@ -214,7 +217,7 @@ class ChannelProvider extends ChangeNotifier {
   bool _showFavoritesOnly = false; // Dedicated favorites toggle
   bool _showAllChannels = false; // Reliable-first default catalog
   // Adult content visibility is controlled solely by ParentalControlsService.isOver18
-  String _errorMessage = ''; // #41: User-facing error message
+  LocalizedMessage? _errorMessage; // #41: User-facing error message
   int _scanProgress = 0;
   int _scanTotal = 0;
   int _workingCount = 0;
@@ -250,7 +253,8 @@ class ChannelProvider extends ChangeNotifier {
   bool get isOffline => _isOffline; // #41
   bool get showFavoritesOnly => _showFavoritesOnly;
   bool get showAllChannels => _showAllChannels;
-  String get errorMessage => _errorMessage; // #41
+  String get errorMessage => errorMessageFor(englishLocalizations);
+  String errorMessageFor(AppLocalizations l10n) => _errorMessage?.call(l10n) ?? ''; // #41
   int get scanProgress => _scanProgress;
   int get scanTotal => _scanTotal;
   int get workingCount => _workingCount;
@@ -281,7 +285,7 @@ class ChannelProvider extends ChangeNotifier {
 
   /// Clear error message
   void clearError() {
-    _errorMessage = '';
+    _errorMessage = null;
     notifyListeners();
   }
 
@@ -289,7 +293,7 @@ class ChannelProvider extends ChangeNotifier {
   Future<void> loadChannels() async {
     logger.info('Loading channels...');
     _isLoading = true;
-    _errorMessage = '';
+    _errorMessage = null;
     notifyListeners();
 
     // Load preferences
@@ -365,7 +369,7 @@ class ChannelProvider extends ChangeNotifier {
       if (await _hasConnectivity()) {
         _fetchChannelsInBackground();
       } else {
-        _errorMessage = 'Offline — showing cached channels';
+        _errorMessage = (l10n) => l10n.offlineCachedChannels;
         logger.info('Offline: using ${cached.length} cached channels');
         notifyListeners();
       }
@@ -377,7 +381,7 @@ class ChannelProvider extends ChangeNotifier {
       } else {
         _isOffline = true;
         _isLoading = false;
-        _errorMessage = 'No internet connection. Connect to WiFi or mobile data and retry.';
+        _errorMessage = (l10n) => l10n.noInternetRetry;
         logger.warning('Offline with no cache — cannot load channels');
         notifyListeners();
       }
@@ -388,7 +392,7 @@ class ChannelProvider extends ChangeNotifier {
   Future<void> fetchChannels() async {
     logger.info('Fetching channels from repositories...');
     _isLoading = true;
-    _errorMessage = '';
+    _errorMessage = null;
     final gen = ++_fetchGeneration; // #80: capture current generation
     notifyListeners();
 
@@ -396,7 +400,7 @@ class ChannelProvider extends ChangeNotifier {
     if (!await _hasConnectivity()) {
       if (gen != _fetchGeneration) return; // #80: stale fetch
       _isLoading = false;
-      _errorMessage = 'No internet connection. Please check your network and try again.';
+      _errorMessage = (l10n) => l10n.checkNetworkRetry;
       notifyListeners();
       return;
     }
@@ -427,7 +431,7 @@ class ChannelProvider extends ChangeNotifier {
       logger.info('Successfully fetched ${channels.length} channels');
       _channels = channels;
       _isOffline = false;
-      _errorMessage = '';
+      _errorMessage = null;
       _updateCategories();
       _rebuildRecentChannelOrder();
       _applyFilters();
@@ -439,7 +443,7 @@ class ChannelProvider extends ChangeNotifier {
     } catch (e, stackTrace) {
       if (gen != _fetchGeneration) return; // #80: stale fetch
       logger.error('Error fetching channels', e, stackTrace);
-      _errorMessage = 'Failed to load channels. Using cached data if available.';
+      _errorMessage = (l10n) => l10n.channelsLoadCached;
       // #41: Fall back to cache on fetch failure
       if (_channels.isEmpty) {
         final cached = await _loadFromCache();
@@ -447,9 +451,9 @@ class ChannelProvider extends ChangeNotifier {
           _channels = cached;
           _updateCategories();
           _applyFilters();
-          _errorMessage = 'Network error — showing cached channels';
+          _errorMessage = (l10n) => l10n.networkErrorCached;
         } else {
-          _errorMessage = 'Could not load channels. Check your connection and retry.';
+          _errorMessage = (l10n) => l10n.channelsLoadRetry;
         }
       }
     } finally {
@@ -484,7 +488,7 @@ class ChannelProvider extends ChangeNotifier {
         logger.info('Background fetch found ${channels.length - _channels.length} new channels');
         _channels = channels;
         _isOffline = false;
-        _errorMessage = '';
+        _errorMessage = null;
         _updateCategories();
         _rebuildRecentChannelOrder();
         _applyFilters();
@@ -630,7 +634,7 @@ class ChannelProvider extends ChangeNotifier {
 
     // #41: Check connectivity before validation
     if (!await _hasConnectivity()) {
-      _errorMessage = 'Cannot validate channels while offline';
+      _errorMessage = (l10n) => l10n.offlineCannotValidate;
       notifyListeners();
       return;
     }

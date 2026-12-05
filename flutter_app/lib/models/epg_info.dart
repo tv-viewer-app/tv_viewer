@@ -1,19 +1,32 @@
+import '../l10n/l10n.dart';
+
 /// Electronic Program Guide (EPG) model
 /// Represents schedule information for a channel
 class EpgInfo {
-  final String programTitle;
-  final String? description;
+  final String? _programTitle;
+  final bool? _placeholderIsNow;
+  String get programTitle => localizedTitle(englishLocalizations);
+  String localizedTitle(AppLocalizations l10n) => _placeholderIsNow == null
+      ? (_programTitle ?? l10n.unknownProgram)
+      : (_placeholderIsNow! ? l10n.liveBroadcast : l10n.scheduledProgram);
+  String? localizedDescription(AppLocalizations l10n) =>
+      _placeholderIsNow == null ? _description : l10n.noEpg;
+  final String? _description;
+  String? get description => localizedDescription(englishLocalizations);
   final DateTime startTime;
   final DateTime endTime;
   final String? category;
   
   EpgInfo({
-    required this.programTitle,
-    this.description,
+    required String? programTitle,
+    bool? placeholderIsNow,
+    String? description,
     required this.startTime,
     required this.endTime,
     this.category,
-  });
+  }) : _programTitle = programTitle,
+       _placeholderIsNow = placeholderIsNow,
+       _description = description;
   
   /// Calculate program progress (0.0 to 1.0)
   double get progress {
@@ -47,14 +60,16 @@ class EpgInfo {
   }
   
   /// Format duration (e.g., "90 min")
-  String get duration {
+  String get duration => localizedDuration(englishLocalizations);
+
+  String localizedDuration(AppLocalizations l10n) {
     final minutes = endTime.difference(startTime).inMinutes;
     if (minutes < 60) {
-      return '$minutes min';
+      return l10n.durationMinutes(minutes);
     } else {
       final hours = minutes ~/ 60;
       final mins = minutes % 60;
-      return mins > 0 ? '${hours}h ${mins}min' : '${hours}h';
+      return mins > 0 ? l10n.durationHoursMinutes(hours, mins) : l10n.durationHours(hours);
     }
   }
   
@@ -64,7 +79,7 @@ class EpgInfo {
   
   factory EpgInfo.fromJson(Map<String, dynamic> json) {
     return EpgInfo(
-      programTitle: json['programTitle'] ?? json['title'] ?? 'Unknown Program',
+      programTitle: json['programTitle'] ?? json['title'],
       description: json['description'],
       startTime: DateTime.parse(json['startTime']),
       endTime: DateTime.parse(json['endTime']),
@@ -89,8 +104,8 @@ class EpgInfo {
     final endTime = startTime.add(const Duration(hours: 1));
     
     return EpgInfo(
-      programTitle: isNow ? 'Live Broadcast' : 'Scheduled Program',
-      description: 'EPG data not available for this channel',
+      programTitle: null,
+      placeholderIsNow: isNow,
       startTime: startTime,
       endTime: endTime,
     );

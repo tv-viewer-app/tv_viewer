@@ -1,14 +1,17 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../l10n/l10n.dart';
 import '../services/parental_controls_service.dart';
 
 /// Reusable PIN entry dialog with 4 auto-advancing digit fields,
 /// shake animation on wrong PIN, and lockout countdown display.
 class PinDialog extends StatefulWidget {
   /// Title displayed at the top of the dialog.
-  final String title;
+  final String? title;
 
   /// Optional subtitle/description text.
   final String? subtitle;
@@ -21,7 +24,7 @@ class PinDialog extends StatefulWidget {
 
   const PinDialog({
     super.key,
-    this.title = 'Enter PIN',
+    this.title,
     this.subtitle,
     required this.onSubmit,
     this.showCancel = true,
@@ -30,7 +33,7 @@ class PinDialog extends StatefulWidget {
   /// Show the PIN dialog and return true if PIN was verified successfully.
   static Future<bool> show(
     BuildContext context, {
-    String title = 'Enter PIN',
+    String? title,
     String? subtitle,
     required Future<bool> Function(String pin) onSubmit,
     bool showCancel = true,
@@ -64,7 +67,7 @@ class _PinDialogState extends State<PinDialog>
   late Animation<double> _shakeAnimation;
 
   bool _isVerifying = false;
-  String? _errorMessage;
+  LocalizedMessage? _errorMessage;
   Timer? _lockoutTimer;
   int _lockoutSeconds = 0;
 
@@ -117,7 +120,7 @@ class _PinDialogState extends State<PinDialog>
   void _startLockoutCountdown() {
     _lockoutTimer?.cancel();
     setState(() {
-      _errorMessage = 'Too many attempts. Try again in $_lockoutSeconds seconds.';
+      _errorMessage = (l10n) => l10n.pinLockout(_lockoutSeconds);
     });
     _lockoutTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
@@ -131,8 +134,7 @@ class _PinDialogState extends State<PinDialog>
           _errorMessage = null;
           _lockoutSeconds = 0;
         } else {
-          _errorMessage =
-              'Too many attempts. Try again in $_lockoutSeconds seconds.';
+          _errorMessage = (l10n) => l10n.pinLockout(_lockoutSeconds);
         }
       });
     });
@@ -200,9 +202,7 @@ class _PinDialogState extends State<PinDialog>
         _startLockoutCountdown();
       } else {
         setState(() {
-          _errorMessage = 'Incorrect PIN. '
-              '${ParentalControlsService.maxFailedAttempts - service.failedAttempts} '
-              'attempts remaining.';
+          _errorMessage = (l10n) => l10n.pinIncorrect(ParentalControlsService.maxFailedAttempts - service.failedAttempts);
         });
       }
 
@@ -234,7 +234,7 @@ class _PinDialogState extends State<PinDialog>
     final theme = Theme.of(context);
 
     return AlertDialog(
-      title: Text(widget.title, textAlign: TextAlign.center),
+      title: Text(widget.title ?? context.l10n.enterPin, textAlign: TextAlign.center),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -304,7 +304,7 @@ class _PinDialogState extends State<PinDialog>
           if (_errorMessage != null) ...[
             const SizedBox(height: 16),
             Text(
-              _errorMessage!,
+              _errorMessage!(context.l10n),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
@@ -327,7 +327,7 @@ class _PinDialogState extends State<PinDialog>
         if (widget.showCancel)
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
       ],
     );

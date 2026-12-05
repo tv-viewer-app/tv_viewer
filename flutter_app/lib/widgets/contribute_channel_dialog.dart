@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../utils/error_handler.dart';
+import '../l10n/l10n.dart';
 import '../services/shared_db_service.dart';
 
 /// Modal dialog for users to contribute new channel discoveries.
@@ -56,20 +59,20 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
 
   String? _validateName(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Channel name is required';
+      return context.l10n.channelNameRequired;
     }
     return null;
   }
 
   String? _validateUrl(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Stream URL is required';
+      return context.l10n.streamUrlRequired;
     }
     final uri = Uri.tryParse(value.trim());
     if (uri == null ||
         !uri.hasScheme ||
         !(uri.scheme == 'http' || uri.scheme == 'https')) {
-      return 'Enter a valid http or https URL';
+      return context.l10n.validHttpUrl;
     }
     return null;
   }
@@ -97,8 +100,8 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
 
       if (success) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Channel contributed! Thanks for helping! 🎉'),
+          SnackBar(
+            content: Text(context.l10n.channelContributed),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -106,7 +109,7 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Failed to contribute channel. Please try again.'),
+            content: Text(context.l10n.contributeFailed),
             behavior: SnackBarBehavior.floating,
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
@@ -116,7 +119,7 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Error: $e'),
+          content: Text(context.l10n.errorDetail(ErrorHandler.handle(e).localizedUserMessage(context.l10n))),
           behavior: SnackBarBehavior.floating,
           backgroundColor: Theme.of(context).colorScheme.error,
         ),
@@ -137,9 +140,9 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
         children: [
           Icon(Icons.add_circle_outline, color: theme.colorScheme.primary),
           const SizedBox(width: 8),
-          const Expanded(
+          Expanded(
             child: Text(
-              'Contribute a Channel',
+              context.l10n.contributeChannelTitle,
               style: TextStyle(fontSize: 18),
             ),
           ),
@@ -154,9 +157,9 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
               // Channel Name
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Channel Name',
-                  hintText: 'e.g. BBC World News',
+                decoration: InputDecoration(
+                  labelText: context.l10n.channelName,
+                  hintText: context.l10n.channelNameExample,
                   prefixIcon: Icon(Icons.tv),
                   border: OutlineInputBorder(),
                 ),
@@ -169,8 +172,8 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
               // Stream URL
               TextFormField(
                 controller: _urlController,
-                decoration: const InputDecoration(
-                  labelText: 'Stream URL',
+                decoration: InputDecoration(
+                  labelText: context.l10n.streamUrl,
                   hintText: 'https://example.com/stream.m3u8',
                   prefixIcon: Icon(Icons.link),
                   border: OutlineInputBorder(),
@@ -185,15 +188,15 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
               // Category dropdown
               DropdownButtonFormField<String>(
                 value: _selectedCategory,
-                decoration: const InputDecoration(
-                  labelText: 'Category',
+                decoration: InputDecoration(
+                  labelText: context.l10n.category,
                   prefixIcon: Icon(Icons.category),
                   border: OutlineInputBorder(),
                 ),
                 items: _categories
                     .map((cat) => DropdownMenuItem(
                           value: cat,
-                          child: Text(cat),
+                          child: Text(categoryLabel(context.l10n, cat)),
                         ))
                     .toList(),
                 onChanged: _isSubmitting
@@ -209,9 +212,9 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
               // Country (optional)
               TextFormField(
                 controller: _countryController,
-                decoration: const InputDecoration(
-                  labelText: 'Country (optional)',
-                  hintText: 'e.g. United Kingdom',
+                decoration: InputDecoration(
+                  labelText: context.l10n.countryOptional,
+                  hintText: context.l10n.countryUkExample,
                   prefixIcon: Icon(Icons.public),
                   border: OutlineInputBorder(),
                 ),
@@ -226,7 +229,7 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
       actions: [
         TextButton(
           onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton.icon(
           onPressed: _isSubmitting ? null : _submit,
@@ -240,7 +243,7 @@ class _ContributeChannelDialogState extends State<ContributeChannelDialog> {
                   ),
                 )
               : const Icon(Icons.send),
-          label: const Text('Submit'),
+          label: Text(context.l10n.submit),
         ),
       ],
     );

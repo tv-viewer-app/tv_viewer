@@ -1,9 +1,12 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
+
+import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../providers/channel_provider.dart';
 import '../services/analytics_service.dart';
@@ -242,7 +245,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   bool _showMapFallback = false;
   bool _tileRecoveryScheduled = false;
   int _tileErrorCount = 0;
-  String _mapFallbackMessage = 'Map unavailable - check network connection';
+  String get _mapFallbackMessage => context.l10n.mapUnavailable;
 
   late final AnimationController _pulseController;
   late final Animation<double> _pulseAnim;
@@ -322,7 +325,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
     setState(() {
       _showMapFallback = true;
-      _mapFallbackMessage = 'Map unavailable - check network connection';
+
     });
   }
 
@@ -363,7 +366,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
             ),
             const SizedBox(height: 8),
             Text(
-              'You can keep browsing channels without the map.',
+              context.l10n.browseWithoutMap,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -468,10 +471,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         MediaQuery.of(context).orientation == Orientation.landscape;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('🗺️ World Map'),
+        title: Text(context.l10n.mapTitle),
         actions: [
           _FilterChip(
-            label: 'Favorites',
+            label: context.l10n.favorites,
             icon: Icons.star_rounded,
             active: _favoritesOnly,
             activeColor: Colors.amber,
@@ -479,7 +482,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           ),
           const SizedBox(width: 4),
           _FilterChip(
-            label: 'Working',
+            label: context.l10n.working,
             icon: Icons.wifi_rounded,
             active: _hideOffline,
             activeColor: Colors.green,
@@ -649,10 +652,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                 ),
                           ),
                         ),
-                        _CountBadge(count: channels.length, label: 'total'),
+                        _CountBadge(count: channels.length, label: context.l10n.total),
                         const SizedBox(width: 8),
                         _CountBadge(
-                            count: working, label: 'live', color: Colors.green),
+                            count: working, label: context.l10n.liveCountLabel, color: Colors.green),
                       ],
                     ),
                     const SizedBox(height: 10),
@@ -734,11 +737,11 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (ch.country != null) _infoRow('Country', ch.country!),
-            if (ch.category != null) _infoRow('Category', ch.category!),
-            if (ch.language != null) _infoRow('Language', ch.language!),
-            _infoRow('Status', ch.isWorking ? 'Working ✅' : 'Offline ❌'),
-            if (ch.resolution != null) _infoRow('Resolution', ch.resolution!),
+            if (ch.country != null) _infoRow(context.l10n.country, ch.country!),
+            if (ch.category != null) _infoRow(context.l10n.category, ch.category!),
+            if (ch.language != null) _infoRow(context.l10n.language, ch.language!),
+            _infoRow(context.l10n.status, ch.isWorking ? context.l10n.workingStatus : context.l10n.offlineStatus),
+            if (ch.resolution != null) _infoRow(context.l10n.resolution, ch.resolution!),
           ],
         ),
         actions: [
@@ -747,7 +750,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
               isFav ? Icons.star : Icons.star_border,
               color: isFav ? Colors.amber : null,
             ),
-            label: Text(isFav ? 'Unfavorite' : 'Favorite'),
+            label: Text(isFav ? context.l10n.unfavorite : context.l10n.favorite),
             onPressed: () {
               provider.toggleFavorite(ch);
               Navigator.pop(ctx);
@@ -755,7 +758,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           ),
           FilledButton.icon(
             icon: const Icon(Icons.play_arrow),
-            label: const Text('Play'),
+            label: Text(context.l10n.play),
             onPressed: () {
               Navigator.pop(ctx);
               _playChannel(ch);
@@ -1039,21 +1042,21 @@ class _StatsBar extends StatelessWidget {
               children: [
                 _StatItem(
                   value: countries,
-                  label: 'Countries',
+                  label: context.l10n.countries,
                   color: const Color(0xFF4DA6FF),
                   compact: isLandscape,
                 ),
                 _divider(),
                 _StatItem(
                   value: channels,
-                  label: 'Channels',
+                  label: context.l10n.channels,
                   color: const Color(0xFF4DA6FF),
                   compact: isLandscape,
                 ),
                 _divider(),
                 _StatItem(
                   value: working,
-                  label: 'Working',
+                  label: context.l10n.working,
                   color: Colors.green,
                   compact: isLandscape,
                 ),

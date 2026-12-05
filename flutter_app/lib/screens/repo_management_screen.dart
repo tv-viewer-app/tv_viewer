@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../l10n/l10n.dart';
 import '../services/settings_service.dart';
 import '../services/m3u_service.dart';
 
@@ -55,7 +57,7 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
         _isCustom = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Repositories reset to defaults')),
+        SnackBar(content: Text(context.l10n.repositoriesReset)),
       );
     }
   }
@@ -65,12 +67,12 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Add Repository'),
+        title: Text(context.l10n.addRepository),
         content: TextField(
           controller: controller,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             hintText: 'https://example.com/playlist.m3u',
-            labelText: 'Repository URL',
+            labelText: context.l10n.repositoryUrl,
             prefixIcon: Icon(Icons.link),
           ),
           keyboardType: TextInputType.url,
@@ -80,11 +82,11 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(controller.text),
-            child: const Text('Add'),
+            child: Text(context.l10n.add),
           ),
         ],
       ),
@@ -104,7 +106,7 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
       if (_repos.contains(url)) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Repository already exists')),
+            SnackBar(content: Text(context.l10n.repositoryExists)),
           );
         }
         return;
@@ -118,13 +120,13 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
   String? _validateUrl(String url) {
     final uri = Uri.tryParse(url);
     if (uri == null || !uri.hasScheme) {
-      return 'Invalid URL format';
+      return context.l10n.invalidUrlFormat;
     }
     if (uri.scheme != 'http' && uri.scheme != 'https') {
-      return 'URL must use http or https';
+      return context.l10n.urlSchemeRequired;
     }
     if (uri.host.isEmpty) {
-      return 'URL must have a valid host';
+      return context.l10n.urlHostRequired;
     }
     return null; // Valid
   }
@@ -136,9 +138,9 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Removed repository'),
+          content: Text(context.l10n.repositoryRemoved),
           action: SnackBarAction(
-            label: 'Undo',
+            label: context.l10n.undo,
             onPressed: () {
               setState(() {
                 if (!_repos.contains(url)) {
@@ -161,7 +163,7 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Manage Repositories'),
+        title: Text(context.l10n.manageRepositoriesTitle),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -170,13 +172,13 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
               }
             },
             itemBuilder: (_) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'reset',
                 child: Row(
                   children: [
                     Icon(Icons.restore),
                     SizedBox(width: 8),
-                    Text('Reset to Defaults'),
+                    Text(context.l10n.resetDefaults),
                   ],
                 ),
               ),
@@ -207,8 +209,8 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
                       const SizedBox(width: 8),
                       Text(
                         _isCustom
-                            ? 'Custom repositories (${_repos.length})'
-                            : 'Default repositories (${_repos.length})',
+                            ? context.l10n.customRepositoriesCount(_repos.length)
+                            : context.l10n.defaultRepositoriesCount(_repos.length),
                         style: TextStyle(
                           fontSize: 13,
                           color: _isCustom
@@ -229,14 +231,14 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
                               Icon(Icons.playlist_remove, size: 48, color: colorScheme.outline),
                               const SizedBox(height: 8),
                               Text(
-                                'No repositories',
+                                context.l10n.noRepositories,
                                 style: TextStyle(color: colorScheme.outline),
                               ),
                               const SizedBox(height: 16),
                               FilledButton.icon(
                                 onPressed: _resetToDefaults,
                                 icon: const Icon(Icons.restore),
-                                label: const Text('Reset to Defaults'),
+                                label: Text(context.l10n.resetDefaults),
                               ),
                             ],
                           ),
@@ -288,7 +290,7 @@ class _RepoManagementScreenState extends State<RepoManagementScreen> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _addRepo,
-        tooltip: 'Add Repository',
+        tooltip: context.l10n.addRepository,
         child: const Icon(Icons.add),
       ),
     );

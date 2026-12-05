@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+
+import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../providers/channel_provider.dart';
 import '../services/background_audio_service.dart';
@@ -24,7 +26,8 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
   Channel? _currentStation;
   bool _isPlaying = false;
   bool _isLoading = false;
-  String? _error;
+  LocalizedMessage? _errorText;
+  String? get _error => _errorText?.call(context.l10n);
   double _volume = 1.0;
   String _selectedGenre = 'All';
   String _searchQuery = '';
@@ -134,7 +137,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
       _currentStation = station;
       _isLoading = true;
       _isPlaying = false;
-      _error = null;
+      _errorText = null;
     });
 
     try {
@@ -142,7 +145,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
       if (url.isEmpty) {
         setState(() {
           _isLoading = false;
-          _error = 'No stream URL';
+          _errorText = (l10n) => l10n.noStreamUrl;
         });
         return;
       }
@@ -170,9 +173,9 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
         if (playing != _isPlaying) {
           setState(() => _isPlaying = playing);
         }
-        if (_controller?.value.hasError == true && _error == null) {
+        if (_controller?.value.hasError == true && _errorText == null) {
           setState(() {
-            _error = 'Playback error';
+            _errorText = (l10n) => l10n.playbackError;
             _isLoading = false;
             _isPlaying = false;
           });
@@ -207,7 +210,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _error = 'Failed to play station';
+        _errorText = (l10n) => l10n.stationPlayFailed;
       });
     }
   }
@@ -229,7 +232,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
     setState(() {
       _isPlaying = false;
       _isLoading = false;
-      _error = null;
+      _errorText = null;
       _currentStation = null;
     });
   }
@@ -241,7 +244,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('📻 Radio'),
+        title: Text(context.l10n.radioTitle),
         actions: [
           // Favorites toggle
           Consumer<ChannelProvider>(
@@ -253,8 +256,8 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
                   color: _showFavoritesOnly ? Colors.red : null,
                 ),
                 tooltip: _showFavoritesOnly
-                    ? 'Show all stations'
-                    : 'Show favorites ($favCount)',
+                    ? context.l10n.showAllStations
+                    : context.l10n.showFavoritesCount(favCount),
                 onPressed: () => setState(() => _showFavoritesOnly = !_showFavoritesOnly),
               );
             },
@@ -262,7 +265,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
           if (_genres.length > 2)
             PopupMenuButton<String>(
               icon: const Icon(Icons.filter_list),
-              tooltip: 'Filter by genre',
+              tooltip: context.l10n.filterGenre,
               onSelected: (genre) => setState(() => _selectedGenre = genre),
               itemBuilder: (_) => _genres
                   .map((g) => PopupMenuItem(
@@ -274,7 +277,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
                                   size: 18, color: theme.colorScheme.primary),
                             if (g == _selectedGenre)
                               const SizedBox(width: 8),
-                            Text(g),
+                            Text(g == 'All' ? context.l10n.all : g == 'Other' ? context.l10n.other : g),
                           ],
                         ),
                       ))
@@ -293,7 +296,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search radio stations...',
+                hintText: context.l10n.searchStationsHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
@@ -327,7 +330,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
                       size: 16,
                       color: _showFavoritesOnly ? Colors.red : null,
                     ),
-                    label: const Text('Favorites', style: TextStyle(fontSize: 12)),
+                    label: Text(context.l10n.favorites, style: TextStyle(fontSize: 12)),
                     selected: _showFavoritesOnly,
                     onSelected: (_) =>
                         setState(() => _showFavoritesOnly = !_showFavoritesOnly),
@@ -337,7 +340,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
                 final genre = _genres[i - 1];
                 final selected = genre == _selectedGenre;
                 return FilterChip(
-                  label: Text(genre, style: const TextStyle(fontSize: 12)),
+                  label: Text(genre == 'All' ? context.l10n.all : genre == 'Other' ? context.l10n.other : genre, style: const TextStyle(fontSize: 12)),
                   selected: selected,
                   onSelected: (_) =>
                       setState(() => _selectedGenre = genre),
@@ -363,10 +366,10 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
                         const SizedBox(height: 12),
                         Text(
                           _showFavoritesOnly
-                              ? 'No favorite radio stations yet.\nTap the ♥ on a station to add it.'
+                              ? context.l10n.noFavoriteStations
                               : _radioChannels.isEmpty
-                                  ? 'No radio stations found.\nScan channels to discover stations.'
-                                  : 'No stations match your filter.',
+                                  ? context.l10n.noStations
+                                  : context.l10n.noStationsMatch,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyLarge?.copyWith(
                             color: theme.colorScheme.onSurface.withOpacity(0.5),
@@ -532,7 +535,7 @@ class _RadioScreenState extends State<RadioScreen> with WidgetsBindingObserver {
               color: isFav ? Colors.red : theme.colorScheme.onSurface.withOpacity(0.4),
               size: 20,
             ),
-            tooltip: isFav ? 'Remove from favorites' : 'Add to favorites',
+            tooltip: isFav ? context.l10n.removeFavorite : context.l10n.addFavorite,
             onPressed: () {
               provider.toggleFavorite(station);
               setState(() {});
