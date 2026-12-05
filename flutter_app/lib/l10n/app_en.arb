@@ -2441,5 +2441,37 @@
   "categoryGeneral": "General",
   "@categoryGeneral": {
     "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "FMStream directory is empty",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "The FMStream.org directory returned no content:\n• Check your internet connection\n• Verify FMStream.org is accessible\n• Try again later",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "No radio stations found",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "Could not find any radio stations in FMStream directory:\n• The directory format may have changed\n• Try refreshing the channel list\n• Contact support if issue persists",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "Failed to parse FMStream directory",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "Unable to parse the FMStream.org directory:\n• The site format may have changed\n• Check for app updates\n• Try again later",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "Unknown FMStream error",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "An unknown error occurred with FMStream:\n• Try again later\n• Contact support if issue persists",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
   }
 }

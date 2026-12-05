@@ -2441,5 +2441,37 @@
   "categoryGeneral": "ທົ່ວໄປ",
   "@categoryGeneral": {
     "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "ລາຍການ FMStream ຫວ່າງເປົ່າ",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "ລາຍການ FMStream.org ບໍ່ໄດ້ສົ່ງເນື້ອຫາກັບຄືນມາ:\n• ກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງທ່ານ\n• ກວດສອບວ່າສາມາດເຂົ້າເຖິງ FMStream.org ໄດ້\n• ລອງໃໝ່ພາຍຫຼັງ",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "ບໍ່ພົບສະຖານີວິທະຍຸ",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "ບໍ່ພົບສະຖານີວິທະຍຸໃນລາຍການ FMStream:\n• ຮູບແບບຂອງລາຍການອາດມີການປ່ຽນແປງ\n• ລອງໂຫຼດລາຍການຊ່ອງໃໝ່\n• ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຫາກບັນຫາຍັງຄົງຢູ່",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "ບໍ່ສາມາດປະມວນຜົນລາຍການ FMStream ໄດ້",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "ບໍ່ສາມາດປະມວນຜົນລາຍການ FMStream.org ໄດ້:\n• ຮູບແບບຂອງເວັບໄຊອາດມີການປ່ຽນແປງ\n• ກວດສອບການອັບເດດແອັບ\n• ລອງໃໝ່ພາຍຫຼັງ",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "ຂໍ້ຜິດພາດ FMStream ທີ່ບໍ່ຮູ້ຈັກ",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກກັບ FMStream:\n• ລອງໃໝ່ພາຍຫຼັງ\n• ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຫາກບັນຫາຍັງຄົງຢູ່",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
   }
 }

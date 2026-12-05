@@ -2441,5 +2441,37 @@
   "categoryGeneral": "Общие",
   "@categoryGeneral": {
     "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "Каталог FMStream пуст",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "Каталог FMStream.org не вернул содержимое:\n• Проверьте подключение к интернету\n• Убедитесь, что сайт FMStream.org доступен\n• Повторите попытку позже",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "Радиостанции не найдены",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "В каталоге FMStream не удалось найти радиостанции:\n• Возможно, формат каталога изменился\n• Попробуйте обновить список каналов\n• Если проблема сохраняется, обратитесь в службу поддержки",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "Не удалось обработать каталог FMStream",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "Не удалось обработать каталог FMStream.org:\n• Возможно, формат сайта изменился\n• Проверьте наличие обновлений приложения\n• Повторите попытку позже",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "Неизвестная ошибка FMStream",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "При работе с FMStream произошла неизвестная ошибка:\n• Повторите попытку позже\n• Если проблема сохраняется, обратитесь в службу поддержки",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
   }
 }

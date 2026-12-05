@@ -2441,5 +2441,37 @@
   "categoryGeneral": "综合",
   "@categoryGeneral": {
     "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "FMStream 目录为空",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "FMStream.org 目录未返回任何内容：\n• 检查您的网络连接\n• 确认可以访问 FMStream.org\n• 请稍后重试",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "未找到广播电台",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "未能在 FMStream 目录中找到任何广播电台：\n• 目录格式可能已更改\n• 尝试刷新频道列表\n• 如果问题仍然存在，请联系支持人员",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "无法解析 FMStream 目录",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "无法解析 FMStream.org 目录：\n• 网站格式可能已更改\n• 检查应用更新\n• 请稍后重试",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "未知的 FMStream 错误",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "FMStream 发生未知错误：\n• 请稍后重试\n• 如果问题仍然存在，请联系支持人员",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
   }
 }

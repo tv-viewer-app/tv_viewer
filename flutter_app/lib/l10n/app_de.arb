@@ -2441,5 +2441,37 @@
   "categoryGeneral": "Allgemein",
   "@categoryGeneral": {
     "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "Das FMStream-Verzeichnis ist leer",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "Das Verzeichnis von FMStream.org hat keine Inhalte zurückgegeben:\n• Prüfen Sie Ihre Internetverbindung\n• Prüfen Sie, ob FMStream.org erreichbar ist\n• Versuchen Sie es später erneut",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "Keine Radiosender gefunden",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "Im FMStream-Verzeichnis wurden keine Radiosender gefunden:\n• Das Format des Verzeichnisses wurde möglicherweise geändert\n• Aktualisieren Sie die Senderliste\n• Wenden Sie sich an den Support, wenn das Problem weiterhin besteht",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "Das FMStream-Verzeichnis konnte nicht verarbeitet werden",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "Das Verzeichnis von FMStream.org konnte nicht verarbeitet werden:\n• Das Format der Website wurde möglicherweise geändert\n• Suchen Sie nach App-Updates\n• Versuchen Sie es später erneut",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "Unbekannter FMStream-Fehler",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "Bei FMStream ist ein unbekannter Fehler aufgetreten:\n• Versuchen Sie es später erneut\n• Wenden Sie sich an den Support, wenn das Problem weiterhin besteht",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
   }
 }
