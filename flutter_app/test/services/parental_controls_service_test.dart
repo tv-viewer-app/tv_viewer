@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tv_viewer/services/parental_controls_service.dart';
+import 'package:tv_viewer/models/channel.dart';
 
 /// Unit tests for ParentalControlsService
 /// Ported from Python: utils/parental.py test scenarios
@@ -166,6 +167,23 @@ void main() {
         service.isChannelBlocked(category: 'News'),
         isFalse,
       );
+    });
+
+    test('blocks adult aliases after JSON and M3U normalization', () async {
+      await service.setupPin('1234');
+      for (final category in ['Adult', 'adult', 'XXX', 'NSFW']) {
+        final fromJson = Channel.fromJson({
+          'name': 'Test', 'category': category,
+        });
+        final fromM3u = Channel.fromM3ULine(
+          '#EXTINF:-1 group-title="$category",Test',
+          'http://example.com/live',
+        );
+        for (final channel in [fromJson, fromM3u]) {
+          expect(channel.category, 'Adult');
+          expect(service.isChannelBlocked(category: channel.category), isTrue);
+        }
+      }
     });
 
     test('isChannelBlocked checks age-based adult filtering', () async {

@@ -57,7 +57,7 @@ class Channel {
   /// Normalize category by splitting on semicolons and taking first meaningful part
   /// Canonical categories — must match utils/normalize.py CANONICAL_CATEGORIES
   static const canonicalCategories = [
-    'Documentary', 'Education', 'Entertainment', 'General', 'Kids',
+    'Adult', 'Documentary', 'Education', 'Entertainment', 'General', 'Kids',
     'Lifestyle', 'Movies', 'Music', 'Nature', 'News', 'Radio',
     'Religious', 'Shopping', 'Sports', 'Weather',
   ];
@@ -169,7 +169,7 @@ class Channel {
     'nature': 'Nature', 'animals': 'Nature', 'animals & nature': 'Nature',
     'wildlife': 'Nature',
     'entertainment': 'Entertainment', 'lifestyle': 'Lifestyle',
-    'adult': 'General', 'xxx': 'General',
+    'adult': 'Adult', 'xxx': 'Adult', 'nsfw': 'Adult',
   };
 
   /// Name-based category patterns for channels with no/General category
@@ -510,9 +510,15 @@ class Channel {
     String? language;
     String mediaType = 'TV';
 
-    // Parse EXTINF line
-    if (info.contains(',')) {
-      name = info.split(',').last.trim();
+    // The first comma outside quoted attributes separates the display name.
+    var inQuotes = false;
+    for (var i = 0; i < info.length; i++) {
+      if (info[i] == '"') {
+        inQuotes = !inQuotes;
+      } else if (info[i] == ',' && !inQuotes) {
+        name = info.substring(i + 1).trim();
+        break;
+      }
     }
 
     // Repair double-encoded UTF-8 (Hebrew/Arabic names showing as ×§×¨×™×ª)
@@ -629,9 +635,9 @@ class Channel {
         final lastChecked = lastCheckedRaw != null
             ? DateTime.parse(lastCheckedRaw.toString())
             : null;
-        final isWorking = status.isNotEmpty
-            ? status == 'working'
-            : (json['is_working'] ?? json['isWorking'] ?? true) as bool;
+        // Preserve explicit health flags, including unchecked cached channels.
+        final isWorking = (json['is_working'] ?? json['isWorking'] ??
+            (status.isEmpty || status == 'unchecked' || status == 'working')) as bool;
         // Use primary URL for country normalization
         final primaryUrl = urls.isNotEmpty ? urls[0] : '';
 
