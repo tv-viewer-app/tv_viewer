@@ -1,0 +1,195 @@
+{
+  "@@locale": "en",
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings — home control or settings entry point."
+  },
+  "filters": "Filters",
+  "@filters": {
+    "description": "Filters — home control or settings entry point."
+  },
+  "contributeChannel": "Contribute Channel",
+  "@contributeChannel": {
+    "description": "Contribute Channel — home control or settings entry point."
+  },
+  "worldMap": "World Map",
+  "@worldMap": {
+    "description": "World Map — home control or settings entry point."
+  },
+  "stopScan": "Stop Scan",
+  "@stopScan": {
+    "description": "Stop Scan — home control or settings entry point."
+  },
+  "scanChannels": "Scan Channels",
+  "@scanChannels": {
+    "description": "Scan Channels — home control or settings entry point."
+  },
+  "sortChannels": "Sort Channels",
+  "@sortChannels": {
+    "description": "Sort Channels — home control or settings entry point."
+  },
+  "sortSmart": "Smart",
+  "@sortSmart": {
+    "description": "Smart — home control or settings entry point."
+  },
+  "sortAscending": "A-Z",
+  "@sortAscending": {
+    "description": "A-Z — home control or settings entry point."
+  },
+  "sortDescending": "Z-A",
+  "@sortDescending": {
+    "description": "Z-A — home control or settings entry point."
+  },
+  "recentlyAdded": "Recently Added",
+  "@recentlyAdded": {
+    "description": "Recently Added — home control or settings entry point."
+  },
+  "radioPlayer": "Radio Player",
+  "@radioPlayer": {
+    "description": "Radio Player — home control or settings entry point."
+  },
+  "sendFeedback": "Send Feedback",
+  "@sendFeedback": {
+    "description": "Send Feedback — home control or settings entry point."
+  },
+  "rateApp": "Rate App",
+  "@rateApp": {
+    "description": "Rate App — home control or settings entry point."
+  },
+  "helpSupport": "Help & Support",
+  "@helpSupport": {
+    "description": "Help & Support — home control or settings entry point."
+  },
+  "diagnostics": "Diagnostics",
+  "@diagnostics": {
+    "description": "Diagnostics — home control or settings entry point."
+  },
+  "communityStats": "Community Stats",
+  "@communityStats": {
+    "description": "Community Stats — home control or settings entry point."
+  },
+  "about": "About",
+  "@about": {
+    "description": "About — home control or settings entry point."
+  },
+  "searchChannelsHint": "Search channels…",
+  "@searchChannelsHint": {
+    "description": "Search channels… — home control or settings entry point."
+  },
+  "retry": "RETRY",
+  "@retry": {
+    "description": "RETRY — home control or settings entry point."
+  },
+  "dismiss": "DISMISS",
+  "@dismiss": {
+    "description": "DISMISS — home control or settings entry point."
+  },
+  "refreshChannels": "Refresh Channels",
+  "@refreshChannels": {
+    "description": "Refresh Channels — home control or settings entry point."
+  },
+  "noChannels": "No channels",
+  "@noChannels": {
+    "description": "No channels — home control or settings entry point."
+  },
+  "noChannelsFound": "No channels found",
+  "@noChannelsFound": {
+    "description": "No channels found — home control or settings entry point."
+  },
+  "selectChannel": "Select a channel",
+  "@selectChannel": {
+    "description": "Select a channel — home control or settings entry point."
+  },
+  "clearAll": "Clear All",
+  "@clearAll": {
+    "description": "Clear All — home control or settings entry point."
+  },
+  "clearFilters": "Clear Filters",
+  "@clearFilters": {
+    "description": "Clear Filters — home control or settings entry point."
+  },
+  "showAllChannels": "Show all channels",
+  "@showAllChannels": {
+    "description": "Show all channels — home control or settings entry point."
+  },
+  "recentlyPlayed": "Recently Played",
+  "@recentlyPlayed": {
+    "description": "Recently Played — home control or settings entry point."
+  },
+  "channelCount": "{count, plural, one{1 channel} other{{count} channels}}",
+  "@channelCount": {
+    "description": "Total number of channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "workingCount": "{count} working",
+  "@workingCount": {
+    "description": "Number of working channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "streamSettings": "Stream Settings",
+  "@streamSettings": {
+    "description": "Stream Settings — home control or settings entry point."
+  },
+  "displaySettings": "Display",
+  "@displaySettings": {
+    "description": "Display — home control or settings entry point."
+  },
+  "repositories": "Repositories",
+  "@repositories": {
+    "description": "Repositories — home control or settings entry point."
+  },
+  "manageRepositories": "Manage M3U Repositories",
+  "@manageRepositories": {
+    "description": "Manage M3U Repositories — home control or settings entry point."
+  },
+  "manageRepositoriesDescription": "Add, remove, or reset channel sources",
+  "@manageRepositoriesDescription": {
+    "description": "Add, remove, or reset channel sources — home control or settings entry point."
+  },
+  "privacy": "Privacy",
+  "@privacy": {
+    "description": "Privacy — home control or settings entry point."
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "Privacy Policy — home control or settings entry point."
+  },
+  "parentalControls": "Parental Controls",
+  "@parentalControls": {
+    "description": "Parental Controls — home control or settings entry point."
+  },
+  "parentalControlsDescription": "Manage PIN, blocked categories, and age settings",
+  "@parentalControlsDescription": {
+    "description": "Manage PIN, blocked categories, and age settings — home control or settings entry point."
+  },
+  "version": "Version",
+  "@version": {
+    "description": "Version — home control or settings entry point."
+  },
+  "getUpdates": "Get updates",
+  "@getUpdates": {
+    "description": "Get updates — home control or settings entry point."
+  },
+  "getUpdatesDescription": "Use your app store, Obtainium, or GitHub Releases.",
+  "@getUpdatesDescription": {
+    "description": "Use your app store, Obtainium, or GitHub Releases. — home control or settings entry point."
+  },
+  "openSourceLicenses": "Open Source Licenses",
+  "@openSourceLicenses": {
+    "description": "Open Source Licenses — home control or settings entry point."
+  },
+  "sourceCodeDescription": "View source code & report issues",
+  "@sourceCodeDescription": {
+    "description": "View source code & report issues — home control or settings entry point."
+  }
+}

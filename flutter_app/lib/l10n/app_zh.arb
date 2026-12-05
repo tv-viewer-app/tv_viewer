@@ -1,0 +1,66 @@
+{
+  "@@locale": "zh",
+  "settings": "设置",
+  "filters": "筛选",
+  "contributeChannel": "分享频道",
+  "worldMap": "世界地图",
+  "stopScan": "停止扫描",
+  "scanChannels": "扫描频道",
+  "sortChannels": "频道排序",
+  "sortSmart": "智能排序",
+  "sortAscending": "A-Z",
+  "sortDescending": "Z-A",
+  "recentlyAdded": "最近添加",
+  "radioPlayer": "电台播放器",
+  "sendFeedback": "发送反馈",
+  "rateApp": "为应用评分",
+  "helpSupport": "帮助与支持",
+  "diagnostics": "诊断",
+  "communityStats": "社区统计",
+  "about": "关于",
+  "searchChannelsHint": "搜索频道…",
+  "retry": "重试",
+  "dismiss": "关闭",
+  "refreshChannels": "刷新频道",
+  "noChannels": "暂无频道",
+  "noChannelsFound": "未找到频道",
+  "selectChannel": "选择频道",
+  "clearAll": "全部清除",
+  "clearFilters": "清除筛选",
+  "showAllChannels": "显示所有频道",
+  "recentlyPlayed": "最近播放",
+  "channelCount": "{count} 个频道",
+  "@channelCount": {
+    "description": "Total number of channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "workingCount": "{count} 个可用",
+  "@workingCount": {
+    "description": "Number of working channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "streamSettings": "播放设置",
+  "displaySettings": "显示",
+  "repositories": "频道源",
+  "manageRepositories": "管理 M3U 频道源",
+  "manageRepositoriesDescription": "添加、移除或重置频道源",
+  "privacy": "隐私",
+  "privacyPolicy": "隐私政策",
+  "parentalControls": "家长控制",
+  "parentalControlsDescription": "管理 PIN 码、屏蔽类别和年龄设置",
+  "version": "版本",
+  "getUpdates": "获取更新",
+  "getUpdatesDescription": "通过应用商店、Obtainium 或 GitHub Releases 获取更新。",
+  "openSourceLicenses": "开源许可证",
+  "sourceCodeDescription": "查看源代码并报告问题"
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tv_viewer/l10n/generated/app_localizations.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/parental_controls_service.dart';
@@ -75,14 +76,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings'),
+        title: Text(AppLocalizations.of(context)!.settings),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               children: [
                 // ── Stream Settings ─────────────────────────────
-                _buildSectionHeader(context, 'Stream Settings', Icons.stream),
+                _buildSectionHeader(context, AppLocalizations.of(context)!.streamSettings, Icons.stream),
                 _buildSliderTile(
                   context,
                   title: 'Stream check timeout',
@@ -119,7 +120,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const Divider(),
 
                 // ── Display ─────────────────────────────────────
-                _buildSectionHeader(context, 'Display', Icons.palette),
+                _buildSectionHeader(context, AppLocalizations.of(context)!.displaySettings, Icons.palette),
                 ListTile(
                   title: const Text('Theme'),
                   subtitle: Text(_themeModeLabel(_themeMode)),
@@ -162,10 +163,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const Divider(),
 
                 // ── Repositories ────────────────────────────────
-                _buildSectionHeader(context, 'Repositories', Icons.list_alt),
+                _buildSectionHeader(context, AppLocalizations.of(context)!.repositories, Icons.list_alt),
                 ListTile(
-                  title: const Text('Manage M3U Repositories'),
-                  subtitle: const Text('Add, remove, or reset channel sources'),
+                  title: Text(AppLocalizations.of(context)!.manageRepositories),
+                  subtitle: Text(AppLocalizations.of(context)!.manageRepositoriesDescription),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () {
                     Navigator.push(
@@ -179,7 +180,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const Divider(),
 
                 // ── Privacy ─────────────────────────────────────
-                _buildSectionHeader(context, 'Privacy', Icons.shield),
+                _buildSectionHeader(context, AppLocalizations.of(context)!.privacy, Icons.shield),
                 SwitchListTile(
                   title: const Text('Analytics & Telemetry'),
                   subtitle: const Text(
@@ -206,7 +207,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
                 ListTile(
-                  title: const Text('Privacy Policy'),
+                  title: Text(AppLocalizations.of(context)!.privacyPolicy),
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () {
                     launchUrl(
@@ -220,26 +221,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const Divider(),
 
                 // ── Parental Controls ───────────────────────────
-                _buildSectionHeader(context, 'Parental Controls', Icons.lock),
+                _buildSectionHeader(context, AppLocalizations.of(context)!.parentalControls, Icons.lock),
                 ListTile(
-                  title: const Text('Parental Controls'),
-                  subtitle: const Text('Manage PIN, blocked categories, and age settings'),
+                  title: Text(AppLocalizations.of(context)!.parentalControls),
+                  subtitle: Text(AppLocalizations.of(context)!.parentalControlsDescription),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _openParentalSettings,
                 ),
                 const Divider(),
 
                 // ── About ───────────────────────────────────────
-                _buildSectionHeader(context, 'About', Icons.info_outline),
+                _buildSectionHeader(context, AppLocalizations.of(context)!.about, Icons.info_outline),
                 ListTile(
-                  title: const Text('Version'),
+                  title: Text(AppLocalizations.of(context)!.version),
                   subtitle: Text(_appVersion),
                 ),
                 ListTile(
                   leading: const Icon(Icons.system_update, size: 20),
-                  title: const Text('Get updates'),
-                  subtitle: const Text(
-                    'Use your app store, Obtainium, or GitHub Releases.',
+                  title: Text(AppLocalizations.of(context)!.getUpdates),
+                  subtitle: Text(
+                    AppLocalizations.of(context)!.getUpdatesDescription,
                   ),
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () {
@@ -252,7 +253,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
                 ListTile(
-                  title: const Text('Open Source Licenses'),
+                  title: Text(AppLocalizations.of(context)!.openSourceLicenses),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () {
                     showLicensePage(
@@ -264,7 +265,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 ListTile(
                   title: const Text('GitHub'),
-                  subtitle: const Text('View source code & report issues'),
+                  subtitle: Text(AppLocalizations.of(context)!.sourceCodeDescription),
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () {
                     launchUrl(

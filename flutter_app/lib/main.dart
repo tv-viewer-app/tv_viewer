@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io' show HttpException, SocketException;
 import 'package:flutter/material.dart';
+import 'package:tv_viewer/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'screens/home_screen.dart';
 import 'providers/channel_provider.dart';
@@ -253,6 +254,8 @@ class TVViewerApp extends StatelessWidget {
       create: (_) => ChannelProvider(),
       child: MaterialApp(
         title: 'TV Viewer',
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         theme: _buildLightTheme(),
         darkTheme: _buildDarkTheme(),
