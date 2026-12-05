@@ -1,0 +1,195 @@
+{
+  "@@locale": "lo",
+  "settings": "ການຕັ້ງຄ່າ",
+  "@settings": {
+    "description": "Settings — home control or settings entry point."
+  },
+  "filters": "ຕົວກັ່ນຕອງ",
+  "@filters": {
+    "description": "Filters — home control or settings entry point."
+  },
+  "contributeChannel": "ແບ່ງປັນຊ່ອງ",
+  "@contributeChannel": {
+    "description": "Contribute Channel — home control or settings entry point."
+  },
+  "worldMap": "ແຜນທີ່ໂລກ",
+  "@worldMap": {
+    "description": "World Map — home control or settings entry point."
+  },
+  "stopScan": "ຢຸດສະແກນ",
+  "@stopScan": {
+    "description": "Stop Scan — home control or settings entry point."
+  },
+  "scanChannels": "ສະແກນຊ່ອງ",
+  "@scanChannels": {
+    "description": "Scan Channels — home control or settings entry point."
+  },
+  "sortChannels": "ຈັດລຽງຊ່ອງ",
+  "@sortChannels": {
+    "description": "Sort Channels — home control or settings entry point."
+  },
+  "sortSmart": "ອັດສະລິຍະ",
+  "@sortSmart": {
+    "description": "Smart — home control or settings entry point."
+  },
+  "sortAscending": "A-Z",
+  "@sortAscending": {
+    "description": "A-Z — home control or settings entry point."
+  },
+  "sortDescending": "Z-A",
+  "@sortDescending": {
+    "description": "Z-A — home control or settings entry point."
+  },
+  "recentlyAdded": "ເພີ່ມຫຼ້າສຸດ",
+  "@recentlyAdded": {
+    "description": "Recently Added — home control or settings entry point."
+  },
+  "radioPlayer": "ເຄື່ອງຫຼິ້ນວິທະຍຸ",
+  "@radioPlayer": {
+    "description": "Radio Player — home control or settings entry point."
+  },
+  "sendFeedback": "ສົ່ງຄຳຄິດເຫັນ",
+  "@sendFeedback": {
+    "description": "Send Feedback — home control or settings entry point."
+  },
+  "rateApp": "ໃຫ້ຄະແນນແອັບ",
+  "@rateApp": {
+    "description": "Rate App — home control or settings entry point."
+  },
+  "helpSupport": "ການຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ",
+  "@helpSupport": {
+    "description": "Help & Support — home control or settings entry point."
+  },
+  "diagnostics": "ການວິນິດໄສ",
+  "@diagnostics": {
+    "description": "Diagnostics — home control or settings entry point."
+  },
+  "communityStats": "ສະຖິຕິຊຸມຊົນ",
+  "@communityStats": {
+    "description": "Community Stats — home control or settings entry point."
+  },
+  "about": "ກ່ຽວກັບແອັບ",
+  "@about": {
+    "description": "About — home control or settings entry point."
+  },
+  "searchChannelsHint": "ຄົ້ນຫາຊ່ອງ…",
+  "@searchChannelsHint": {
+    "description": "Search channels… — home control or settings entry point."
+  },
+  "retry": "ລອງໃໝ່",
+  "@retry": {
+    "description": "RETRY — home control or settings entry point."
+  },
+  "dismiss": "ປິດ",
+  "@dismiss": {
+    "description": "DISMISS — home control or settings entry point."
+  },
+  "refreshChannels": "ໂຫຼດຊ່ອງໃໝ່",
+  "@refreshChannels": {
+    "description": "Refresh Channels — home control or settings entry point."
+  },
+  "noChannels": "ບໍ່ມີຊ່ອງ",
+  "@noChannels": {
+    "description": "No channels — home control or settings entry point."
+  },
+  "noChannelsFound": "ບໍ່ພົບຊ່ອງ",
+  "@noChannelsFound": {
+    "description": "No channels found — home control or settings entry point."
+  },
+  "selectChannel": "ເລືອກຊ່ອງ",
+  "@selectChannel": {
+    "description": "Select a channel — home control or settings entry point."
+  },
+  "clearAll": "ລ້າງທັງໝົດ",
+  "@clearAll": {
+    "description": "Clear All — home control or settings entry point."
+  },
+  "clearFilters": "ລ້າງຕົວກັ່ນຕອງ",
+  "@clearFilters": {
+    "description": "Clear Filters — home control or settings entry point."
+  },
+  "showAllChannels": "ສະແດງທຸກຊ່ອງ",
+  "@showAllChannels": {
+    "description": "Show all channels — home control or settings entry point."
+  },
+  "recentlyPlayed": "ຫຼິ້ນຫຼ້າສຸດ",
+  "@recentlyPlayed": {
+    "description": "Recently Played — home control or settings entry point."
+  },
+  "channelCount": "{count} ຊ່ອງ",
+  "@channelCount": {
+    "description": "Total number of channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "workingCount": "ໃຊ້ງານໄດ້ {count} ຊ່ອງ",
+  "@workingCount": {
+    "description": "Number of working channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "streamSettings": "ການຕັ້ງຄ່າສະຕຣີມ",
+  "@streamSettings": {
+    "description": "Stream Settings — home control or settings entry point."
+  },
+  "displaySettings": "ການສະແດງຜົນ",
+  "@displaySettings": {
+    "description": "Display — home control or settings entry point."
+  },
+  "repositories": "ແຫຼ່ງຊ່ອງ",
+  "@repositories": {
+    "description": "Repositories — home control or settings entry point."
+  },
+  "manageRepositories": "ຈັດການແຫຼ່ງຊ່ອງ M3U",
+  "@manageRepositories": {
+    "description": "Manage M3U Repositories — home control or settings entry point."
+  },
+  "manageRepositoriesDescription": "ເພີ່ມ, ລຶບ ຫຼື ຣີເຊັດແຫຼ່ງຊ່ອງ",
+  "@manageRepositoriesDescription": {
+    "description": "Add, remove, or reset channel sources — home control or settings entry point."
+  },
+  "privacy": "ຄວາມເປັນສ່ວນຕົວ",
+  "@privacy": {
+    "description": "Privacy — home control or settings entry point."
+  },
+  "privacyPolicy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
+  "@privacyPolicy": {
+    "description": "Privacy Policy — home control or settings entry point."
+  },
+  "parentalControls": "ການຄວບຄຸມໂດຍຜູ້ປົກຄອງ",
+  "@parentalControls": {
+    "description": "Parental Controls — home control or settings entry point."
+  },
+  "parentalControlsDescription": "ຈັດການລະຫັດ PIN, ໝວດໝູ່ທີ່ບລັອກ ແລະ ການຕັ້ງຄ່າອາຍຸ",
+  "@parentalControlsDescription": {
+    "description": "Manage PIN, blocked categories, and age settings — home control or settings entry point."
+  },
+  "version": "ເວີຊັນ",
+  "@version": {
+    "description": "Version — home control or settings entry point."
+  },
+  "getUpdates": "ຮັບການອັບເດດ",
+  "@getUpdates": {
+    "description": "Get updates — home control or settings entry point."
+  },
+  "getUpdatesDescription": "ໃຊ້ຮ້ານແອັບ, Obtainium ຫຼື GitHub Releases.",
+  "@getUpdatesDescription": {
+    "description": "Use your app store, Obtainium, or GitHub Releases. — home control or settings entry point."
+  },
+  "openSourceLicenses": "ໃບອະນຸຍາດໂອເພນຊອດ",
+  "@openSourceLicenses": {
+    "description": "Open Source Licenses — home control or settings entry point."
+  },
+  "sourceCodeDescription": "ເບິ່ງຊອດໂຄດ ແລະ ລາຍງານບັນຫາ",
+  "@sourceCodeDescription": {
+    "description": "View source code & report issues — home control or settings entry point."
+  }
+}
