@@ -5,6 +5,20 @@ import 'package:tv_viewer/models/channel.dart';
 /// Coverage: Channel parsing, normalization, resolution extraction
 void main() {
   group('Channel Model Tests', () {
+
+    test('Canal 5 Santa Fe corrects cached France without matching generic Canal', () {
+      for (final country in ['France', 'fr', 'Unknown', null]) {
+        final channel = Channel.fromJson({
+          'name': 'Canal 5 Santa Fe (720p)',
+          'country': country,
+          'language': 'Spanish',
+        });
+        expect(channel.country, 'Argentina');
+      }
+      expect(Channel.normalizeCountry(null, null, 'Canal 5'), isNot('France'));
+      expect(Channel.normalizeCountry('Chile', null, 'Canal 5'), 'Chile');
+      expect(Channel.normalizeCountry(null, null, 'Canal+ Sport'), 'France');
+    });
     
     group('Health JSON compatibility', () {
       for (final status in ['unchecked', 'working', 'failed', 'broken']) {

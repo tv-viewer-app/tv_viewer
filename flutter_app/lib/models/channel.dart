@@ -319,6 +319,12 @@ class Channel {
   /// Normalize country name (clean up, standardize)
   /// Enhanced for Issue #27: comprehensive country inference from URL + name patterns
   static String? normalizeCountry(String? country, String? language, String name, {String? url}) {
+    // Correct the legacy generic "Canal" match, including cached French metadata.
+    if (RegExp(r'^canal\s*5\s+santa\s*fe\b', caseSensitive: false).hasMatch(name) &&
+        ['', 'unknown', 'france', 'fr', 'fra'].contains((country ?? '').trim().toLowerCase())) {
+      return 'Argentina';
+    }
+
     if (country != null && country.isNotEmpty && country != 'Unknown') {
       // Clean up country name
       String normalized = country.trim();
@@ -374,7 +380,7 @@ class Channel {
         RegExp(r'\b(ard|zdf|rtl|sat\.?1|pro ?7|3sat)\b', caseSensitive: false),
       ],
       'France': [
-        RegExp(r'\b(tf1|france ?[2-5]|canal\+?|bfm)\b', caseSensitive: false),
+        RegExp(r'\b(tf1|france ?[2-5]|bfm)\b|\bcanal\+', caseSensitive: false),
       ],
       'Spain': [
         RegExp(r'\b(tve|la ?[12]|antena ?3|telecinco|3cat)\b', caseSensitive: false),

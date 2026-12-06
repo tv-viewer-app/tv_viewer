@@ -384,11 +384,15 @@ def get_channel_country(channel: Dict[str, Any]) -> str:
     
     # Check if country already set
     country = (channel.get('country') or '').strip()
+    name = channel.get('name', '')
+    # Correct the legacy generic "Canal" match, including cached French metadata.
+    if (re.search(r'^canal\s*5\s+santa\s*fe\b', name, re.IGNORECASE)
+            and country.lower() in ('', 'unknown', 'france', 'fr', 'fra')):
+        return 'Argentina'
     if country and country != 'Unknown':
         return country
     
     # Try lookup by channel name
-    name = channel.get('name', '')
     name_lookup = lookup_channel_by_name(name)
     if name_lookup:
         return name_lookup[0]  # Return country from lookup
@@ -479,7 +483,7 @@ def get_channel_country(channel: Dict[str, Any]) -> str:
             r'\b(ard|zdf|rtl|sat\.?1|pro ?7|3sat)\b',
         ],
         'France': [
-            r'\b(tf1|france ?[2-5]|canal\+?|bfm)\b',
+            r'\b(tf1|france ?[2-5]|bfm)\b|\bcanal\+',
         ],
         'Spain': [
             r'\b(tve|la ?[12]|antena ?3|telecinco|3cat)\b',

@@ -16,6 +16,22 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 class TestHelpers:
     """Tests for utils/helpers.py"""
+
+    @pytest.mark.parametrize('name,country,language,expected', [
+        ('Canal 5 Santa Fe', 'France', None, 'Argentina'),
+        ('Canal 5 Santa Fe (720p)', None, 'Spanish', 'Argentina'),
+        ('Canal 5 Santa Fe', 'fr', 'Spanish', 'Argentina'),
+        ('Canal 5', None, None, 'Unknown'),
+        ('Canal 5', 'Chile', None, 'Chile'),
+        ('Canal+ Sport', None, None, 'France'),
+    ])
+    def test_channel_country_does_not_confuse_canal_with_canal_plus(
+            self, name, country, language, expected):
+        from utils.helpers import get_channel_country
+
+        assert get_channel_country({
+            'name': name, 'country': country, 'language': language,
+        }) == expected
     
     def test_parse_m3u_simple(self):
         """Test parsing a simple M3U playlist."""

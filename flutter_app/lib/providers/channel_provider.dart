@@ -213,6 +213,8 @@ class ChannelProvider extends ChangeNotifier {
   String _searchQuery = '';
   bool _isLoading = false;
   bool _isScanning = false;
+  int _scanGeneration = 0;
+  bool _isDisposed = false;
   bool _isOffline = false; // #41: Offline state tracking
   bool _showFavoritesOnly = false; // Dedicated favorites toggle
   bool _showAllChannels = false; // Reliable-first default catalog
@@ -389,6 +391,62 @@ class ChannelProvider extends ChangeNotifier {
   }
 
   /// Fetch channels from repositories
+  List<Channel> _mergeChannelHealth(List<Channel> incoming) {
+    final healthByUrl = {
+      for (final channel in _channels)
+        if (channel.lastChecked != null) channel.url: channel,
+    };
+    return incoming.map((channel) {
+      Channel? previous;
+      for (final url in channel.urls) {
+        final candidate = healthByUrl[url];
+        if (candidate != null &&
+            (previous == null || candidate.lastChecked!.isAfter(previous.lastChecked!))) {
+          previous = candidate;
+        }
+      }
+      if (previous == null ||
+          (channel.lastChecked != null && channel.lastChecked!.isAfter(previous.lastChecked!))) {
+        return channel;
+      }
+      return channel.copyWith(
+        isWorking: previous.isWorking,
+        status: previous.status,
+        lastChecked: previous.lastChecked,
+        workingUrlIndex: channel.urls.indexOf(previous.url),
+      );
+    }).toList();
+  }
+
+  void _applyScanUpdate(Channel updated) {
+    final index = _channels.indexWhere((channel) =>
+        channel.name == updated.name && channel.urls.contains(updated.url));
+    if (index == -1) return;
+    final current = _channels[index];
+    _channels[index] = current.copyWith(
+      isWorking: updated.isWorking,
+      status: updated.isWorking ? 'working' : 'failed',
+      lastChecked: updated.lastChecked,
+      workingUrlIndex: current.urls.indexOf(updated.url),
+    );
+  }
+
+  Future<bool> _checkScanStream(String url) async {
+    try {
+      return _channelRepo != null
+          ? await _channelRepo!.validateChannelStream(url)
+          : await M3UService.checkStream(url);
+    } catch (e) {
+      logger.warning('Stream validation failed: $e');
+      return false;
+    }
+  }
+
+  Future<void> _persistScanProgress() async {
+    await _saveToCache();
+    await _saveLocalHealthCache();
+  }
+
   Future<void> fetchChannels() async {
     logger.info('Fetching channels from repositories...');
     _isLoading = true;
@@ -429,13 +487,14 @@ class ChannelProvider extends ChangeNotifier {
       }
 
       logger.info('Successfully fetched ${channels.length} channels');
-      _channels = channels;
+      _channels = _mergeChannelHealth(channels);
       _isOffline = false;
       _errorMessage = null;
       _updateCategories();
       _rebuildRecentChannelOrder();
       _applyFilters();
       await _saveToCache();
+      if (gen != _fetchGeneration) return;
       unawaited(_refreshPopularityScores());
 
       // Load EPG data in the background (non-blocking)
@@ -486,7 +545,7 @@ class ChannelProvider extends ChangeNotifier {
       }
       if (channels.length > _channels.length) {
         logger.info('Background fetch found ${channels.length - _channels.length} new channels');
-        _channels = channels;
+        _channels = _mergeChannelHealth(channels);
         _isOffline = false;
         _errorMessage = null;
         _updateCategories();
@@ -508,7 +567,7 @@ class ChannelProvider extends ChangeNotifier {
   void _loadEpgInBackground() async {
     try {
       await _epgService.fetchEpg(_channels);
-      notifyListeners(); // Refresh UI with EPG data
+      if (!_isDisposed) notifyListeners(); // Refresh UI with EPG data
     } catch (e) {
       logger.warning('EPG background load failed: $e');
       // Graceful degradation — EPG is optional
@@ -630,19 +689,26 @@ class ChannelProvider extends ChangeNotifier {
   }
 
   Future<void> validateChannels() async {
-    if (_isScanning) return;
+    if (_isScanning || _isDisposed) return;
+    final targets = List<Channel>.from(_filteredChannels);
+    if (targets.isEmpty) return;
 
     // #41: Check connectivity before validation
     if (!await _hasConnectivity()) {
+      if (_isDisposed) return;
       _errorMessage = (l10n) => l10n.offlineCannotValidate;
       notifyListeners();
       return;
     }
 
-    logger.info('Starting channel validation for ${_channels.length} channels');
+    if (_isScanning || _isDisposed) return;
+    final generation = ++_scanGeneration;
+    bool isActive() => !_isDisposed && _isScanning && generation == _scanGeneration;
+    final checkedResults = <String, ChannelResult>{};
+    logger.info('Starting channel validation for ${targets.length} filtered channels');
     _isScanning = true;
     _scanProgress = 0;
-    _scanTotal = _channels.length;
+    _scanTotal = targets.length;
     _workingCount = 0;
     _failedCount = 0;
     notifyListeners();
@@ -654,23 +720,25 @@ class ChannelProvider extends ChangeNotifier {
     try {
       if (SharedDbService.isConfigured) {
         sharedDbCache = await sharedDb.fetchRecentResults();
+        if (!isActive()) return;
         if (sharedDbCache.isNotEmpty) {
-          for (int j = 0; j < _channels.length; j++) {
-            if (sharedDb.shouldSkipValidation(_channels[j].url, sharedDbCache)) {
-              _channels[j] = _channels[j].copyWith(
+          for (final channel in targets) {
+            if (sharedDb.shouldSkipValidation(channel.url, sharedDbCache)) {
+              _applyScanUpdate(channel.copyWith(
                 isWorking: true,
                 lastChecked: DateTime.now(),
-              );
-              skippedUrls.add(_channels[j].url);
+              ));
+              skippedUrls.add(channel.url);
               _workingCount++;
               _scanProgress++;
             }
           }
           if (skippedUrls.isNotEmpty) {
             logger.info(
-              'SharedDb: Skipped ${skippedUrls.length}/${_channels.length} channels '
+              'SharedDb: Skipped ${skippedUrls.length}/${targets.length} channels '
               'with cached working status',
             );
+            _applyFilters();
             notifyListeners();
           }
         }
@@ -684,8 +752,8 @@ class ChannelProvider extends ChangeNotifier {
     }
     // Channels that still need validation
     var channelsToValidate = skippedUrls.isNotEmpty
-        ? _channels.where((c) => !skippedUrls.contains(c.url)).toList()
-        : List<Channel>.from(_channels);
+        ? targets.where((c) => !skippedUrls.contains(c.url)).toList()
+        : targets;
     
     // Reorder multi-URL channels: put known-working URLs first
     if (sharedDbCache.isNotEmpty) {
@@ -699,14 +767,14 @@ class ChannelProvider extends ChangeNotifier {
     channelsToValidate = _prioritizeForScan(channelsToValidate);
     
     // Channels with failed primary URL that have alternatives
-    final altQueue = <int>[];
+    final altQueue = <Channel>[];
 
     // Phase 1: Smart scan — only check primary URL per channel
     const batchSize = 5;
     const _scanPersistInterval = 50; // Persist scan progress every N channels (#81)
     int _channelsSinceLastPersist = 0;
     for (int i = 0; i < channelsToValidate.length; i += batchSize) {
-      if (!_isScanning) break;
+      if (!isActive()) return;
 
       final batch = channelsToValidate.skip(i).take(batchSize).toList();
       
@@ -718,18 +786,18 @@ class ChannelProvider extends ChangeNotifier {
         batch.map((channel) async {
           // Only check primary (working) URL
           final primaryUrl = channel.url; // Uses workingUrlIndex getter
-          bool isWorking;
-          if (_channelRepo != null) {
-            isWorking = await _channelRepo!.validateChannelStream(primaryUrl);
-          } else {
-            isWorking = await M3UService.checkStream(primaryUrl);
-          }
+          final isWorking = await _checkScanStream(primaryUrl);
           
           final updated = channel.copyWith(
             isWorking: isWorking,
             lastChecked: DateTime.now(),
           );
           updatedChannels.add(updated);
+          checkedResults[primaryUrl] = ChannelResult(
+            url: primaryUrl,
+            isWorking: isWorking,
+            lastChecked: updated.lastChecked!,
+          );
 
           if (isWorking) {
             batchWorking++;
@@ -737,23 +805,21 @@ class ChannelProvider extends ChangeNotifier {
             batchFailed++;
             // Queue for alternative URL check if multi-URL
             if (channel.urls.length > 1) {
-              final idx = _channels.indexWhere((c) => c.url == channel.url);
-              if (idx != -1) altQueue.add(idx);
+              altQueue.add(updated);
             }
           }
         }),
       );
       
-      for (var updated in updatedChannels) {
-        final index = _channels.indexWhere((c) => c.name == updated.name && c.urls == updated.urls);
-        if (index != -1) {
-          _channels[index] = updated;
-        }
+      if (!isActive()) return;
+      for (final updated in updatedChannels) {
+        _applyScanUpdate(updated);
       }
       
       _workingCount += batchWorking;
       _failedCount += batchFailed;
       _scanProgress += batch.length;
+      _applyFilters();
       notifyListeners();
 
       // #81: Periodically persist scan progress so app-kill doesn't lose work
@@ -772,14 +838,12 @@ class ChannelProvider extends ChangeNotifier {
     }
     
     // Phase 2: Check alternative URLs for failed multi-URL channels
-    if (altQueue.isNotEmpty && _isScanning) {
+    if (altQueue.isNotEmpty && isActive()) {
       logger.info('Checking alternative URLs for ${altQueue.length} channels...');
       int resolved = 0;
       
-      for (final channelIdx in altQueue) {
-        if (!_isScanning || channelIdx >= _channels.length) break;
-        
-        final channel = _channels[channelIdx];
+      for (final channel in altQueue) {
+        if (!isActive()) return;
         final urls = channel.urls;
         final primaryIdx = channel.workingUrlIndex.clamp(0, urls.length - 1);
         
@@ -789,22 +853,23 @@ class ChannelProvider extends ChangeNotifier {
           final altUrl = urls[urlIdx];
           if (altUrl.isEmpty || !altUrl.startsWith('http')) continue;
           
-          bool isWorking;
-          if (_channelRepo != null) {
-            isWorking = await _channelRepo!.validateChannelStream(altUrl);
-          } else {
-            isWorking = await M3UService.checkStream(altUrl);
-          }
+          final isWorking = await _checkScanStream(altUrl);
+          if (!isActive()) return;
+          final checkedAt = DateTime.now();
+          checkedResults[altUrl] = ChannelResult(
+            url: altUrl, isWorking: isWorking, lastChecked: checkedAt,
+          );
           
           if (isWorking) {
-            _channels[channelIdx] = channel.copyWith(
+            _applyScanUpdate(channel.copyWith(
               isWorking: true,
               workingUrlIndex: urlIdx,
-              lastChecked: DateTime.now(),
-            );
+              lastChecked: checkedAt,
+            ));
             _workingCount++;
             _failedCount--;
             resolved++;
+            _applyFilters();
             notifyListeners();
             break;
           }
@@ -816,25 +881,20 @@ class ChannelProvider extends ChangeNotifier {
       }
     }
 
-    _isScanning = false;
+    if (!isActive()) return;
     logger.info('Channel validation completed: $_workingCount working, $_failedCount failed');
     
     // Save to LOCAL cache FIRST (primary source of truth)
-    await _saveToCache();
-    await _saveLocalHealthCache();
+    await _persistScanProgress();
+    if (!isActive()) return;
+    _isScanning = false;
     logger.info('Saved validation results to LOCAL cache');
     
     // THEN upload to Supabase (SECONDARY, optional, fire-and-forget)
     try {
       if (SharedDbService.isConfigured) {
-        final uploadResults = _channels
-            .where((c) => c.url.startsWith('http') && !skippedUrls.contains(c.url))
-            .map((c) => ChannelResult(
-                  url: c.url,
-                  isWorking: c.isWorking,
-                  lastChecked: c.lastChecked ?? DateTime.now(),
-                ))
-            .toList();
+        final uploadResults = checkedResults.values
+            .where((result) => result.url.startsWith('http')).toList();
         if (uploadResults.isNotEmpty) {
           // Fire-and-forget (don't await)
           sharedDb.uploadResults(uploadResults).then((_) {
@@ -854,6 +914,8 @@ class ChannelProvider extends ChangeNotifier {
   /// Stop validation
   void stopValidation() {
     _isScanning = false;
+    _scanGeneration++;
+    unawaited(_persistScanProgress());
     notifyListeners();
   }
 
@@ -1126,6 +1188,7 @@ class ChannelProvider extends ChangeNotifier {
   }
 
   Future<void> _refreshPopularityScores() async {
+    if (_isDisposed) return;
     if (!SharedDbService.isConfigured) {
       if (_channelPlayCounts.isNotEmpty) {
         _channelPlayCounts = {};
@@ -1139,6 +1202,7 @@ class ChannelProvider extends ChangeNotifier {
       final counts = await SharedDbService()
           .fetchTopChannelPlayCounts(limit: 200)
           .timeout(const Duration(seconds: 5));
+      if (_isDisposed) return;
       _channelPlayCounts = counts;
       _applyFilters();
       notifyListeners();
@@ -1664,6 +1728,10 @@ class ChannelProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
+    _isScanning = false;
+    _scanGeneration++;
+    _fetchGeneration++;
     _epgService.dispose();
     super.dispose();
   }

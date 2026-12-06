@@ -1,14 +1,271 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tv_viewer/repositories/channel_repository.dart';
 import 'package:tv_viewer/providers/channel_provider.dart';
 import 'package:tv_viewer/models/channel.dart';
 import 'package:tv_viewer/services/shared_db_service.dart';
 import 'package:tv_viewer/services/settings_service.dart';
 
+class _ScanRepository extends Fake implements ChannelRepository {
+  _ScanRepository(this.check);
+
+  final Future<bool> Function(String) check;
+  final calls = <String>[];
+  final cached = <List<Channel>>[];
+  List<Channel> fetched = [];
+  Completer<void>? cacheGate;
+  final cacheStarted = Completer<void>();
+
+  @override
+  Future<bool> validateChannelStream(String url) {
+    calls.add(url);
+    return check(url);
+  }
+
+  @override
+  Future<List<Channel>> fetchChannels({
+    void Function(int current, int total)? onProgress,
+  }) async => List<Channel>.from(fetched);
+
+  @override
+  Future<bool> cacheChannels(List<Channel> channels) async {
+    cached.add(List<Channel>.from(channels));
+    if (!cacheStarted.isCompleted) cacheStarted.complete();
+    if (cacheGate != null) await cacheGate!.future;
+    return true;
+  }
+}
+
+Future<void> _withScanProvider(
+  _ScanRepository repository,
+  List<Channel> channels,
+  Future<void> Function(ChannelProvider, List<String>) body, {
+  bool sharing = false,
+  bool disposeAtEnd = true,
+}) async {
+  SharedPreferences.setMockInitialValues({});
+  await SettingsService.instance.initialize();
+  await SettingsService.instance.setCommunityChannelSharingEnabled(sharing);
+  await GetIt.instance.reset();
+  GetIt.instance.registerSingleton<ChannelRepository>(repository);
+  const connectivity = MethodChannel('dev.fluttercommunity.plus/connectivity');
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(connectivity, (_) async => ['wifi']);
+  final provider = ChannelProvider()..setChannelsForTesting(channels);
+  final uploadedHashes = <String>[];
+  final client = MockClient((request) async {
+    if (request.method == 'POST') {
+      uploadedHashes.addAll((jsonDecode(request.body) as List)
+          .map((result) => result['url_hash'] as String));
+      return http.Response('', 201);
+    }
+    return http.Response('[]', 200);
+  });
+  try {
+    await http.runWithClient(() => body(provider, uploadedHashes), () => client);
+  } finally {
+    if (disposeAtEnd) provider.dispose();
+    messenger.setMockMethodCallHandler(connectivity, null);
+    await GetIt.instance.reset();
+  }
+}
+
 /// Unit tests for ChannelProvider
 /// Coverage: Filtering logic, state management, search functionality
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('Filtered channel scanning and refresh', () {
+    test('keeps the initial filter scope and uploads only checked URLs', () async {
+      final started = Completer<void>();
+      final pending = Completer<bool>();
+      var first = true;
+      final repository = _ScanRepository((url) async {
+        if (first) {
+          first = false;
+          started.complete();
+          return pending.future;
+        }
+        return true;
+      });
+      final channels = [
+        Channel(name: 'US one', url: 'https://example.test/a', country: 'US'),
+        Channel(name: 'UK one', url: 'https://example.test/b', country: 'UK'),
+        Channel(name: 'US two', url: 'https://example.test/c', country: 'US'),
+      ];
+      await _withScanProvider(repository, channels, (provider, uploaded) async {
+        provider.setCountry('US');
+        final scan = provider.validateChannels();
+        await started.future;
+        provider.setCountry('UK');
+        pending.complete(false);
+        await scan;
+        await Future<void>.delayed(Duration.zero);
+        expect(repository.calls.toSet(), {channels[0].url, channels[2].url});
+        expect(provider.scanTotal, 2);
+        expect(provider.scanProgress, 2);
+        expect(provider.allChannels[1].lastChecked, isNull);
+        if (SharedDbService.isConfigured) {
+          expect(uploaded.toSet(), {
+            SharedDbService.hashUrl(channels[0].url),
+            SharedDbService.hashUrl(channels[2].url),
+          });
+        }
+      }, sharing: true);
+    });
+
+    test('refresh retains partial health and saves fresh metadata', () async {
+      final sixthStarted = Completer<void>();
+      final pending = Completer<bool>();
+      final repository = _ScanRepository((url) async {
+        if (url.endsWith('/5')) {
+          sixthStarted.complete();
+          return pending.future;
+        }
+        return !url.endsWith('/0');
+      });
+      final channels = List.generate(6, (index) => Channel(
+        name: 'Channel $index', url: 'https://example.test/$index',
+        category: 'News', country: 'US',
+      ));
+      repository.fetched = [
+        Channel(name: 'Outside scan', url: 'https://example.test/new'),
+        for (final channel in channels.reversed)
+          Channel(name: channel.name, url: channel.url, category: 'Music', country: 'US'),
+      ];
+      await _withScanProvider(repository, channels, (provider, _) async {
+        final scan = provider.validateChannels();
+        await sixthStarted.future;
+        expect(provider.scanProgress, 5);
+        await provider.fetchChannels();
+        final failed = provider.allChannels.singleWhere((c) => c.name == 'Channel 0');
+        expect(failed.isWorking, isFalse);
+        expect(failed.lastChecked, isNotNull);
+        expect(failed.category, 'Music');
+        pending.complete(false);
+        await scan;
+        expect(provider.scanProgress, 6);
+        expect(repository.calls, hasLength(6));
+        final saved = repository.cached.last.singleWhere((c) => c.name == 'Channel 0');
+        expect(saved.isWorking, isFalse);
+        expect(saved.category, 'Music');
+        final prefs = await SharedPreferences.getInstance();
+        final health = jsonDecode(prefs.getString('channel_health_cache')!) as Map;
+        expect(health[SharedDbService.hashUrl(saved.url)]['status'], 'failed');
+        expect(provider.allChannels.first.lastChecked, isNull);
+      });
+    });
+
+    test('alternate results follow stream identity after catalog reordering', () async {
+      final started = Completer<void>();
+      final pending = Completer<bool>();
+      const primary = 'https://example.test/primary';
+      const alternate = 'https://example.test/alternate';
+      final repository = _ScanRepository((url) async {
+        if (url == primary) {
+          started.complete();
+          return pending.future;
+        }
+        return true;
+      });
+      repository.fetched = [
+        Channel(name: 'Outside', url: 'https://example.test/outside'),
+        Channel(name: 'Multiple sources', urls: [alternate, primary],
+            country: 'France', category: 'Music'),
+      ];
+      await _withScanProvider(repository, [
+        Channel(name: 'Multiple sources', urls: [primary, alternate], country: 'US'),
+      ], (provider, _) async {
+        final scan = provider.validateChannels();
+        await started.future;
+        await provider.fetchChannels();
+        pending.complete(false);
+        await scan;
+        final channel = provider.allChannels.singleWhere((c) => c.name == 'Multiple sources');
+        expect(repository.calls, [primary, alternate]);
+        expect(channel.url, alternate);
+        expect(channel.isWorking, isTrue);
+        expect(channel.country, 'France');
+        expect(channel.category, 'Music');
+        expect(provider.workingCount, 1);
+        expect(provider.failedCount, 0);
+      });
+    });
+
+    test('cancelled checks cannot overwrite a restarted scan', () async {
+      final started = Completer<void>();
+      final pending = Completer<bool>();
+      var first = true;
+      final repository = _ScanRepository((url) async {
+        if (first) {
+          first = false;
+          started.complete();
+          return pending.future;
+        }
+        return true;
+      });
+      await _withScanProvider(repository, [
+        Channel(name: 'Restart', url: 'https://example.test/restart'),
+      ], (provider, _) async {
+        final oldScan = provider.validateChannels();
+        await started.future;
+        provider.stopValidation();
+        await provider.validateChannels();
+        pending.complete(false);
+        await oldScan;
+        expect(provider.allChannels.single.isWorking, isTrue);
+        expect(repository.cached.last.single.isWorking, isTrue);
+        expect(provider.workingCount, 1);
+        expect(provider.scanProgress, 1);
+      });
+    });
+
+    test('an empty filter does not scan the full catalog', () async {
+      final repository = _ScanRepository((url) async => true);
+      await _withScanProvider(repository, [
+        Channel(name: 'Only US', url: 'https://example.test/a', country: 'US'),
+      ], (provider, _) async {
+        provider.setCountry('UK');
+        await provider.validateChannels();
+        expect(repository.calls, isEmpty);
+        expect(provider.isScanning, isFalse);
+      });
+    });
+
+    test('a throwing stream check is recoverable and persists failed health', () async {
+      final repository = _ScanRepository((url) async => throw StateError('network failed'));
+      await _withScanProvider(repository, [
+        Channel(name: 'Unavailable', url: 'https://example.test/fail'),
+      ], (provider, _) async {
+        await provider.validateChannels();
+        expect(provider.isScanning, isFalse);
+        expect(provider.failedCount, 1);
+        expect(repository.cached.last.single.isWorking, isFalse);
+      });
+    });
+
+    test('disposal during persistence does not notify a disposed provider', () async {
+      final repository = _ScanRepository((url) async => true)
+        ..cacheGate = Completer<void>();
+      await _withScanProvider(repository, [
+        Channel(name: 'Dispose', url: 'https://example.test/dispose'),
+      ], (provider, _) async {
+        final scan = provider.validateChannels();
+        await repository.cacheStarted.future;
+        provider.dispose();
+        repository.cacheGate!.complete();
+        await scan;
+        expect(provider.isScanning, isFalse);
+      }, disposeAtEnd: false);
+    });
+  });
 
   group('ChannelProvider Tests', () {
     late ChannelProvider provider;

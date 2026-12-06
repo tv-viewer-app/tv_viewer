@@ -65,6 +65,7 @@ class M3UService {
   static List<String> get adultRepositories => _standardAdultRepositories;
 
   static const List<Map<String, String>> _standardCustomChannels = [
+    {'name': 'Air Connect TV', 'url': 'https://tv.airconnectradio.com/live.m3u8', 'group': 'Music', 'country': 'France', 'language': 'French'},
     // TV Channels
     {'name': 'Kan 11 News', 'url': 'https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8', 'group': 'News', 'country': 'Israel', 'language': 'Hebrew'},
     {'name': 'Kan 11 Subtitled', 'url': 'https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11_subs/live.livx/playlist.m3u8', 'group': 'General', 'country': 'Israel', 'language': 'Hebrew'},

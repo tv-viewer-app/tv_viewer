@@ -44,6 +44,15 @@
   ],
   "custom_channels": [
     {
+      "name": "Air Connect TV",
+      "url": "https://tv.airconnectradio.com/live.m3u8",
+      "category": "Music",
+      "country": "France",
+      "language": "French",
+      "media_type": "TV",
+      "min_age": 13
+    },
+    {
       "name": "Channel 10 Economic News (Israel)",
       "url": "https://r.il.cdn-redge.media/livehls/oil/calcala-live/live/channel10/live.livx/playlist.m3u8",
       "category": "News",
