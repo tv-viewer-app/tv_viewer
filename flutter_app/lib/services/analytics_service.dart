@@ -548,8 +548,8 @@ class AnalyticsService {
   /// uppercase first 2 characters, so the analytics stay groupable. Empty
   /// inputs are emitted as "XX" (= unknown), matching the Python desktop.
   static String _normalizeCountry(String country) {
-    if (country.isEmpty) return 'XX';
     final upper = country.trim().toUpperCase();
+    if (upper.length < 2) return 'XX';
     if (upper.length == 2) return upper;
     const aliases = <String, String>{
       'ISRAEL': 'IL',

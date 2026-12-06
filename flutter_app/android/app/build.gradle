@@ -1,5 +1,3 @@
-import com.android.build.gradle.internal.api.ApkVariantOutputImpl
-
 plugins {
     id "com.android.application"
     id "kotlin-android"
@@ -33,15 +31,11 @@ if (flutterVersionName == null) {
 
 android {
     namespace "app.tvviewer.player"
-    compileSdk 35
+    compileSdk 36
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
     }
 
     defaultConfig {
@@ -93,16 +87,21 @@ def abiCodes = [
     "x86_64"     : 3,
 ]
 
-android.applicationVariants.configureEach { variant ->
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
     variant.outputs.each { output ->
         def abiIdentifier = output.filters.find {
-            it.filterType == "ABI"
+            it.filterType.toString() == "ABI"
         }?.identifier
         def abiVersionCode = abiCodes[abiIdentifier]
         if (abiVersionCode != null) {
-            (output as ApkVariantOutputImpl).versionCodeOverride =
-                variant.versionCode * 10 + abiVersionCode
+            output.versionCode.set(flutterVersionCode.toInteger() * 10 + abiVersionCode)
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
@@ -111,7 +110,7 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.22"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.4.21"
 }
 
 // Exclude Google Play Core (required for F-Droid — no proprietary libs)

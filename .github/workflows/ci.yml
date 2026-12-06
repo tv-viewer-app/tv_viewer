@@ -50,10 +50,13 @@ jobs:
               - 'ui/**'
               - 'utils/**'
               - 'tests/**'
+              - 'requirements.txt'
+              - 'web/requirements.txt'
             flutter:
               - 'flutter_app/**'
             deps:
               - 'requirements.txt'
+              - 'web/requirements.txt'
               - '**.py'
 
   # ---------------------------------------------------------------------------
@@ -196,7 +199,33 @@ jobs:
         run: flutter test
 
   # ---------------------------------------------------------------------------
-  # Job 3: Security — pip-audit dependency vulnerability scan
+  # Android compilation catches toolchain incompatibilities missed by analyze.
+  android-build:
+    name: Android APK build
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: flutter_app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: '3.44.4'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Compile Android app
+        run: flutter build apk --debug --target-platform android-arm64
+
+  # ---------------------------------------------------------------------------
+  # Security — pip-audit dependency vulnerability scan
   # ---------------------------------------------------------------------------
   security:
     name: Dependency audit

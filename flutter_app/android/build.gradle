@@ -13,14 +13,6 @@ subprojects {
 
 subprojects {
     project.evaluationDependsOn(':app')
-    // Force compileSdk 34 on all plugin subprojects (fixes floating lStar)
-    if (project.name != 'app') {
-        afterEvaluate {
-            if (project.hasProperty('android')) {
-                project.android.compileSdkVersion 35
-            }
-        }
-    }
 }
 
 tasks.register("clean", Delete) {

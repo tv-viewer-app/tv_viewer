@@ -56,16 +56,16 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
 
   Future<void> _loadStatistics() async {
     final prefs = await SharedPreferences.getInstance();
+    final cached = await _readCachedStatistics(prefs);
 
     // Try cache first
     final cachedTime = prefs.getInt(_cacheTimeKey) ?? 0;
     final now = DateTime.now().millisecondsSinceEpoch;
     if (now - cachedTime < _cacheTtl.inMilliseconds) {
-      final cached = prefs.getString(_cacheKey);
       if (cached != null) {
         if (!mounted) return;
         setState(() {
-          _data = jsonDecode(cached);
+          _data = cached;
           _error = null;
           _showWebStatsButton = false;
           _loading = false;
@@ -161,10 +161,9 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     } catch (e) {
       if (!mounted) return;
       // Try stale cache
-      final cached = prefs.getString(_cacheKey);
       setState(() {
         if (cached != null) {
-          _data = jsonDecode(cached);
+          _data = cached;
           _error = null;
           _showWebStatsButton = false;
         } else {
@@ -176,6 +175,19 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     } finally {
       client.close();
     }
+  }
+
+  Future<Map<String, dynamic>?> _readCachedStatistics(
+      SharedPreferences prefs) async {
+    final raw = prefs.getString(_cacheKey);
+    if (raw == null) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) return decoded;
+    } catch (_) {}
+    await prefs.safeRemove(_cacheKey);
+    await prefs.safeRemove(_cacheTimeKey);
+    return null;
   }
 
   void _showCommunityStatsFallback() {
