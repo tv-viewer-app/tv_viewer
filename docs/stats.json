@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T14:56:38.340581+00:00",
-  "total_channels": 24888,
+  "updated_at": "2026-12-06T14:55:51.359113+00:00",
+  "total_channels": 24905,
   "countries": 67,
   "categories": 47,
   "top_countries": [
@@ -10,7 +10,7 @@
     },
     {
       "name": "France",
-      "count": 112
+      "count": 110
     },
     {
       "name": "Brazil",
@@ -34,7 +34,7 @@
     },
     {
       "name": "Chile",
-      "count": 29
+      "count": 31
     },
     {
       "name": "AZ",
@@ -88,11 +88,11 @@
   "top_categories": [
     {
       "name": "Education",
-      "count": 358
+      "count": 357
     },
     {
       "name": "Documentary",
-      "count": 219
+      "count": 220
     },
     {
       "name": "Culture",
