@@ -182,21 +182,13 @@ jobs:
           restore-keys: pub-
 
       - name: Get dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Analyze
-        run: |
-          flutter analyze --no-fatal-infos 2>&1 | tee /tmp/analyze.txt || true
-          # Fail only on error-level issues (not infos/warnings)
-          if grep -qP '^\s*error\s+•' /tmp/analyze.txt; then
-            echo "❌ Errors found:"
-            grep -P '^\s*error\s+•' /tmp/analyze.txt
-            exit 1
-          fi
-          echo "✅ No errors in flutter analyze"
+        run: flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
 
       - name: Run Flutter tests
-        run: flutter test
+        run: flutter test --no-pub
 
   # ---------------------------------------------------------------------------
   # Android compilation catches toolchain incompatibilities missed by analyze.
@@ -220,9 +212,9 @@ jobs:
           flutter-version: '3.44.4'
           channel: stable
           cache: true
-      - run: flutter pub get
+      - run: flutter pub get --enforce-lockfile
       - name: Compile Android app
-        run: flutter build apk --debug --target-platform android-arm64
+        run: flutter build apk --no-pub --debug --target-platform android-arm64
 
   # ---------------------------------------------------------------------------
   # Security — pip-audit dependency vulnerability scan

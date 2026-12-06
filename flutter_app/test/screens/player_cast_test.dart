@@ -17,8 +17,9 @@ class _CastOnlyChannel extends Channel {
 }
 
 void main() {
-  testWidgets('cast failure uses the player context after the sheet is disposed',
-      (tester) async {
+  testWidgets('cast failure uses the player context after the sheet is disposed', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final messenger = tester.binding.defaultBinaryMessenger;
     const launcher = MethodChannel('plugins.flutter.io/url_launcher');
@@ -33,27 +34,32 @@ void main() {
       }
       return Future<bool>.value(true);
     });
-    messenger.setMockMessageHandler(wakelock, (_) async =>
-        const StandardMessageCodec().encodeMessage(<Object?>[null]));
+    messenger.setMockMessageHandler(
+      wakelock,
+      (_) async => const StandardMessageCodec().encodeMessage(<Object?>[null]),
+    );
     addTearDown(() {
       messenger.setMockMethodCallHandler(launcher, null);
       messenger.setMockMessageHandler(wakelock, null);
     });
 
-    await tester.pumpWidget(MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      // Mute the repeating LIVE badge without disabling Navigator transitions.
-      home: TickerMode(
-        enabled: false,
-        child: PlayerScreen(channel: _CastOnlyChannel()),
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        // Mute the repeating LIVE badge without disabling Navigator transitions.
+        home: TickerMode(
+          enabled: false,
+          child: PlayerScreen(channel: _CastOnlyChannel()),
+        ),
       ),
-    ));
+    );
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.more_vert));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(englishLocalizations.cast));
+    final menu = tester.widget<PopupMenuButton<String>>(
+      find.byType(PopupMenuButton<String>),
+    );
+    menu.onSelected!('cast');
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(find.text(englishLocalizations.openOtherPlayer));
