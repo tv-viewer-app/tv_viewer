@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../utils/error_handler.dart';
+import '../l10n/l10n.dart';
 import '../utils/logger_service.dart';
 
 /// Screen to view and manage application logs
@@ -13,6 +16,7 @@ class LogViewerScreen extends StatefulWidget {
 
 class _LogViewerScreenState extends State<LogViewerScreen> {
   String _logs = '';
+  bool _loadFailed = false;
   bool _isLoading = true;
   String _logSize = '';
   int _logFileCount = 0;
@@ -36,6 +40,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
       if (!mounted) return;
       setState(() {
         _logs = logs;
+        _loadFailed = false;
         _logSize = size;
         _logFileCount = files.length;
         _isLoading = false;
@@ -43,7 +48,8 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _logs = 'Error loading logs: $e';
+        _logs = '';
+        _loadFailed = true;
         _isLoading = false;
       });
     }
@@ -53,30 +59,31 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
     try {
       final file = await logger.exportLogs();
       
+      if (!mounted) return;
       if (file != null) {
         // Share the exported file
         await Share.shareXFiles(
           [XFile(file.path)],
-          subject: 'TV Viewer Logs',
-          text: 'Application logs for troubleshooting',
+          subject: context.l10n.logsShareSubject,
+          text: context.l10n.logsShareText,
         );
         
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Logs exported successfully')),
+            SnackBar(content: Text(context.l10n.logsExported)),
           );
         }
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('No logs to export')),
+            SnackBar(content: Text(context.l10n.noLogsToExport)),
           );
         }
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Export failed: $e')),
+          SnackBar(content: Text(context.l10n.exportFailed(ErrorHandler.handle(e).localizedUserMessage(context.l10n)))),
         );
       }
     }
@@ -87,7 +94,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
     
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Logs copied to clipboard')),
+        SnackBar(content: Text(context.l10n.logsCopied)),
       );
     }
   }
@@ -96,16 +103,16 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Clear Logs'),
-        content: const Text('Are you sure you want to delete all log files?'),
+        title: Text(context.l10n.clearLogs),
+        content: Text(context.l10n.clearLogsConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Clear', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.clear, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -117,7 +124,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
       
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('All logs cleared')),
+          SnackBar(content: Text(context.l10n.logsCleared)),
         );
       }
     }
@@ -128,7 +135,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
     setState(() => _selectedLevel = level);
     
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Log level changed to: ${level.label}')),
+      SnackBar(content: Text(context.l10n.logLevelChanged(switch (level) { LogLevel.debug => context.l10n.logDebug, LogLevel.info => context.l10n.logInfo, LogLevel.warning => context.l10n.logWarning, LogLevel.error => context.l10n.logError }))),
     );
   }
   
@@ -137,11 +144,11 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
     final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Application Logs'),
+        title: Text(context.l10n.applicationLogs),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh',
+            tooltip: context.l10n.refresh,
             onPressed: _loadLogs,
           ),
           PopupMenuButton<String>(
@@ -160,33 +167,33 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'export',
                 child: Row(
                   children: [
                     Icon(Icons.share),
                     SizedBox(width: 8),
-                    Text('Export Logs'),
+                    Text(context.l10n.exportLogs),
                   ],
                 ),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'copy',
                 child: Row(
                   children: [
                     Icon(Icons.copy),
                     SizedBox(width: 8),
-                    Text('Copy to Clipboard'),
+                    Text(context.l10n.copyToClipboard),
                   ],
                 ),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'clear',
                 child: Row(
                   children: [
                     Icon(Icons.delete, color: Colors.red),
                     SizedBox(width: 8),
-                    Text('Clear All Logs', style: TextStyle(color: Colors.red)),
+                    Text(context.l10n.clearAllLogs, style: TextStyle(color: Colors.red)),
                   ],
                 ),
               ),
@@ -216,19 +223,19 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
                     children: [
                       _buildInfoItem(
                         Icons.description,
-                        'Files',
+                        context.l10n.files,
                         '$_logFileCount',
                         compact: isLandscape,
                       ),
                       _buildInfoItem(
                         Icons.storage,
-                        'Size',
+                        context.l10n.size,
                         _logSize,
                         compact: isLandscape,
                       ),
                       _buildInfoItem(
                         Icons.text_snippet,
-                        'Lines',
+                        context.l10n.lines,
                         '${_logs.split('\n').length}',
                         compact: isLandscape,
                       ),
@@ -238,32 +245,32 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
                   // Log level selector
                   Row(
                     children: [
-                      const Text(
-                        'Log Level: ',
+                      Text(
+                        context.l10n.logLevel,
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: SegmentedButton<LogLevel>(
-                          segments: const [
+                          segments: [
                             ButtonSegment(
                               value: LogLevel.debug,
-                              label: Text('Debug'),
+                              label: Text(context.l10n.logDebug),
                               icon: Icon(Icons.bug_report, size: 16),
                             ),
                             ButtonSegment(
                               value: LogLevel.info,
-                              label: Text('Info'),
+                              label: Text(context.l10n.logInfo),
                               icon: Icon(Icons.info, size: 16),
                             ),
                             ButtonSegment(
                               value: LogLevel.warning,
-                              label: Text('Warn'),
+                              label: Text(context.l10n.logWarning),
                               icon: Icon(Icons.warning, size: 16),
                             ),
                             ButtonSegment(
                               value: LogLevel.error,
-                              label: Text('Error'),
+                              label: Text(context.l10n.logError),
                               icon: Icon(Icons.error, size: 16),
                             ),
                           ],
@@ -305,8 +312,8 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
                                   color: Colors.white.withOpacity(0.3),
                                 ),
                                 const SizedBox(height: 16),
-                                const Text(
-                                  'No logs available',
+                                Text(
+                                  (_loadFailed ? context.l10n.logsReadFailed(context.l10n.unexpectedError) : context.l10n.noLogs),
                                   style: TextStyle(
                                     color: Colors.white70,
                                     fontSize: 16,
@@ -339,7 +346,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _exportLogs,
                     icon: Icon(Icons.share, size: isLandscape ? 16 : null),
-                    label: Text('Export', style: TextStyle(fontSize: isLandscape ? 12 : null)),
+                    label: Text(context.l10n.export, style: TextStyle(fontSize: isLandscape ? 12 : null)),
                     style: isLandscape ? OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     ) : null,
@@ -350,7 +357,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _copyLogs,
                     icon: Icon(Icons.copy, size: isLandscape ? 16 : null),
-                    label: Text('Copy', style: TextStyle(fontSize: isLandscape ? 12 : null)),
+                    label: Text(context.l10n.copy, style: TextStyle(fontSize: isLandscape ? 12 : null)),
                     style: isLandscape ? OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     ) : null,
@@ -361,7 +368,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _clearLogs,
                     icon: Icon(Icons.delete, size: isLandscape ? 16 : null),
-                    label: Text('Clear', style: TextStyle(fontSize: isLandscape ? 12 : null)),
+                    label: Text(context.l10n.clear, style: TextStyle(fontSize: isLandscape ? 12 : null)),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.red,
                       padding: isLandscape ? const EdgeInsets.symmetric(horizontal: 8, vertical: 4) : null,

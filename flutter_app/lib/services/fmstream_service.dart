@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../constants.dart';
+import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../utils/error_handler.dart';
 import '../utils/logger_service.dart';
@@ -662,45 +663,34 @@ class FMStreamService {
   /// Create FMStream-specific error
   static AppError _fmstreamError(String type, String details) {
     String code;
-    String userMessage;
-    String recoverySuggestion;
-    
+    LocalizedMessage userMessage;
+    LocalizedMessage recoverySuggestion;
+
     switch (type) {
       case 'empty':
         code = 'ERR_FMSTREAM_001';
-        userMessage = 'FMStream directory is empty';
-        recoverySuggestion = 'The FMStream.org directory returned no content:\n'
-            '• Check your internet connection\n'
-            '• Verify FMStream.org is accessible\n'
-            '• Try again later';
+        userMessage = (l10n) => l10n.fmstreamDirectoryEmpty;
+        recoverySuggestion = (l10n) => l10n.fmstreamDirectoryEmptyRecovery;
         break;
-        
+
       case 'no_stations':
         code = 'ERR_FMSTREAM_002';
-        userMessage = 'No radio stations found';
-        recoverySuggestion = 'Could not find any radio stations in FMStream directory:\n'
-            '• The directory format may have changed\n'
-            '• Try refreshing the channel list\n'
-            '• Contact support if issue persists';
+        userMessage = (l10n) => l10n.fmstreamNoStations;
+        recoverySuggestion = (l10n) => l10n.fmstreamNoStationsRecovery;
         break;
-        
+
       case 'parse':
         code = 'ERR_FMSTREAM_003';
-        userMessage = 'Failed to parse FMStream directory';
-        recoverySuggestion = 'Unable to parse the FMStream.org directory:\n'
-            '• The site format may have changed\n'
-            '• Check for app updates\n'
-            '• Try again later';
+        userMessage = (l10n) => l10n.fmstreamParseFailed;
+        recoverySuggestion = (l10n) => l10n.fmstreamParseRecovery;
         break;
-        
+
       default:
         code = 'ERR_FMSTREAM_999';
-        userMessage = 'Unknown FMStream error';
-        recoverySuggestion = 'An unknown error occurred with FMStream:\n'
-            '• Try again later\n'
-            '• Contact support if issue persists';
+        userMessage = (l10n) => l10n.fmstreamUnknownError;
+        recoverySuggestion = (l10n) => l10n.fmstreamUnknownErrorRecovery;
     }
-    
+
     return AppError(
       code: code,
       userMessage: userMessage,

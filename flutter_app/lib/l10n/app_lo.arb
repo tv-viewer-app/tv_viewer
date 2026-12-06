@@ -1,0 +1,2477 @@
+{
+  "@@locale": "lo",
+  "settings": "ການຕັ້ງຄ່າ",
+  "@settings": {
+    "description": "Settings — home control or settings entry point."
+  },
+  "filters": "ຕົວກັ່ນຕອງ",
+  "@filters": {
+    "description": "Filters — home control or settings entry point."
+  },
+  "contributeChannel": "ແບ່ງປັນຊ່ອງ",
+  "@contributeChannel": {
+    "description": "Contribute Channel — home control or settings entry point."
+  },
+  "worldMap": "ແຜນທີ່ໂລກ",
+  "@worldMap": {
+    "description": "World Map — home control or settings entry point."
+  },
+  "stopScan": "ຢຸດສະແກນ",
+  "@stopScan": {
+    "description": "Stop Scan — home control or settings entry point."
+  },
+  "scanChannels": "ສະແກນຊ່ອງ",
+  "@scanChannels": {
+    "description": "Scan Channels — home control or settings entry point."
+  },
+  "sortChannels": "ຈັດລຽງຊ່ອງ",
+  "@sortChannels": {
+    "description": "Sort Channels — home control or settings entry point."
+  },
+  "sortSmart": "ອັດສະລິຍະ",
+  "@sortSmart": {
+    "description": "Smart — home control or settings entry point."
+  },
+  "sortAscending": "A-Z",
+  "@sortAscending": {
+    "description": "A-Z — home control or settings entry point."
+  },
+  "sortDescending": "Z-A",
+  "@sortDescending": {
+    "description": "Z-A — home control or settings entry point."
+  },
+  "recentlyAdded": "ເພີ່ມຫຼ້າສຸດ",
+  "@recentlyAdded": {
+    "description": "Recently Added — home control or settings entry point."
+  },
+  "radioPlayer": "ເຄື່ອງຫຼິ້ນວິທະຍຸ",
+  "@radioPlayer": {
+    "description": "Radio Player — home control or settings entry point."
+  },
+  "sendFeedback": "ສົ່ງຄຳຄິດເຫັນ",
+  "@sendFeedback": {
+    "description": "Send Feedback — home control or settings entry point."
+  },
+  "rateApp": "ໃຫ້ຄະແນນແອັບ",
+  "@rateApp": {
+    "description": "Rate App — home control or settings entry point."
+  },
+  "helpSupport": "ການຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ",
+  "@helpSupport": {
+    "description": "Help & Support — home control or settings entry point."
+  },
+  "diagnostics": "ການວິນິດໄສ",
+  "@diagnostics": {
+    "description": "Diagnostics — home control or settings entry point."
+  },
+  "communityStats": "ສະຖິຕິຊຸມຊົນ",
+  "@communityStats": {
+    "description": "Community Stats — home control or settings entry point."
+  },
+  "about": "ກ່ຽວກັບແອັບ",
+  "@about": {
+    "description": "About — home control or settings entry point."
+  },
+  "searchChannelsHint": "ຄົ້ນຫາຊ່ອງ…",
+  "@searchChannelsHint": {
+    "description": "Search channels… — home control or settings entry point."
+  },
+  "retry": "ລອງໃໝ່",
+  "@retry": {
+    "description": "RETRY — home control or settings entry point."
+  },
+  "dismiss": "ປິດ",
+  "@dismiss": {
+    "description": "DISMISS — home control or settings entry point."
+  },
+  "refreshChannels": "ໂຫຼດຊ່ອງໃໝ່",
+  "@refreshChannels": {
+    "description": "Refresh Channels — home control or settings entry point."
+  },
+  "noChannels": "ບໍ່ມີຊ່ອງ",
+  "@noChannels": {
+    "description": "No channels — home control or settings entry point."
+  },
+  "noChannelsFound": "ບໍ່ພົບຊ່ອງ",
+  "@noChannelsFound": {
+    "description": "No channels found — home control or settings entry point."
+  },
+  "selectChannel": "ເລືອກຊ່ອງ",
+  "@selectChannel": {
+    "description": "Select a channel — home control or settings entry point."
+  },
+  "clearAll": "ລ້າງທັງໝົດ",
+  "@clearAll": {
+    "description": "Clear All — home control or settings entry point."
+  },
+  "clearFilters": "ລ້າງຕົວກັ່ນຕອງ",
+  "@clearFilters": {
+    "description": "Clear Filters — home control or settings entry point."
+  },
+  "showAllChannels": "ສະແດງທຸກຊ່ອງ",
+  "@showAllChannels": {
+    "description": "Show all channels — home control or settings entry point."
+  },
+  "recentlyPlayed": "ຫຼິ້ນຫຼ້າສຸດ",
+  "@recentlyPlayed": {
+    "description": "Recently Played — home control or settings entry point."
+  },
+  "channelCount": "{count} ຊ່ອງ",
+  "@channelCount": {
+    "description": "Total number of channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "workingCount": "ໃຊ້ງານໄດ້ {count} ຊ່ອງ",
+  "@workingCount": {
+    "description": "Number of working channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "streamSettings": "ການຕັ້ງຄ່າສະຕຣີມ",
+  "@streamSettings": {
+    "description": "Stream Settings — home control or settings entry point."
+  },
+  "displaySettings": "ການສະແດງຜົນ",
+  "@displaySettings": {
+    "description": "Display — home control or settings entry point."
+  },
+  "repositories": "ແຫຼ່ງຊ່ອງ",
+  "@repositories": {
+    "description": "Repositories — home control or settings entry point."
+  },
+  "manageRepositories": "ຈັດການແຫຼ່ງຊ່ອງ M3U",
+  "@manageRepositories": {
+    "description": "Manage M3U Repositories — home control or settings entry point."
+  },
+  "manageRepositoriesDescription": "ເພີ່ມ, ລຶບ ຫຼື ຣີເຊັດແຫຼ່ງຊ່ອງ",
+  "@manageRepositoriesDescription": {
+    "description": "Add, remove, or reset channel sources — home control or settings entry point."
+  },
+  "privacy": "ຄວາມເປັນສ່ວນຕົວ",
+  "@privacy": {
+    "description": "Privacy — home control or settings entry point."
+  },
+  "privacyPolicy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
+  "@privacyPolicy": {
+    "description": "Privacy Policy — home control or settings entry point."
+  },
+  "parentalControls": "ການຄວບຄຸມໂດຍຜູ້ປົກຄອງ",
+  "@parentalControls": {
+    "description": "Parental Controls — home control or settings entry point."
+  },
+  "parentalControlsDescription": "ຈັດການລະຫັດ PIN, ໝວດໝູ່ທີ່ບລັອກ ແລະ ການຕັ້ງຄ່າອາຍຸ",
+  "@parentalControlsDescription": {
+    "description": "Manage PIN, blocked categories, and age settings — home control or settings entry point."
+  },
+  "version": "ເວີຊັນ",
+  "@version": {
+    "description": "Version — home control or settings entry point."
+  },
+  "getUpdates": "ຮັບການອັບເດດ",
+  "@getUpdates": {
+    "description": "Get updates — home control or settings entry point."
+  },
+  "getUpdatesDescription": "ໃຊ້ຮ້ານແອັບ, Obtainium ຫຼື GitHub Releases.",
+  "@getUpdatesDescription": {
+    "description": "Use your app store, Obtainium, or GitHub Releases. — home control or settings entry point."
+  },
+  "openSourceLicenses": "ໃບອະນຸຍາດໂອເພນຊອດ",
+  "@openSourceLicenses": {
+    "description": "Open Source Licenses — home control or settings entry point."
+  },
+  "sourceCodeDescription": "ເບິ່ງຊອດໂຄດ ແລະ ລາຍງານບັນຫາ",
+  "@sourceCodeDescription": {
+    "description": "View source code & report issues — home control or settings entry point."
+  },
+  "loading": "ກຳລັງໂຫຼດ…",
+  "@loading": {
+    "description": "loading: user-visible application text."
+  },
+  "checking": "ກຳລັງກວດສອບ…",
+  "@checking": {
+    "description": "checking: user-visible application text."
+  },
+  "unknown": "ບໍ່ຮູ້",
+  "@unknown": {
+    "description": "unknown: user-visible application text."
+  },
+  "deviceInfoError": "ໂຫຼດຂໍ້ມູນອຸປະກອນບໍ່ສຳເລັດ",
+  "@deviceInfoError": {
+    "description": "deviceInfoError: user-visible application text."
+  },
+  "errorDetail": "ຂໍ້ຜິດພາດ: {value}",
+  "@errorDetail": {
+    "description": "errorDetail: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wifi": "Wi-Fi",
+  "@wifi": {
+    "description": "wifi: user-visible application text."
+  },
+  "connected": "ເຊື່ອມຕໍ່ແລ້ວ",
+  "@connected": {
+    "description": "connected: user-visible application text."
+  },
+  "mobileData": "ຂໍ້ມູນມືຖື",
+  "@mobileData": {
+    "description": "mobileData: user-visible application text."
+  },
+  "ethernet": "ອີເທີເນັດ",
+  "@ethernet": {
+    "description": "ethernet: user-visible application text."
+  },
+  "noConnection": "ບໍ່ມີການເຊື່ອມຕໍ່",
+  "@noConnection": {
+    "description": "noConnection: user-visible application text."
+  },
+  "disconnected": "ຕັດການເຊື່ອມຕໍ່ແລ້ວ",
+  "@disconnected": {
+    "description": "disconnected: user-visible application text."
+  },
+  "enterUrl": "ກະລຸນາປ້ອນ URL",
+  "@enterUrl": {
+    "description": "enterUrl: user-visible application text."
+  },
+  "testingUrl": "ກຳລັງທົດສອບ URL…",
+  "@testingUrl": {
+    "description": "testingUrl: user-visible application text."
+  },
+  "diagnosticReport": "ລາຍງານວິນິດໄສ TV Viewer",
+  "@diagnosticReport": {
+    "description": "diagnosticReport: user-visible application text."
+  },
+  "exportReport": "ສົ່ງອອກລາຍງານ",
+  "@exportReport": {
+    "description": "exportReport: user-visible application text."
+  },
+  "deviceInformation": "ຂໍ້ມູນອຸປະກອນ",
+  "@deviceInformation": {
+    "description": "deviceInformation: user-visible application text."
+  },
+  "deviceModel": "ຮຸ່ນ",
+  "@deviceModel": {
+    "description": "deviceModel: user-visible application text."
+  },
+  "osVersion": "ເວີຊັນລະບົບ",
+  "@osVersion": {
+    "description": "osVersion: user-visible application text."
+  },
+  "screenSize": "ຂະໜາດໜ້າຈໍ",
+  "@screenSize": {
+    "description": "screenSize: user-visible application text."
+  },
+  "appVersion": "ເວີຊັນແອັບ",
+  "@appVersion": {
+    "description": "appVersion: user-visible application text."
+  },
+  "networkStatus": "ສະຖານະເຄືອຂ່າຍ",
+  "@networkStatus": {
+    "description": "networkStatus: user-visible application text."
+  },
+  "connectionType": "ປະເພດການເຊື່ອມຕໍ່",
+  "@connectionType": {
+    "description": "connectionType: user-visible application text."
+  },
+  "status": "ສະຖານະ",
+  "@status": {
+    "description": "status: user-visible application text."
+  },
+  "refreshNetworkStatus": "ໂຫຼດສະຖານະເຄືອຂ່າຍຄືນ",
+  "@refreshNetworkStatus": {
+    "description": "refreshNetworkStatus: user-visible application text."
+  },
+  "streamUrlTester": "ທົດສອບ URL ສະຕຣີມ",
+  "@streamUrlTester": {
+    "description": "streamUrlTester: user-visible application text."
+  },
+  "streamUrl": "URL ສະຕຣີມ",
+  "@streamUrl": {
+    "description": "streamUrl: user-visible application text."
+  },
+  "streamUrlHint": "ປ້ອນ URL ສະຕຣີມເພື່ອທົດສອບ",
+  "@streamUrlHint": {
+    "description": "streamUrlHint: user-visible application text."
+  },
+  "testing": "ກຳລັງທົດສອບ…",
+  "@testing": {
+    "description": "testing: user-visible application text."
+  },
+  "testStream": "ທົດສອບສະຕຣີມ",
+  "@testStream": {
+    "description": "testStream: user-visible application text."
+  },
+  "exportFullReport": "ສົ່ງອອກລາຍງານວິນິດໄສທັງໝົດ",
+  "@exportFullReport": {
+    "description": "exportFullReport: user-visible application text."
+  },
+  "supportRequest": "ຄຳຮ້ອງຂໍຄວາມຊ່ວຍເຫຼືອ (v{version})",
+  "@supportRequest": {
+    "description": "supportRequest: user-visible application text.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "githubOpenFailed": "ເປີດ GitHub Issues ບໍ່ສຳເລັດ",
+  "@githubOpenFailed": {
+    "description": "githubOpenFailed: user-visible application text."
+  },
+  "somethingWentWrong": "ເກີດຂໍ້ຜິດພາດ. ກະລຸນາລອງອີກຄັ້ງ.",
+  "@somethingWentWrong": {
+    "description": "somethingWentWrong: user-visible application text."
+  },
+  "appLogsShareSubject": "ບັນທຶກແອັບ TV Viewer",
+  "@appLogsShareSubject": {
+    "description": "appLogsShareSubject: user-visible application text."
+  },
+  "appLogsShareText": "ບັນທຶກທີ່ສົ່ງອອກຈາກແອັບ TV Viewer",
+  "@appLogsShareText": {
+    "description": "appLogsShareText: user-visible application text."
+  },
+  "logsExported": "ສົ່ງອອກບັນທຶກສຳເລັດ",
+  "@logsExported": {
+    "description": "logsExported: user-visible application text."
+  },
+  "noLogsToExport": "ບໍ່ມີບັນທຶກໃຫ້ສົ່ງອອກ",
+  "@noLogsToExport": {
+    "description": "noLogsToExport: user-visible application text."
+  },
+  "logsExportFailed": "ສົ່ງອອກບັນທຶກບໍ່ສຳເລັດ: {value}",
+  "@logsExportFailed": {
+    "description": "logsExportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "resetOnboarding": "ຕັ້ງຄ່າຄຳແນະນຳເລີ່ມຕົ້ນໃໝ່",
+  "@resetOnboarding": {
+    "description": "resetOnboarding: user-visible application text."
+  },
+  "resetOnboardingConfirm": "ຈະສະແດງຄຳແນະນຳຢູ່ໜ້າຫຼັກອີກຄັ້ງ. ສືບຕໍ່ບໍ?",
+  "@resetOnboardingConfirm": {
+    "description": "resetOnboardingConfirm: user-visible application text."
+  },
+  "cancel": "ຍົກເລີກ",
+  "@cancel": {
+    "description": "cancel: user-visible application text."
+  },
+  "reset": "ຕັ້ງໃໝ່",
+  "@reset": {
+    "description": "reset: user-visible application text."
+  },
+  "onboardingReset": "ຕັ້ງຄຳແນະນຳໃໝ່ແລ້ວ. ເປີດແອັບໃໝ່ເພື່ອເບິ່ງຄຳແນະນຳ.",
+  "@onboardingReset": {
+    "description": "onboardingReset: user-visible application text."
+  },
+  "faq": "ຄຳຖາມທີ່ພົບເລື້ອຍ",
+  "@faq": {
+    "description": "faq: user-visible application text."
+  },
+  "troubleshooting": "ການແກ້ໄຂບັນຫາ",
+  "@troubleshooting": {
+    "description": "troubleshooting: user-visible application text."
+  },
+  "noInternetConnection": "ບໍ່ມີອິນເຕີເນັດ",
+  "@noInternetConnection": {
+    "description": "noInternetConnection: user-visible application text."
+  },
+  "videoWontPlay": "ວິດີໂອຫຼິ້ນບໍ່ໄດ້",
+  "@videoWontPlay": {
+    "description": "videoWontPlay: user-visible application text."
+  },
+  "poorVideoQuality": "ຄຸນນະພາບວິດີໂອຕ່ຳ",
+  "@poorVideoQuality": {
+    "description": "poorVideoQuality: user-visible application text."
+  },
+  "scanTakingTooLong": "ການສະແກນໃຊ້ເວລາດົນ",
+  "@scanTakingTooLong": {
+    "description": "scanTakingTooLong: user-visible application text."
+  },
+  "appCrashes": "ແອັບປິດເອງ ຫຼື ຄ້າງ",
+  "@appCrashes": {
+    "description": "appCrashes: user-visible application text."
+  },
+  "supportInformation": "ຄວາມຊ່ວຍເຫຼືອ ແລະ ຂໍ້ມູນ",
+  "@supportInformation": {
+    "description": "supportInformation: user-visible application text."
+  },
+  "feedbackDescription": "ແບ່ງປັນຄວາມຄິດ ແລະ ຄຳແນະນຳ",
+  "@feedbackDescription": {
+    "description": "feedbackDescription: user-visible application text."
+  },
+  "ratePlayStore": "ໃຫ້ຄະແນນໃນ Play Store",
+  "@ratePlayStore": {
+    "description": "ratePlayStore: user-visible application text."
+  },
+  "contactSupport": "ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ",
+  "@contactSupport": {
+    "description": "contactSupport: user-visible application text."
+  },
+  "emailSupport": "ສົ່ງອີເມວຫາພວກເຮົາ",
+  "@emailSupport": {
+    "description": "emailSupport: user-visible application text."
+  },
+  "exportLogs": "ສົ່ງອອກບັນທຶກ",
+  "@exportLogs": {
+    "description": "exportLogs: user-visible application text."
+  },
+  "shareLogsSupport": "ແບ່ງປັນບັນທຶກກັບຝ່າຍຊ່ວຍເຫຼືອ",
+  "@shareLogsSupport": {
+    "description": "shareLogsSupport: user-visible application text."
+  },
+  "showWelcomeTooltips": "ສະແດງຄຳແນະນຳຕ້ອນຮັບອີກຄັ້ງ",
+  "@showWelcomeTooltips": {
+    "description": "showWelcomeTooltips: user-visible application text."
+  },
+  "supportDeveloper": "ສະໜັບສະໜູນຜູ້ພັດທະນາ",
+  "@supportDeveloper": {
+    "description": "supportDeveloper: user-visible application text."
+  },
+  "buyDeveloperBeer": "ມັກ TV Viewer ບໍ?\nລ້ຽງເບຍຜູ້ພັດທະນາແດ່!",
+  "@buyDeveloperBeer": {
+    "description": "buyDeveloperBeer: user-visible application text."
+  },
+  "linkOpenFailed": "ເປີດລິ້ງບໍ່ສຳເລັດ",
+  "@linkOpenFailed": {
+    "description": "linkOpenFailed: user-visible application text."
+  },
+  "buyBeer": "ລ້ຽງເບຍຂ້ອຍ 🍺",
+  "@buyBeer": {
+    "description": "buyBeer: user-visible application text."
+  },
+  "missingCountryChannels": "ຂາດຊ່ອງຈາກປະເທດຂອງທ່ານບໍ?",
+  "@missingCountryChannels": {
+    "description": "missingCountryChannels: user-visible application text."
+  },
+  "requestChannels": "ຮ້ອງຂໍຊ່ອງ",
+  "@requestChannels": {
+    "description": "requestChannels: user-visible application text."
+  },
+  "requestChannelsDescription": "ບັອດຂອງພວກເຮົາຈະຄົ້ນຫາ ແລະ ເພີ່ມໃຫ້ອັດຕະໂນມັດ!",
+  "@requestChannelsDescription": {
+    "description": "requestChannelsDescription: user-visible application text."
+  },
+  "legal": "ຂໍ້ມູນທາງກົດໝາຍ",
+  "@legal": {
+    "description": "legal: user-visible application text."
+  },
+  "scanTooltip": "ແຕະເພື່ອກວດວ່າຊ່ອງໃດໃຊ້ໄດ້",
+  "@scanTooltip": {
+    "description": "scanTooltip: user-visible application text."
+  },
+  "filterTooltip": "ກັ່ນຕອງຕາມໝວດໝູ່, ປະເທດ ຫຼື ປະເພດ",
+  "@filterTooltip": {
+    "description": "filterTooltip: user-visible application text."
+  },
+  "popularNow": "ຍອດນິຍົມຕອນນີ້",
+  "@popularNow": {
+    "description": "popularNow: user-visible application text."
+  },
+  "categorySports": "ກິລາ",
+  "@categorySports": {
+    "description": "categorySports: user-visible application text."
+  },
+  "categoryMovies": "ຮູບເງົາ",
+  "@categoryMovies": {
+    "description": "categoryMovies: user-visible application text."
+  },
+  "categoryNews": "ຂ່າວ",
+  "@categoryNews": {
+    "description": "categoryNews: user-visible application text."
+  },
+  "availabilityWarning": "(ບາງຊ່ອງອາດໃຊ້ບໍ່ໄດ້)",
+  "@availabilityWarning": {
+    "description": "availabilityWarning: user-visible application text."
+  },
+  "workingFirst": "ສະແດງຊ່ອງທີ່ໃຊ້ໄດ້ກ່ອນ",
+  "@workingFirst": {
+    "description": "workingFirst: user-visible application text."
+  },
+  "loadingChannels": "ກຳລັງໂຫຼດຊ່ອງ…",
+  "@loadingChannels": {
+    "description": "loadingChannels: user-visible application text."
+  },
+  "pleaseWait": "ກະລຸນາລໍຖ້າ",
+  "@pleaseWait": {
+    "description": "pleaseWait: user-visible application text."
+  },
+  "adjustFiltersHint": "ລອງປັບຕົວກອງ ຫຼື ໂຫຼດຊ່ອງຄືນ",
+  "@adjustFiltersHint": {
+    "description": "adjustFiltersHint: user-visible application text."
+  },
+  "mediaType": "ປະເພດ",
+  "@mediaType": {
+    "description": "mediaType: user-visible application text."
+  },
+  "category": "ໝວດໝູ່",
+  "@category": {
+    "description": "category: user-visible application text."
+  },
+  "country": "ປະເທດ",
+  "@country": {
+    "description": "country: user-visible application text."
+  },
+  "language": "ພາສາ",
+  "@language": {
+    "description": "language: user-visible application text."
+  },
+  "favoritesCount": "★ ລາຍການທີ່ມັກ ({count})",
+  "@favoritesCount": {
+    "description": "favoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "active": "ເປີດໃຊ້ຢູ່",
+  "@active": {
+    "description": "active: user-visible application text."
+  },
+  "recentlyPlayedCount": "ຫຼິ້ນຫຼ້າສຸດ ({count})",
+  "@recentlyPlayedCount": {
+    "description": "recentlyPlayedCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "selectChannelToPlay": "ເລືອກຊ່ອງເພື່ອຫຼິ້ນ",
+  "@selectChannelToPlay": {
+    "description": "selectChannelToPlay: user-visible application text."
+  },
+  "tapChannelHint": "ແຕະຊ່ອງໃດກໍໄດ້ໃນລາຍການ",
+  "@tapChannelHint": {
+    "description": "tapChannelHint: user-visible application text."
+  },
+  "contentBlocked": "ເນື້ອຫາຖືກບລັອກ",
+  "@contentBlocked": {
+    "description": "contentBlocked: user-visible application text."
+  },
+  "contentBlockedHint": "ຊ່ອງນີ້ຖືກຈຳກັດໂດຍການຄວບຄຸມຂອງຜູ້ປົກຄອງ.\nປ້ອນ PIN ເພື່ອຮັບຊົມ.",
+  "@contentBlockedHint": {
+    "description": "contentBlockedHint: user-visible application text."
+  },
+  "appDescription": "ແອັບ IPTV ຟຣີທີ່ຄົ້ນຫາ ແລະ ກວດສອບສະຕຣີມໂທລະພາບສາທາລະນະຈາກຄັງທີ່ເປີດໃຫ້ໃຊ້.",
+  "@appDescription": {
+    "description": "appDescription: user-visible application text."
+  },
+  "builtWithFlutter": "ສ້າງດ້ວຍ Flutter ສຳລັບ Android.",
+  "@builtWithFlutter": {
+    "description": "builtWithFlutter: user-visible application text."
+  },
+  "sortNameAscending": "ຊື່ (A→Z)",
+  "@sortNameAscending": {
+    "description": "sortNameAscending: user-visible application text."
+  },
+  "sortNameDescending": "ຊື່ (Z→A)",
+  "@sortNameDescending": {
+    "description": "sortNameDescending: user-visible application text."
+  },
+  "logsLoadFailed": "ໂຫຼດບັນທຶກບໍ່ສຳເລັດ: {value}",
+  "@logsLoadFailed": {
+    "description": "logsLoadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsShareSubject": "ບັນທຶກ TV Viewer",
+  "@logsShareSubject": {
+    "description": "logsShareSubject: user-visible application text."
+  },
+  "logsShareText": "ບັນທຶກແອັບສຳລັບແກ້ໄຂບັນຫາ",
+  "@logsShareText": {
+    "description": "logsShareText: user-visible application text."
+  },
+  "exportFailed": "ສົ່ງອອກບໍ່ສຳເລັດ: {value}",
+  "@exportFailed": {
+    "description": "exportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsCopied": "ສຳເນົາບັນທຶກແລ້ວ",
+  "@logsCopied": {
+    "description": "logsCopied: user-visible application text."
+  },
+  "clearLogs": "ລຶບບັນທຶກ",
+  "@clearLogs": {
+    "description": "clearLogs: user-visible application text."
+  },
+  "clearLogsConfirm": "ທ່ານແນ່ໃຈບໍວ່າຈະລຶບໄຟລ໌ບັນທຶກທັງໝົດ?",
+  "@clearLogsConfirm": {
+    "description": "clearLogsConfirm: user-visible application text."
+  },
+  "clear": "ລຶບ",
+  "@clear": {
+    "description": "clear: user-visible application text."
+  },
+  "logsCleared": "ລຶບບັນທຶກທັງໝົດແລ້ວ",
+  "@logsCleared": {
+    "description": "logsCleared: user-visible application text."
+  },
+  "logLevelChanged": "ປ່ຽນລະດັບບັນທຶກເປັນ: {level}",
+  "@logLevelChanged": {
+    "description": "logLevelChanged: user-visible application text.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "applicationLogs": "ບັນທຶກແອັບ",
+  "@applicationLogs": {
+    "description": "applicationLogs: user-visible application text."
+  },
+  "refresh": "ໂຫຼດຄືນ",
+  "@refresh": {
+    "description": "refresh: user-visible application text."
+  },
+  "copyToClipboard": "ສຳເນົາໄປຄລິບບອດ",
+  "@copyToClipboard": {
+    "description": "copyToClipboard: user-visible application text."
+  },
+  "clearAllLogs": "ລຶບບັນທຶກທັງໝົດ",
+  "@clearAllLogs": {
+    "description": "clearAllLogs: user-visible application text."
+  },
+  "files": "ໄຟລ໌",
+  "@files": {
+    "description": "files: user-visible application text."
+  },
+  "size": "ຂະໜາດ",
+  "@size": {
+    "description": "size: user-visible application text."
+  },
+  "lines": "ແຖວ",
+  "@lines": {
+    "description": "lines: user-visible application text."
+  },
+  "logLevel": "ລະດັບບັນທຶກ: ",
+  "@logLevel": {
+    "description": "logLevel: user-visible application text."
+  },
+  "logDebug": "ດີບັກ",
+  "@logDebug": {
+    "description": "logDebug: user-visible application text."
+  },
+  "logInfo": "ຂໍ້ມູນ",
+  "@logInfo": {
+    "description": "logInfo: user-visible application text."
+  },
+  "logWarning": "ຄຳເຕືອນ",
+  "@logWarning": {
+    "description": "logWarning: user-visible application text."
+  },
+  "logError": "ຂໍ້ຜິດພາດ",
+  "@logError": {
+    "description": "logError: user-visible application text."
+  },
+  "noLogs": "ບໍ່ມີບັນທຶກ",
+  "@noLogs": {
+    "description": "noLogs: user-visible application text."
+  },
+  "export": "ສົ່ງອອກ",
+  "@export": {
+    "description": "export: user-visible application text."
+  },
+  "copy": "ສຳເນົາ",
+  "@copy": {
+    "description": "copy: user-visible application text."
+  },
+  "mapUnavailable": "ແຜນທີ່ໃຊ້ບໍ່ໄດ້ — ກວດການເຊື່ອມຕໍ່ເຄືອຂ່າຍ",
+  "@mapUnavailable": {
+    "description": "mapUnavailable: user-visible application text."
+  },
+  "browseWithoutMap": "ທ່ານຍັງສາມາດເບິ່ງລາຍການຊ່ອງໄດ້ໂດຍບໍ່ໃຊ້ແຜນທີ່.",
+  "@browseWithoutMap": {
+    "description": "browseWithoutMap: user-visible application text."
+  },
+  "mapTitle": "🗺️ ແຜນທີ່ໂລກ",
+  "@mapTitle": {
+    "description": "mapTitle: user-visible application text."
+  },
+  "favorites": "ລາຍການທີ່ມັກ",
+  "@favorites": {
+    "description": "favorites: user-visible application text."
+  },
+  "working": "ໃຊ້ໄດ້",
+  "@working": {
+    "description": "working: user-visible application text."
+  },
+  "total": "ທັງໝົດ",
+  "@total": {
+    "description": "total: user-visible application text."
+  },
+  "liveCountLabel": "ຖ່າຍທອດສົດ",
+  "@liveCountLabel": {
+    "description": "liveCountLabel: user-visible application text."
+  },
+  "workingStatus": "ໃຊ້ໄດ້ ✅",
+  "@workingStatus": {
+    "description": "workingStatus: user-visible application text."
+  },
+  "offlineStatus": "ອອບລາຍ ❌",
+  "@offlineStatus": {
+    "description": "offlineStatus: user-visible application text."
+  },
+  "resolution": "ຄວາມລະອຽດ",
+  "@resolution": {
+    "description": "resolution: user-visible application text."
+  },
+  "unfavorite": "ເອົາອອກຈາກລາຍການທີ່ມັກ",
+  "@unfavorite": {
+    "description": "unfavorite: user-visible application text."
+  },
+  "favorite": "ເພີ່ມໃສ່ລາຍການທີ່ມັກ",
+  "@favorite": {
+    "description": "favorite: user-visible application text."
+  },
+  "play": "ຫຼິ້ນ",
+  "@play": {
+    "description": "play: user-visible application text."
+  },
+  "countries": "ປະເທດ",
+  "@countries": {
+    "description": "countries: user-visible application text."
+  },
+  "channels": "ຊ່ອງ",
+  "@channels": {
+    "description": "channels: user-visible application text."
+  },
+  "parentalActive": "ເປີດການຄວບຄຸມຂອງຜູ້ປົກຄອງແລ້ວ",
+  "@parentalActive": {
+    "description": "parentalActive: user-visible application text."
+  },
+  "parentalOff": "ປິດການຄວບຄຸມຂອງຜູ້ປົກຄອງແລ້ວ",
+  "@parentalOff": {
+    "description": "parentalOff: user-visible application text."
+  },
+  "parentalStatus": "{count, plural, other{ບລັອກ {count} ໝວດໝູ່ • ອາຍຸເກີນ 18: {ageConfirmed}}}",
+  "@parentalStatus": {
+    "description": "parentalStatus: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "ageConfirmed": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "setupPinRestrict": "ຕັ້ງ PIN ເພື່ອຈຳກັດເນື້ອຫາ",
+  "@setupPinRestrict": {
+    "description": "setupPinRestrict: user-visible application text."
+  },
+  "enableParentalControls": "ເປີດການຄວບຄຸມຂອງຜູ້ປົກຄອງ",
+  "@enableParentalControls": {
+    "description": "enableParentalControls: user-visible application text."
+  },
+  "requirePinBlocked": "ຕ້ອງໃຊ້ PIN ເພື່ອເຂົ້າເນື້ອຫາທີ່ບລັອກ",
+  "@requirePinBlocked": {
+    "description": "requirePinBlocked: user-visible application text."
+  },
+  "setupPinFirst": "ຕັ້ງ PIN ກ່ອນເພື່ອເປີດໃຊ້",
+  "@setupPinFirst": {
+    "description": "setupPinFirst: user-visible application text."
+  },
+  "verifyPin": "ຢືນຢັນ PIN",
+  "@verifyPin": {
+    "description": "verifyPin: user-visible application text."
+  },
+  "disableParentalPin": "ປ້ອນ PIN ເພື່ອປິດການຄວບຄຸມຂອງຜູ້ປົກຄອງ",
+  "@disableParentalPin": {
+    "description": "disableParentalPin: user-visible application text."
+  },
+  "changePin": "ປ່ຽນ PIN",
+  "@changePin": {
+    "description": "changePin: user-visible application text."
+  },
+  "setupPin": "ຕັ້ງ PIN",
+  "@setupPin": {
+    "description": "setupPin: user-visible application text."
+  },
+  "changePinDescription": "ປ່ຽນ PIN 4 ຕົວເລກຂອງການຄວບຄຸມຜູ້ປົກຄອງ",
+  "@changePinDescription": {
+    "description": "changePinDescription: user-visible application text."
+  },
+  "createPinProtect": "ສ້າງ PIN 4 ຕົວເລກເພື່ອປ້ອງກັນການຕັ້ງຄ່າ",
+  "@createPinProtect": {
+    "description": "createPinProtect: user-visible application text."
+  },
+  "blockedCategories": "ໝວດໝູ່ທີ່ບລັອກ",
+  "@blockedCategories": {
+    "description": "blockedCategories: user-visible application text."
+  },
+  "blockedCategoriesDescription": "ຊ່ອງໃນໝວດໝູ່ເຫຼົ່ານີ້ຈະຖືກເຊື່ອງ",
+  "@blockedCategoriesDescription": {
+    "description": "blockedCategoriesDescription: user-visible application text."
+  },
+  "ageVerification": "ການຢືນຢັນອາຍຸ",
+  "@ageVerification": {
+    "description": "ageVerification: user-visible application text."
+  },
+  "confirmAgeSettings": "ຢືນຢັນອາຍຸເພື່ອເຂົ້າການຕັ້ງຄ່າເນື້ອຫາຜູ້ໃຫຍ່",
+  "@confirmAgeSettings": {
+    "description": "confirmAgeSettings: user-visible application text."
+  },
+  "confirmAdult": "ຂ້ອຍຢືນຢັນວ່າອາຍຸ 18 ປີຂຶ້ນໄປ",
+  "@confirmAdult": {
+    "description": "confirmAdult: user-visible application text."
+  },
+  "adultSettingsEnabled": "ນີ້ອະນຸຍາດໃຫ້ເຂົ້າການຕັ້ງຄ່າເນື້ອຫາຜູ້ໃຫຍ່",
+  "@adultSettingsEnabled": {
+    "description": "adultSettingsEnabled: user-visible application text."
+  },
+  "resetParentalControls": "ຕັ້ງການຄວບຄຸມຂອງຜູ້ປົກຄອງໃໝ່",
+  "@resetParentalControls": {
+    "description": "resetParentalControls: user-visible application text."
+  },
+  "createPin": "ສ້າງ PIN",
+  "@createPin": {
+    "description": "createPin: user-visible application text."
+  },
+  "createPinHint": "ປ້ອນ PIN 4 ຕົວເລກສຳລັບການຄວບຄຸມຜູ້ປົກຄອງ",
+  "@createPinHint": {
+    "description": "createPinHint: user-visible application text."
+  },
+  "confirmPin": "ຢືນຢັນ PIN",
+  "@confirmPin": {
+    "description": "confirmPin: user-visible application text."
+  },
+  "confirmPinHint": "ປ້ອນ PIN ອີກຄັ້ງເພື່ອຢືນຢັນ",
+  "@confirmPinHint": {
+    "description": "confirmPinHint: user-visible application text."
+  },
+  "pinSetupSuccess": "ຕັ້ງ PIN ສຳເລັດ",
+  "@pinSetupSuccess": {
+    "description": "pinSetupSuccess: user-visible application text."
+  },
+  "currentPin": "PIN ປັດຈຸບັນ",
+  "@currentPin": {
+    "description": "currentPin: user-visible application text."
+  },
+  "currentPinHint": "ປ້ອນ PIN ປັດຈຸບັນ",
+  "@currentPinHint": {
+    "description": "currentPinHint: user-visible application text."
+  },
+  "newPin": "PIN ໃໝ່",
+  "@newPin": {
+    "description": "newPin: user-visible application text."
+  },
+  "newPinHint": "ປ້ອນ PIN ໃໝ່ 4 ຕົວເລກ",
+  "@newPinHint": {
+    "description": "newPinHint: user-visible application text."
+  },
+  "confirmNewPin": "ຢືນຢັນ PIN ໃໝ່",
+  "@confirmNewPin": {
+    "description": "confirmNewPin: user-visible application text."
+  },
+  "confirmNewPinHint": "ປ້ອນ PIN ໃໝ່ອີກຄັ້ງເພື່ອຢືນຢັນ",
+  "@confirmNewPinHint": {
+    "description": "confirmNewPinHint: user-visible application text."
+  },
+  "pinChanged": "ປ່ຽນ PIN ສຳເລັດ",
+  "@pinChanged": {
+    "description": "pinChanged: user-visible application text."
+  },
+  "resetParentalTitle": "ຕັ້ງການຄວບຄຸມຜູ້ປົກຄອງໃໝ່ບໍ?",
+  "@resetParentalTitle": {
+    "description": "resetParentalTitle: user-visible application text."
+  },
+  "resetParentalConfirm": "PIN ແລະ ການບລັອກທັງໝົດຈະຖືກລຶບ. ທ່ານຕ້ອງຕັ້ງການຄວບຄຸມຜູ້ປົກຄອງອີກຄັ້ງ.",
+  "@resetParentalConfirm": {
+    "description": "resetParentalConfirm: user-visible application text."
+  },
+  "resetPinHint": "ປ້ອນ PIN ເພື່ອຢືນຢັນການຕັ້ງໃໝ່",
+  "@resetPinHint": {
+    "description": "resetPinHint: user-visible application text."
+  },
+  "parentalReset": "ຕັ້ງການຄວບຄຸມຜູ້ປົກຄອງໃໝ່ແລ້ວ",
+  "@parentalReset": {
+    "description": "parentalReset: user-visible application text."
+  },
+  "tryingAlternativeSource": "ກຳລັງລອງແຫຼ່ງອື່ນ…",
+  "@tryingAlternativeSource": {
+    "description": "tryingAlternativeSource: user-visible application text."
+  },
+  "invalidStreamUrl": "URL ສະຕຣີມບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ຮອງຮັບ",
+  "@invalidStreamUrl": {
+    "description": "invalidStreamUrl: user-visible application text."
+  },
+  "noExternalPlayer": "ບໍ່ພົບເຄື່ອງຫຼິ້ນວິດີໂອ. ສຳເນົາ URL ແລ້ວ. ກະລຸນາຕິດຕັ້ງ VLC.",
+  "@noExternalPlayer": {
+    "description": "noExternalPlayer: user-visible application text."
+  },
+  "castChannel": "ສົ່ງພາບ “{channelName}”",
+  "@castChannel": {
+    "description": "castChannel: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "vlcNotFound": "ບໍ່ພົບ VLC. ຕິດຕັ້ງ VLC ເພື່ອສົ່ງພາບ.",
+  "@vlcNotFound": {
+    "description": "vlcNotFound: user-visible application text."
+  },
+  "castViaVlc": "ສົ່ງພາບຜ່ານ VLC",
+  "@castViaVlc": {
+    "description": "castViaVlc: user-visible application text."
+  },
+  "vlcCastInstructions": "ເປີດສະຕຣີມໃນ VLC → ≡ ເມນູ → ອຸປະກອນສົ່ງອອກ → ເລືອກ Chromecast",
+  "@vlcCastInstructions": {
+    "description": "vlcCastInstructions: user-visible application text."
+  },
+  "urlCopiedCast": "ສຳເນົາ URL ສະຕຣີມແລ້ວ — ວາງໃນແອັບສົ່ງພາບ",
+  "@urlCopiedCast": {
+    "description": "urlCopiedCast: user-visible application text."
+  },
+  "openOtherPlayer": "ເປີດໃນເຄື່ອງຫຼິ້ນອື່ນ",
+  "@openOtherPlayer": {
+    "description": "openOtherPlayer: user-visible application text."
+  },
+  "streamUrlCopied": "ສຳເນົາ URL ສະຕຣີມແລ້ວ",
+  "@streamUrlCopied": {
+    "description": "streamUrlCopied: user-visible application text."
+  },
+  "copyStreamUrl": "ສຳເນົາ URL ສະຕຣີມ",
+  "@copyStreamUrl": {
+    "description": "copyStreamUrl: user-visible application text."
+  },
+  "pipUnsupported": "ບໍ່ຮອງຮັບຮູບໃນຮູບ (ຕ້ອງໃຊ້ Android 8.0 ຂຶ້ນໄປ)",
+  "@pipUnsupported": {
+    "description": "pipUnsupported: user-visible application text."
+  },
+  "pipFailed": "ເຂົ້າໂໝດຮູບໃນຮູບບໍ່ສຳເລັດ",
+  "@pipFailed": {
+    "description": "pipFailed: user-visible application text."
+  },
+  "exitFullscreen": "ອອກຈາກເຕັມຈໍ",
+  "@exitFullscreen": {
+    "description": "exitFullscreen: user-visible application text."
+  },
+  "fullscreen": "ເຕັມຈໍ",
+  "@fullscreen": {
+    "description": "fullscreen: user-visible application text."
+  },
+  "more": "ເພີ່ມເຕີມ",
+  "@more": {
+    "description": "more: user-visible application text."
+  },
+  "pictureInPicture": "ຮູບໃນຮູບ",
+  "@pictureInPicture": {
+    "description": "pictureInPicture: user-visible application text."
+  },
+  "cast": "ສົ່ງພາບ",
+  "@cast": {
+    "description": "cast: user-visible application text."
+  },
+  "reported": "ລາຍງານແລ້ວ",
+  "@reported": {
+    "description": "reported: user-visible application text."
+  },
+  "reportBroken": "ລາຍງານຊ່ອງທີ່ໃຊ້ບໍ່ໄດ້",
+  "@reportBroken": {
+    "description": "reportBroken: user-visible application text."
+  },
+  "openExternalApp": "ເປີດໃນແອັບພາຍນອກ",
+  "@openExternalApp": {
+    "description": "openExternalApp: user-visible application text."
+  },
+  "previousChannel": "ຊ່ອງກ່ອນໜ້າ",
+  "@previousChannel": {
+    "description": "previousChannel: user-visible application text."
+  },
+  "pause": "ຢຸດຊົ່ວຄາວ",
+  "@pause": {
+    "description": "pause: user-visible application text."
+  },
+  "nextChannel": "ຊ່ອງຕໍ່ໄປ",
+  "@nextChannel": {
+    "description": "nextChannel: user-visible application text."
+  },
+  "sourceLabel": "ແຫຼ່ງ:",
+  "@sourceLabel": {
+    "description": "sourceLabel: user-visible application text."
+  },
+  "playerGestureHint": "ແຕະເພື່ອເຊື່ອງປຸ່ມ • ແຕະສອງຄັ້ງເພື່ອຫຼິ້ນ/ຢຸດ",
+  "@playerGestureHint": {
+    "description": "playerGestureHint: user-visible application text."
+  },
+  "loadingStream": "ກຳລັງໂຫຼດສະຕຣີມ…",
+  "@loadingStream": {
+    "description": "loadingStream: user-visible application text."
+  },
+  "whatToDo": "ສິ່ງທີ່ຄວນເຮັດ:",
+  "@whatToDo": {
+    "description": "whatToDo: user-visible application text."
+  },
+  "errorCodeLabel": "ລະຫັດຜິດພາດ: {code}",
+  "@errorCodeLabel": {
+    "description": "errorCodeLabel: user-visible application text.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "tryDifferentSource": "ລອງແຫຼ່ງອື່ນ:",
+  "@tryDifferentSource": {
+    "description": "tryDifferentSource: user-visible application text."
+  },
+  "sourceNumber": "ແຫຼ່ງ {index}",
+  "@sourceNumber": {
+    "description": "sourceNumber: user-visible application text.",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "externalPlayer": "ເຄື່ອງຫຼິ້ນພາຍນອກ",
+  "@externalPlayer": {
+    "description": "externalPlayer: user-visible application text."
+  },
+  "playerNotInitialized": "ຍັງບໍ່ໄດ້ກຽມເຄື່ອງຫຼິ້ນ",
+  "@playerNotInitialized": {
+    "description": "playerNotInitialized: user-visible application text."
+  },
+  "noStreamUrl": "ບໍ່ມີ URL ສະຕຣີມ",
+  "@noStreamUrl": {
+    "description": "noStreamUrl: user-visible application text."
+  },
+  "playbackError": "ການຫຼິ້ນຜິດພາດ",
+  "@playbackError": {
+    "description": "playbackError: user-visible application text."
+  },
+  "stationPlayFailed": "ຫຼິ້ນສະຖານີບໍ່ສຳເລັດ",
+  "@stationPlayFailed": {
+    "description": "stationPlayFailed: user-visible application text."
+  },
+  "radioTitle": "📻 ວິທະຍຸ",
+  "@radioTitle": {
+    "description": "radioTitle: user-visible application text."
+  },
+  "showAllStations": "ສະແດງສະຖານີທັງໝົດ",
+  "@showAllStations": {
+    "description": "showAllStations: user-visible application text."
+  },
+  "showFavoritesCount": "ສະແດງລາຍການທີ່ມັກ ({count})",
+  "@showFavoritesCount": {
+    "description": "showFavoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filterGenre": "ກັ່ນຕອງຕາມແນວ",
+  "@filterGenre": {
+    "description": "filterGenre: user-visible application text."
+  },
+  "searchStationsHint": "ຄົ້ນຫາສະຖານີວິທະຍຸ…",
+  "@searchStationsHint": {
+    "description": "searchStationsHint: user-visible application text."
+  },
+  "noFavoriteStations": "ຍັງບໍ່ມີສະຖານີທີ່ມັກ.\nແຕະ ♥ ເພື່ອເພີ່ມ.",
+  "@noFavoriteStations": {
+    "description": "noFavoriteStations: user-visible application text."
+  },
+  "noStations": "ບໍ່ພົບສະຖານີວິທະຍຸ.\nສະແກນຊ່ອງເພື່ອຄົ້ນຫາສະຖານີ.",
+  "@noStations": {
+    "description": "noStations: user-visible application text."
+  },
+  "noStationsMatch": "ບໍ່ມີສະຖານີທີ່ກົງກັບຕົວກອງ.",
+  "@noStationsMatch": {
+    "description": "noStationsMatch: user-visible application text."
+  },
+  "removeFavorite": "ເອົາອອກຈາກລາຍການທີ່ມັກ",
+  "@removeFavorite": {
+    "description": "removeFavorite: user-visible application text."
+  },
+  "addFavorite": "ເພີ່ມໃສ່ລາຍການທີ່ມັກ",
+  "@addFavorite": {
+    "description": "addFavorite: user-visible application text."
+  },
+  "repositoriesReset": "ຕັ້ງຄັງກັບຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ",
+  "@repositoriesReset": {
+    "description": "repositoriesReset: user-visible application text."
+  },
+  "addRepository": "ເພີ່ມຄັງ",
+  "@addRepository": {
+    "description": "addRepository: user-visible application text."
+  },
+  "repositoryUrl": "URL ຄັງ",
+  "@repositoryUrl": {
+    "description": "repositoryUrl: user-visible application text."
+  },
+  "add": "ເພີ່ມ",
+  "@add": {
+    "description": "add: user-visible application text."
+  },
+  "repositoryExists": "ມີຄັງນີ້ແລ້ວ",
+  "@repositoryExists": {
+    "description": "repositoryExists: user-visible application text."
+  },
+  "invalidUrlFormat": "ຮູບແບບ URL ບໍ່ຖືກຕ້ອງ",
+  "@invalidUrlFormat": {
+    "description": "invalidUrlFormat: user-visible application text."
+  },
+  "urlSchemeRequired": "URL ຕ້ອງໃຊ້ http ຫຼື https",
+  "@urlSchemeRequired": {
+    "description": "urlSchemeRequired: user-visible application text."
+  },
+  "urlHostRequired": "URL ຕ້ອງມີໂຮສທີ່ຖືກຕ້ອງ",
+  "@urlHostRequired": {
+    "description": "urlHostRequired: user-visible application text."
+  },
+  "repositoryRemoved": "ເອົາຄັງອອກແລ້ວ",
+  "@repositoryRemoved": {
+    "description": "repositoryRemoved: user-visible application text."
+  },
+  "undo": "ຍ້ອນຄືນ",
+  "@undo": {
+    "description": "undo: user-visible application text."
+  },
+  "manageRepositoriesTitle": "ຈັດການຄັງ",
+  "@manageRepositoriesTitle": {
+    "description": "manageRepositoriesTitle: user-visible application text."
+  },
+  "resetDefaults": "ຄືນຄ່າເລີ່ມຕົ້ນ",
+  "@resetDefaults": {
+    "description": "resetDefaults: user-visible application text."
+  },
+  "customRepositoriesCount": "{count, plural, other{ຄັງທີ່ເພີ່ມເອງ ({count})}}",
+  "@customRepositoriesCount": {
+    "description": "customRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "defaultRepositoriesCount": "{count, plural, other{ຄັງເລີ່ມຕົ້ນ ({count})}}",
+  "@defaultRepositoriesCount": {
+    "description": "defaultRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "noRepositories": "ບໍ່ມີຄັງ",
+  "@noRepositories": {
+    "description": "noRepositories: user-visible application text."
+  },
+  "streamCheckTimeout": "ເວລາລໍຖ້າກວດສະຕຣີມ",
+  "@streamCheckTimeout": {
+    "description": "streamCheckTimeout: user-visible application text."
+  },
+  "secondsShort": "{seconds} ວິນາທີ",
+  "@secondsShort": {
+    "description": "secondsShort: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "requestTimeout": "ເວລາລໍຖ້າຄຳຮ້ອງ",
+  "@requestTimeout": {
+    "description": "requestTimeout: user-visible application text."
+  },
+  "backgroundPlayback": "ຫຼິ້ນໃນພື້ນຫຼັງ",
+  "@backgroundPlayback": {
+    "description": "backgroundPlayback: user-visible application text."
+  },
+  "backgroundPlaybackDescription": "ຫຼິ້ນສຽງຕໍ່ເມື່ອຫຍໍ້ແອັບ (ສະແດງແຈ້ງເຕືອນ)",
+  "@backgroundPlaybackDescription": {
+    "description": "backgroundPlaybackDescription: user-visible application text."
+  },
+  "theme": "ຮູບແບບ",
+  "@theme": {
+    "description": "theme: user-visible application text."
+  },
+  "defaultGroupBy": "ການຈັດກຸ່ມເລີ່ມຕົ້ນ",
+  "@defaultGroupBy": {
+    "description": "defaultGroupBy: user-visible application text."
+  },
+  "analyticsTelemetry": "ການວິເຄາະ ແລະ ຂໍ້ມູນການໃຊ້ງານ",
+  "@analyticsTelemetry": {
+    "description": "analyticsTelemetry: user-visible application text."
+  },
+  "analyticsDescription": "ປິດໄວ້ໃນຕອນຕົ້ນ. ແບ່ງປັນການໃຊ້ງານ, ຊື່ຊ່ອງ, ແຮຊ URL ແລະ ລາຍງານຜິດພາດ. ແຮຊອາດຈັບຄູ່ກັບສະຕຣີມທີ່ຮູ້ຈັກໄດ້.",
+  "@analyticsDescription": {
+    "description": "analyticsDescription: user-visible application text."
+  },
+  "shareCommunityData": "ແບ່ງປັນຂໍ້ມູນຊ່ອງກັບຊຸມຊົນ",
+  "@shareCommunityData": {
+    "description": "shareCommunityData: user-visible application text."
+  },
+  "communityDataDescription": "ປິດໄວ້ໃນຕອນຕົ້ນ. ສົ່ງແຮຊ URL ເພື່ອລາຍງານສະຖານະ ແລະ ອາດແບ່ງປັນ URL ເຕັມຂອງຊ່ອງໃໝ່. ແຮຊອາດຈັບຄູ່ກັບສະຕຣີມທີ່ຮູ້ຈັກໄດ້.",
+  "@communityDataDescription": {
+    "description": "communityDataDescription: user-visible application text."
+  },
+  "enterPin": "ປ້ອນ PIN",
+  "@enterPin": {
+    "description": "enterPin: user-visible application text."
+  },
+  "parentalSettingsPinHint": "ປ້ອນ PIN ເພື່ອເຂົ້າການຕັ້ງຄ່າຜູ້ປົກຄອງ",
+  "@parentalSettingsPinHint": {
+    "description": "parentalSettingsPinHint: user-visible application text."
+  },
+  "themeDark": "ມືດ",
+  "@themeDark": {
+    "description": "themeDark: user-visible application text."
+  },
+  "themeLight": "ສະຫວ່າງ",
+  "@themeLight": {
+    "description": "themeLight: user-visible application text."
+  },
+  "themeSystem": "ຕາມລະບົບ",
+  "@themeSystem": {
+    "description": "themeSystem: user-visible application text."
+  },
+  "statisticsLoadFailed": "ໂຫຼດສະຖິຕິບໍ່ສຳເລັດ",
+  "@statisticsLoadFailed": {
+    "description": "statisticsLoadFailed: user-visible application text."
+  },
+  "statisticsWebFallback": "ສະຖິຕິຊຸມຊົນມີຢູ່ໃນເວັບ.\n\nເຂົ້າ tvviewer.app ເພື່ອເບິ່ງສະຖິຕິທັງໝົດ.",
+  "@statisticsWebFallback": {
+    "description": "statisticsWebFallback: user-visible application text."
+  },
+  "unknownChannel": "ຊ່ອງທີ່ບໍ່ຮູ້ຈັກ",
+  "@unknownChannel": {
+    "description": "unknownChannel: user-visible application text."
+  },
+  "statisticsWebsiteFailed": "ເປີດ tvviewer.app ບໍ່ສຳເລັດ",
+  "@statisticsWebsiteFailed": {
+    "description": "statisticsWebsiteFailed: user-visible application text."
+  },
+  "statisticsTitle": "📊 ສະຖິຕິຊຸມຊົນ",
+  "@statisticsTitle": {
+    "description": "statisticsTitle: user-visible application text."
+  },
+  "platformsTitle": "📱 ແພລດຟອມ",
+  "@platformsTitle": {
+    "description": "platformsTitle: user-visible application text."
+  },
+  "countriesTitle": "🌍 ປະເທດ",
+  "@countriesTitle": {
+    "description": "countriesTitle: user-visible application text."
+  },
+  "topChannelsTitle": "🔥 ຊ່ອງຍອດນິຍົມ",
+  "@topChannelsTitle": {
+    "description": "topChannelsTitle: user-visible application text."
+  },
+  "countryLastAccessTitle": "🕒 ການເຂົ້າໃຊ້ຫຼ້າສຸດຕາມປະເທດ",
+  "@countryLastAccessTitle": {
+    "description": "countryLastAccessTitle: user-visible application text."
+  },
+  "topChannelsCountryTitle": "🏁 ຊ່ອງຍອດນິຍົມຕາມປະເທດ",
+  "@topChannelsCountryTitle": {
+    "description": "topChannelsCountryTitle: user-visible application text."
+  },
+  "statisticsAccessHint": "ສະຖິຕິຊຸມຊົນຕ້ອງການສິດເຂົ້າເຖິງມຸມມອງຂໍ້ມູນແບບບໍ່ລະບຸຕົວຕົນ. ຖ້າຍັງບໍ່ມີສິດ ໃຫ້ໃຊ້ tvviewer.app.",
+  "@statisticsAccessHint": {
+    "description": "statisticsAccessHint: user-visible application text."
+  },
+  "statisticsConnectionHint": "ສະຖິຕິຕ້ອງໃຊ້ອິນເຕີເນັດ.",
+  "@statisticsConnectionHint": {
+    "description": "statisticsConnectionHint: user-visible application text."
+  },
+  "openStatisticsWebsite": "ເປີດ tvviewer.app",
+  "@openStatisticsWebsite": {
+    "description": "openStatisticsWebsite: user-visible application text."
+  },
+  "statisticsPeriod": "30 ມື້ທີ່ຜ່ານມາ • ຂໍ້ມູນລວມທີ່ບໍ່ລະບຸຕົວຕົນ",
+  "@statisticsPeriod": {
+    "description": "statisticsPeriod: user-visible application text."
+  },
+  "plays": "ການຫຼິ້ນ",
+  "@plays": {
+    "description": "plays: user-visible application text."
+  },
+  "events": "ເຫດການ",
+  "@events": {
+    "description": "events: user-visible application text."
+  },
+  "playsCount": "{count, plural, other{ຫຼິ້ນ {count} ຄັ້ງ}}",
+  "@playsCount": {
+    "description": "playsCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "statisticsPrivacy": "ຂໍ້ມູນທັງໝົດບໍ່ລະບຸຕົວຕົນ ແລະ ເປັນຂໍ້ມູນລວມ.\nບໍ່ເກັບຂໍ້ມູນສ່ວນຕົວ.",
+  "@statisticsPrivacy": {
+    "description": "statisticsPrivacy: user-visible application text."
+  },
+  "liveTv": "ໂທລະພາບສົດ",
+  "@liveTv": {
+    "description": "liveTv: user-visible application text."
+  },
+  "playbackNotificationName": "ການຫຼິ້ນ TV Viewer",
+  "@playbackNotificationName": {
+    "description": "playbackNotificationName: user-visible application text."
+  },
+  "playbackNotificationDescription": "ສະແດງເມື່ອຫຼິ້ນໂທລະພາບ/ວິທະຍຸ",
+  "@playbackNotificationDescription": {
+    "description": "playbackNotificationDescription: user-visible application text."
+  },
+  "enjoyingApp": "ມັກ TV Viewer ບໍ?",
+  "@enjoyingApp": {
+    "description": "enjoyingApp: user-visible application text."
+  },
+  "ratingPrompt": "ຫວັງວ່າທ່ານມັກແອັບນີ້! ຊ່ວຍໃຫ້ຄະແນນໃນ Play Store ໄດ້ບໍ? ມັນຊ່ວຍໃຫ້ພວກເຮົາປັບປຸງ ແລະ ເຂົ້າເຖິງຜູ້ໃຊ້ຫຼາຍຂຶ້ນ.",
+  "@ratingPrompt": {
+    "description": "ratingPrompt: user-visible application text."
+  },
+  "noThanks": "ບໍ່, ຂອບໃຈ",
+  "@noThanks": {
+    "description": "noThanks: user-visible application text."
+  },
+  "later": "ໄວ້ພາຍຫຼັງ",
+  "@later": {
+    "description": "later: user-visible application text."
+  },
+  "rateNow": "ໃຫ້ຄະແນນຕອນນີ້",
+  "@rateNow": {
+    "description": "rateNow: user-visible application text."
+  },
+  "helpImproveApp": "ຊ່ວຍປັບປຸງ TV Viewer",
+  "@helpImproveApp": {
+    "description": "helpImproveApp: user-visible application text."
+  },
+  "rateExperience": "ທ່ານໃຫ້ຄະແນນປະສົບການນີ້ເທົ່າໃດ?",
+  "@rateExperience": {
+    "description": "rateExperience: user-visible application text."
+  },
+  "generalFeedback": "ຄວາມຄິດເຫັນທົ່ວໄປ",
+  "@generalFeedback": {
+    "description": "generalFeedback: user-visible application text."
+  },
+  "bugReport": "ລາຍງານຂໍ້ຜິດພາດ",
+  "@bugReport": {
+    "description": "bugReport: user-visible application text."
+  },
+  "featureRequest": "ຂໍຄຸນສົມບັດໃໝ່",
+  "@featureRequest": {
+    "description": "featureRequest: user-visible application text."
+  },
+  "yourFeedback": "ຄວາມຄິດເຫັນຂອງທ່ານ",
+  "@yourFeedback": {
+    "description": "yourFeedback: user-visible application text."
+  },
+  "feedbackHint": "ບອກພວກເຮົາວ່າທ່ານຄິດແນວໃດ…",
+  "@feedbackHint": {
+    "description": "feedbackHint: user-visible application text."
+  },
+  "send": "ສົ່ງ",
+  "@send": {
+    "description": "send: user-visible application text."
+  },
+  "feedbackThanks": "ຂອບໃຈສຳລັບຄວາມຄິດເຫັນ!",
+  "@feedbackThanks": {
+    "description": "feedbackThanks: user-visible application text."
+  },
+  "githubFeedbackFailed": "ເປີດ GitHub Issues ບໍ່ສຳເລັດ. ເຂົ້າ https://github.com/tv-viewer-app/tv_viewer/issues",
+  "@githubFeedbackFailed": {
+    "description": "githubFeedbackFailed: user-visible application text."
+  },
+  "reliability": "ຄວາມໜ້າເຊື່ອຖື {percent}",
+  "@reliability": {
+    "description": "reliability: user-visible application text.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "noChannelDescription": "{channelName} — ບໍ່ມີຂໍ້ມູນເພີ່ມເຕີມ.",
+  "@noChannelDescription": {
+    "description": "noChannelDescription: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wrongInfo": "ຂໍ້ມູນບໍ່ຖືກຕ້ອງ 🏷️",
+  "@wrongInfo": {
+    "description": "wrongInfo: user-visible application text."
+  },
+  "brokenReportThanks": "ລາຍງານຊ່ອງທີ່ໃຊ້ບໍ່ໄດ້ແລ້ວ. ຂອບໃຈ! 🙏",
+  "@brokenReportThanks": {
+    "description": "brokenReportThanks: user-visible application text."
+  },
+  "reportWrongInfo": "ລາຍງານຂໍ້ມູນຜິດ",
+  "@reportWrongInfo": {
+    "description": "reportWrongInfo: user-visible application text."
+  },
+  "whatsWrong": "ມີຫຍັງຜິດ?",
+  "@whatsWrong": {
+    "description": "whatsWrong: user-visible application text."
+  },
+  "currentValue": "ປັດຈຸບັນ: {value}",
+  "@currentValue": {
+    "description": "currentValue: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "correctValueOptional": "ຄ່າທີ່ຖືກຕ້ອງ (ບໍ່ບັງຄັບ)",
+  "@correctValueOptional": {
+    "description": "correctValueOptional: user-visible application text."
+  },
+  "countryExample": "ເຊັ່ນ ສະຫະລັດ",
+  "@countryExample": {
+    "description": "countryExample: user-visible application text."
+  },
+  "categoryExample": "ເຊັ່ນ ກິລາ",
+  "@categoryExample": {
+    "description": "categoryExample: user-visible application text."
+  },
+  "leaveBlankCorrection": "ປ່ອຍຫວ່າງຖ້າ “ບໍ່ເຂົ້າໝວດນີ້”",
+  "@leaveBlankCorrection": {
+    "description": "leaveBlankCorrection: user-visible application text."
+  },
+  "submit": "ສົ່ງ",
+  "@submit": {
+    "description": "submit: user-visible application text."
+  },
+  "notApplicable": "ບໍ່ກ່ຽວຂ້ອງ",
+  "@notApplicable": {
+    "description": "notApplicable: user-visible application text."
+  },
+  "doesNotBelong": "ບໍ່ເຂົ້າກັບຊ່ອງຂໍ້ມູນນີ້: {value}",
+  "@doesNotBelong": {
+    "description": "doesNotBelong: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueTitle": "[ຊ່ອງ] {channelName} — ຂໍ້ມູນຜິດ: {field}",
+  "@channelIssueTitle": {
+    "description": "channelIssueTitle: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "openingGithubReport": "ກຳລັງເປີດ GitHub ເພື່ອສົ່ງລາຍງານ… 📝",
+  "@openingGithubReport": {
+    "description": "openingGithubReport: user-visible application text."
+  },
+  "browserReportFailed": "ເປີດບຣາວເຊີບໍ່ສຳເລັດ. ລາຍງານທີ່ github.com/tv-viewer-app/tv_viewer",
+  "@browserReportFailed": {
+    "description": "browserReportFailed: user-visible application text."
+  },
+  "ok": "ຕົກລົງ",
+  "@ok": {
+    "description": "ok: user-visible application text."
+  },
+  "programGuide": "ຜັງລາຍການ",
+  "@programGuide": {
+    "description": "programGuide: user-visible application text."
+  },
+  "now": "ຕອນນີ້",
+  "@now": {
+    "description": "now: user-visible application text."
+  },
+  "next": "ຕໍ່ໄປ",
+  "@next": {
+    "description": "next: user-visible application text."
+  },
+  "noSchedule": "ບໍ່ມີຜັງລາຍການສຳລັບຊ່ອງນີ້.",
+  "@noSchedule": {
+    "description": "noSchedule: user-visible application text."
+  },
+  "noData": "ບໍ່ມີຂໍ້ມູນ",
+  "@noData": {
+    "description": "noData: user-visible application text."
+  },
+  "minutesLeftShort": "ເຫຼືອ {minutes} ນາທີ",
+  "@minutesLeftShort": {
+    "description": "minutesLeftShort: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "welcome": "ຍິນດີຕ້ອນຮັບສູ່ TV Viewer",
+  "@welcome": {
+    "description": "welcome: user-visible application text."
+  },
+  "contentNotice": "ແຈ້ງກ່ຽວກັບເນື້ອຫາ",
+  "@contentNotice": {
+    "description": "contentNotice: user-visible application text."
+  },
+  "contentNoticeDescription": "ແອັບນີ້ຫຼິ້ນຊ່ອງ IPTV ສາທາລະນະ. ບາງເນື້ອຫາອາດເໝາະສຳລັບຜູ້ໃຫຍ່.",
+  "@contentNoticeDescription": {
+    "description": "contentNoticeDescription: user-visible application text."
+  },
+  "requiredToUseApp": "ຈຳເປັນສຳລັບການໃຊ້ແອັບນີ້",
+  "@requiredToUseApp": {
+    "description": "requiredToUseApp: user-visible application text."
+  },
+  "consentAnalyticsDescription": "ແບ່ງປັນການໃຊ້ງານ, ຊື່ຊ່ອງ, ແຮຊ URL ແລະ ລາຍງານຜິດພາດ. ແຮຊອາດຈັບຄູ່ກັບສະຕຣີມທີ່ຮູ້ຈັກໄດ້. ປ່ຽນໄດ້ໃນການຕັ້ງຄ່າ.",
+  "@consentAnalyticsDescription": {
+    "description": "consentAnalyticsDescription: user-visible application text."
+  },
+  "exit": "ອອກ",
+  "@exit": {
+    "description": "exit: user-visible application text."
+  },
+  "continueAction": "ສືບຕໍ່",
+  "@continueAction": {
+    "description": "continueAction: user-visible application text."
+  },
+  "channelNameRequired": "ຕ້ອງປ້ອນຊື່ຊ່ອງ",
+  "@channelNameRequired": {
+    "description": "channelNameRequired: user-visible application text."
+  },
+  "streamUrlRequired": "ຕ້ອງປ້ອນ URL ສະຕຣີມ",
+  "@streamUrlRequired": {
+    "description": "streamUrlRequired: user-visible application text."
+  },
+  "validHttpUrl": "ປ້ອນ URL http ຫຼື https ທີ່ຖືກຕ້ອງ",
+  "@validHttpUrl": {
+    "description": "validHttpUrl: user-visible application text."
+  },
+  "channelContributed": "ເພີ່ມຊ່ອງແລ້ວ! ຂອບໃຈທີ່ຊ່ວຍ! 🎉",
+  "@channelContributed": {
+    "description": "channelContributed: user-visible application text."
+  },
+  "contributeFailed": "ເພີ່ມຊ່ອງບໍ່ສຳເລັດ. ກະລຸນາລອງອີກຄັ້ງ.",
+  "@contributeFailed": {
+    "description": "contributeFailed: user-visible application text."
+  },
+  "contributeChannelTitle": "ຮ່ວມເພີ່ມຊ່ອງ",
+  "@contributeChannelTitle": {
+    "description": "contributeChannelTitle: user-visible application text."
+  },
+  "channelName": "ຊື່ຊ່ອງ",
+  "@channelName": {
+    "description": "channelName: user-visible application text."
+  },
+  "channelNameExample": "ເຊັ່ນ BBC World News",
+  "@channelNameExample": {
+    "description": "channelNameExample: user-visible application text."
+  },
+  "countryOptional": "ປະເທດ (ບໍ່ບັງຄັບ)",
+  "@countryOptional": {
+    "description": "countryOptional: user-visible application text."
+  },
+  "countryUkExample": "ເຊັ່ນ ສະຫະລາຊະອານາຈັກ",
+  "@countryUkExample": {
+    "description": "countryUkExample: user-visible application text."
+  },
+  "schedule": "ຜັງລາຍການ",
+  "@schedule": {
+    "description": "schedule: user-visible application text."
+  },
+  "nowPlaying": "ກຳລັງຫຼິ້ນ",
+  "@nowPlaying": {
+    "description": "nowPlaying: user-visible application text."
+  },
+  "nextProgramLabel": "ຕໍ່ໄປ",
+  "@nextProgramLabel": {
+    "description": "nextProgramLabel: user-visible application text."
+  },
+  "minutesRemaining": "{minutes, plural, other{ເຫຼືອ {minutes} ນາທີ}}",
+  "@minutesRemaining": {
+    "description": "minutesRemaining: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "nowProgram": "ຕອນນີ້: {programTitle}",
+  "@nowProgram": {
+    "description": "nowProgram: user-visible application text.",
+    "placeholders": {
+      "programTitle": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "minutesLeftCompact": "• ເຫຼືອ {minutes} ນາທີ",
+  "@minutesLeftCompact": {
+    "description": "minutesLeftCompact: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "live": "ຖ່າຍທອດສົດ",
+  "@live": {
+    "description": "live: user-visible application text."
+  },
+  "gotIt": "ເຂົ້າໃຈແລ້ວ",
+  "@gotIt": {
+    "description": "gotIt: user-visible application text."
+  },
+  "pinLockout": "{seconds, plural, other{ລອງຫຼາຍຄັ້ງເກີນໄປ. ລອງອີກໃນ {seconds} ວິນາທີ.}}",
+  "@pinLockout": {
+    "description": "pinLockout: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pinIncorrect": "{attempts, plural, other{PIN ບໍ່ຖືກຕ້ອງ. ເຫຼືອ {attempts} ຄັ້ງ.}}",
+  "@pinIncorrect": {
+    "description": "pinIncorrect: user-visible application text.",
+    "placeholders": {
+      "attempts": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scanProgress": "ກຳລັງສະແກນ: {progress}/{total}",
+  "@scanProgress": {
+    "description": "scanProgress: user-visible application text.",
+    "placeholders": {
+      "progress": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} ນາທີ",
+  "@durationMinutes": {
+    "description": "durationMinutes: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} ຊົ່ວໂມງ {minutes} ນາທີ",
+  "@durationHoursMinutes": {
+    "description": "durationHoursMinutes: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHours": "{hours} ຊົ່ວໂມງ",
+  "@durationHours": {
+    "description": "durationHours: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "unknownProgram": "ລາຍການທີ່ບໍ່ຮູ້ຈັກ",
+  "@unknownProgram": {
+    "description": "unknownProgram: user-visible application text."
+  },
+  "liveBroadcast": "ຖ່າຍທອດສົດ",
+  "@liveBroadcast": {
+    "description": "liveBroadcast: user-visible application text."
+  },
+  "scheduledProgram": "ລາຍການຕາມຕາຕະລາງ",
+  "@scheduledProgram": {
+    "description": "scheduledProgram: user-visible application text."
+  },
+  "noEpg": "ບໍ່ມີຂໍ້ມູນຜັງລາຍການສຳລັບຊ່ອງນີ້",
+  "@noEpg": {
+    "description": "noEpg: user-visible application text."
+  },
+  "offlineCachedChannels": "ອອບລາຍ — ສະແດງຊ່ອງທີ່ເກັບໄວ້",
+  "@offlineCachedChannels": {
+    "description": "offlineCachedChannels: user-visible application text."
+  },
+  "noInternetRetry": "ບໍ່ມີອິນເຕີເນັດ. ເຊື່ອມຕໍ່ Wi-Fi ຫຼື ຂໍ້ມູນມືຖືແລ້ວລອງອີກ.",
+  "@noInternetRetry": {
+    "description": "noInternetRetry: user-visible application text."
+  },
+  "checkNetworkRetry": "ບໍ່ມີອິນເຕີເນັດ. ກວດເຄືອຂ່າຍແລ້ວລອງອີກ.",
+  "@checkNetworkRetry": {
+    "description": "checkNetworkRetry: user-visible application text."
+  },
+  "channelsLoadCached": "ໂຫຼດຊ່ອງບໍ່ສຳເລັດ. ຈະໃຊ້ຂໍ້ມູນທີ່ເກັບໄວ້ຖ້າມີ.",
+  "@channelsLoadCached": {
+    "description": "channelsLoadCached: user-visible application text."
+  },
+  "networkErrorCached": "ເຄືອຂ່າຍຜິດພາດ — ສະແດງຊ່ອງທີ່ເກັບໄວ້",
+  "@networkErrorCached": {
+    "description": "networkErrorCached: user-visible application text."
+  },
+  "channelsLoadRetry": "ໂຫຼດຊ່ອງບໍ່ສຳເລັດ. ກວດການເຊື່ອມຕໍ່ແລ້ວລອງອີກ.",
+  "@channelsLoadRetry": {
+    "description": "channelsLoadRetry: user-visible application text."
+  },
+  "offlineCannotValidate": "ກວດສອບຊ່ອງໃນຂະນະອອບລາຍບໍ່ໄດ້",
+  "@offlineCannotValidate": {
+    "description": "offlineCannotValidate: user-visible application text."
+  },
+  "unexpectedError": "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ",
+  "@unexpectedError": {
+    "description": "unexpectedError: user-visible application text."
+  },
+  "unexpectedErrorRecovery": "ກະລຸນາລອງອີກ. ຖ້າບັນຫາຍັງຢູ່ ໃຫ້ເປີດແອັບໃໝ່.",
+  "@unexpectedErrorRecovery": {
+    "description": "unexpectedErrorRecovery: user-visible application text."
+  },
+  "noInternetDetected": "ບໍ່ພົບອິນເຕີເນັດ",
+  "@noInternetDetected": {
+    "description": "noInternetDetected: user-visible application text."
+  },
+  "wifiRecovery": "ກວດ Wi-Fi ຫຼື ຂໍ້ມູນມືຖືແລ້ວລອງອີກ.",
+  "@wifiRecovery": {
+    "description": "wifiRecovery: user-visible application text."
+  },
+  "cannotConnectServer": "ເຊື່ອມຕໍ່ເຊີບເວີບໍ່ໄດ້",
+  "@cannotConnectServer": {
+    "description": "cannotConnectServer: user-visible application text."
+  },
+  "serverDownRecovery": "ເຊີບເວີອາດໃຊ້ບໍ່ໄດ້. ລອງພາຍຫຼັງ ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.",
+  "@serverDownRecovery": {
+    "description": "serverDownRecovery: user-visible application text."
+  },
+  "networkProblem": "ບັນຫາເຄືອຂ່າຍ",
+  "@networkProblem": {
+    "description": "networkProblem: user-visible application text."
+  },
+  "networkProblemRecovery": "ກວດອິນເຕີເນັດ:\n• ເປີດ Wi-Fi ຫຼື ຂໍ້ມູນມືຖື\n• ເປີດເຣົາເຕີໃໝ່\n• ກວດວ່າແອັບອື່ນເຊື່ອມຕໍ່ໄດ້ບໍ",
+  "@networkProblemRecovery": {
+    "description": "networkProblemRecovery: user-visible application text."
+  },
+  "connectionTimedOut": "ໝົດເວລາເຊື່ອມຕໍ່",
+  "@connectionTimedOut": {
+    "description": "connectionTimedOut: user-visible application text."
+  },
+  "timeoutRecovery": "ເຊີບເວີຕອບຊ້າ:\n• ກວດຄວາມໄວອິນເຕີເນັດ\n• ລອງອີກໃນອີກຈັກໜ້ອຍ\n• ເຊີບເວີອາດໃຊ້ງານໜັກ",
+  "@timeoutRecovery": {
+    "description": "timeoutRecovery: user-visible application text."
+  },
+  "serverCommunicationFailed": "ຕິດຕໍ່ເຊີບເວີບໍ່ສຳເລັດ",
+  "@serverCommunicationFailed": {
+    "description": "serverCommunicationFailed: user-visible application text."
+  },
+  "internetRetryRecovery": "ກວດອິນເຕີເນັດແລ້ວລອງອີກ.",
+  "@internetRetryRecovery": {
+    "description": "internetRetryRecovery: user-visible application text."
+  },
+  "serverCommunicationError": "ການຕິດຕໍ່ເຊີບເວີຜິດພາດ",
+  "@serverCommunicationError": {
+    "description": "serverCommunicationError: user-visible application text."
+  },
+  "serverIssueRecovery": "ເຊີບເວີມີບັນຫາ. ກະລຸນາລອງພາຍຫຼັງ.",
+  "@serverIssueRecovery": {
+    "description": "serverIssueRecovery: user-visible application text."
+  },
+  "invalidDataFormat": "ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ",
+  "@invalidDataFormat": {
+    "description": "invalidDataFormat: user-visible application text."
+  },
+  "dataFormatRecovery": "ບໍ່ຮອງຮັບຮູບແບບລາຍການຫຼິ້ນ ຫຼື ສະຕຣີມ:\n• ກວດ URL M3U\n• ລອງແຫຼ່ງລາຍການຫຼິ້ນອື່ນ",
+  "@dataFormatRecovery": {
+    "description": "dataFormatRecovery: user-visible application text."
+  },
+  "storageAccessFailed": "ເຂົ້າເຖິງບ່ອນເກັບຂໍ້ມູນບໍ່ສຳເລັດ",
+  "@storageAccessFailed": {
+    "description": "storageAccessFailed: user-visible application text."
+  },
+  "storageAccessRecovery": "ເຂົ້າເຖິງບ່ອນເກັບຂໍ້ມູນອຸປະກອນບໍ່ໄດ້:\n• ກວດພື້ນທີ່ວ່າງ\n• ກວດສິດຂອງແອັບ\n• ລອງລຶບແຄຊແອັບ",
+  "@storageAccessRecovery": {
+    "description": "storageAccessRecovery: user-visible application text."
+  },
+  "unsupportedStreamFormat": "ບໍ່ຮອງຮັບຮູບແບບສະຕຣີມ",
+  "@unsupportedStreamFormat": {
+    "description": "unsupportedStreamFormat: user-visible application text."
+  },
+  "codecRecovery": "ຫຼິ້ນຮູບແບບວິດີໂອນີ້ບໍ່ໄດ້:\n• ລອງສະຕຣີມອື່ນ\n• ອຸປະກອນອາດບໍ່ຮອງຮັບຕົວຖອດລະຫັດ",
+  "@codecRecovery": {
+    "description": "codecRecovery: user-visible application text."
+  },
+  "streamUnavailable": "ສະຕຣີມໃຊ້ບໍ່ໄດ້",
+  "@streamUnavailable": {
+    "description": "streamUnavailable: user-visible application text."
+  },
+  "streamUnavailableRecovery": "ໂຫຼດສະຕຣີມບໍ່ໄດ້:\n• ສະຕຣີມອາດອອບລາຍ\n• ລອງຊ່ອງອື່ນ\n• ກວດອິນເຕີເນັດ",
+  "@streamUnavailableRecovery": {
+    "description": "streamUnavailableRecovery: user-visible application text."
+  },
+  "playbackErrorOccurred": "ເກີດຂໍ້ຜິດພາດໃນການຫຼິ້ນ",
+  "@playbackErrorOccurred": {
+    "description": "playbackErrorOccurred: user-visible application text."
+  },
+  "playbackRecovery": "ຫຼິ້ນສະຕຣີມບໍ່ໄດ້:\n• ເລີ່ມຫຼິ້ນໃໝ່\n• ເລືອກສະຕຣີມອື່ນ\n• ກວດວ່າສະຕຣີມຍັງໃຊ້ໄດ້ບໍ",
+  "@playbackRecovery": {
+    "description": "playbackRecovery: user-visible application text."
+  },
+  "invalidRequest": "ຄຳຮ້ອງບໍ່ຖືກຕ້ອງ",
+  "@invalidRequest": {
+    "description": "invalidRequest: user-visible application text."
+  },
+  "invalidRequestRecovery": "ຮູບແບບຄຳຮ້ອງບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດ URL.",
+  "@invalidRequestRecovery": {
+    "description": "invalidRequestRecovery: user-visible application text."
+  },
+  "authenticationRequired": "ຕ້ອງຢືນຢັນຕົວຕົນ",
+  "@authenticationRequired": {
+    "description": "authenticationRequired: user-visible application text."
+  },
+  "authenticationRecovery": "ເນື້ອຫານີ້ຕ້ອງຢືນຢັນຕົວຕົນ:\n• ກວດວ່າຕ້ອງໃຊ້ຂໍ້ມູນເຂົ້າລະບົບບໍ\n• ກວດ URL",
+  "@authenticationRecovery": {
+    "description": "authenticationRecovery: user-visible application text."
+  },
+  "accessDenied": "ບໍ່ອະນຸຍາດໃຫ້ເຂົ້າ",
+  "@accessDenied": {
+    "description": "accessDenied: user-visible application text."
+  },
+  "accessDeniedRecovery": "ທ່ານບໍ່ມີສິດເຂົ້າເນື້ອຫານີ້.",
+  "@accessDeniedRecovery": {
+    "description": "accessDeniedRecovery: user-visible application text."
+  },
+  "contentNotFound": "ບໍ່ພົບເນື້ອຫາ",
+  "@contentNotFound": {
+    "description": "contentNotFound: user-visible application text."
+  },
+  "contentNotFoundRecovery": "ເນື້ອຫາທີ່ຮ້ອງຂໍບໍ່ມີ:\n• ກວດ URL\n• ເນື້ອຫາອາດຖືກລຶບແລ້ວ",
+  "@contentNotFoundRecovery": {
+    "description": "contentNotFoundRecovery: user-visible application text."
+  },
+  "serverError": "ເຊີບເວີຜິດພາດ",
+  "@serverError": {
+    "description": "serverError: user-visible application text."
+  },
+  "serverErrorRecovery": "ເຊີບເວີມີບັນຫາ:\n• ລອງອີກໃນອີກຈັກນາທີ\n• ອາດກຳລັງບຳລຸງຮັກສາ",
+  "@serverErrorRecovery": {
+    "description": "serverErrorRecovery: user-visible application text."
+  },
+  "serverStatusError": "ເຊີບເວີສົ່ງຂໍ້ຜິດພາດ {statusCode}",
+  "@serverStatusError": {
+    "description": "serverStatusError: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "serverUnexpectedRecovery": "ເຊີບເວີຜິດພາດໂດຍບໍ່ຄາດຄິດ. ລອງພາຍຫຼັງ.",
+  "@serverUnexpectedRecovery": {
+    "description": "serverUnexpectedRecovery: user-visible application text."
+  },
+  "playlistEmpty": "ລາຍການຫຼິ້ນວ່າງເປົ່າ",
+  "@playlistEmpty": {
+    "description": "playlistEmpty: user-visible application text."
+  },
+  "playlistEmptyRecovery": "ລາຍການຫຼິ້ນ M3U ບໍ່ມີຊ່ອງ:\n• ກວດ URL ລາຍການຫຼິ້ນ\n• ລອງລາຍການຫຼິ້ນອື່ນ",
+  "@playlistEmptyRecovery": {
+    "description": "playlistEmptyRecovery: user-visible application text."
+  },
+  "invalidPlaylistFormat": "ຮູບແບບລາຍການຫຼິ້ນບໍ່ຖືກຕ້ອງ",
+  "@invalidPlaylistFormat": {
+    "description": "invalidPlaylistFormat: user-visible application text."
+  },
+  "playlistFormatRecovery": "ຮູບແບບລາຍການຫຼິ້ນບໍ່ຖືກຕ້ອງ:\n• ໃຊ້ໄຟລ໌ M3U ທີ່ຖືກຕ້ອງ\n• ກວດການເຂົ້າລະຫັດໄຟລ໌\n• ດາວໂຫຼດໄຟລ໌ເພື່ອກວດເນື້ອຫາ",
+  "@playlistFormatRecovery": {
+    "description": "playlistFormatRecovery: user-visible application text."
+  },
+  "playlistParseFailed": "ວິເຄາະລາຍການຫຼິ້ນບໍ່ສຳເລັດ",
+  "@playlistParseFailed": {
+    "description": "playlistParseFailed: user-visible application text."
+  },
+  "playlistParseRecovery": "ອ່ານລາຍການຫຼິ້ນບໍ່ໄດ້:\n• ໄຟລ໌ອາດເສຍຫາຍ\n• ລອງແຫຼ່ງອື່ນ",
+  "@playlistParseRecovery": {
+    "description": "playlistParseRecovery: user-visible application text."
+  },
+  "noValidChannels": "ບໍ່ພົບຊ່ອງທີ່ໃຊ້ໄດ້",
+  "@noValidChannels": {
+    "description": "noValidChannels: user-visible application text."
+  },
+  "noValidChannelsRecovery": "ລາຍການຫຼິ້ນບໍ່ມີຊ່ອງທີ່ຫຼິ້ນໄດ້:\n• ທຸກຊ່ອງອາດອອບລາຍ\n• ລອງລາຍການຫຼິ້ນອື່ນ",
+  "@noValidChannelsRecovery": {
+    "description": "noValidChannelsRecovery: user-visible application text."
+  },
+  "playlistError": "ລາຍການຫຼິ້ນຜິດພາດ",
+  "@playlistError": {
+    "description": "playlistError: user-visible application text."
+  },
+  "playlistRecovery": "ປະມວນຜົນລາຍການຫຼິ້ນບໍ່ໄດ້. ລອງອີກ.",
+  "@playlistRecovery": {
+    "description": "playlistRecovery: user-visible application text."
+  },
+  "streamAccessRecovery": "ເຂົ້າເຖິງສະຕຣີມບໍ່ໄດ້:\n• ຊ່ອງອາດອອບລາຍ\n• ລອງຊ່ອງອື່ນ",
+  "@streamAccessRecovery": {
+    "description": "streamAccessRecovery: user-visible application text."
+  },
+  "streamLoadTimeout": "ໝົດເວລາໂຫຼດສະຕຣີມ",
+  "@streamLoadTimeout": {
+    "description": "streamLoadTimeout: user-visible application text."
+  },
+  "streamTimeoutRecovery": "ໂຫຼດສະຕຣີມດົນເກີນໄປ:\n• ກວດຄວາມໄວອິນເຕີເນັດ\n• ເຊີບເວີສະຕຣີມອາດຊ້າ\n• ລອງພາຍຫຼັງ",
+  "@streamTimeoutRecovery": {
+    "description": "streamTimeoutRecovery: user-visible application text."
+  },
+  "streamFormatRecovery": "ອຸປະກອນຫຼິ້ນຮູບແບບສະຕຣີມນີ້ບໍ່ໄດ້:\n• ລອງຊ່ອງອື່ນ\n• ອາດບໍ່ຮອງຮັບຕົວຖອດລະຫັດ",
+  "@streamFormatRecovery": {
+    "description": "streamFormatRecovery: user-visible application text."
+  },
+  "streamInitFailed": "ກຽມສະຕຣີມບໍ່ສຳເລັດ",
+  "@streamInitFailed": {
+    "description": "streamInitFailed: user-visible application text."
+  },
+  "streamInitRecovery": "ເລີ່ມສະຕຣີມບໍ່ໄດ້:\n• ເລີ່ມຫຼິ້ນໃໝ່\n• ເລືອກສະຕຣີມອື່ນ",
+  "@streamInitRecovery": {
+    "description": "streamInitRecovery: user-visible application text."
+  },
+  "streamPlaybackError": "ການຫຼິ້ນສະຕຣີມຜິດພາດ",
+  "@streamPlaybackError": {
+    "description": "streamPlaybackError: user-visible application text."
+  },
+  "streamPlaybackRecovery": "ຫຼິ້ນສະຕຣີມບໍ່ໄດ້. ລອງຊ່ອງອື່ນ.",
+  "@streamPlaybackRecovery": {
+    "description": "streamPlaybackRecovery: user-visible application text."
+  },
+  "storageOperationFailed": "ດຳເນີນການເກັບຂໍ້ມູນບໍ່ສຳເລັດ",
+  "@storageOperationFailed": {
+    "description": "storageOperationFailed: user-visible application text."
+  },
+  "storageOperationRecovery": "ເຂົ້າເຖິງບ່ອນເກັບຂໍ້ມູນບໍ່ໄດ້:\n• ກວດພື້ນທີ່ວ່າງ\n• ກວດສິດແອັບ\n• ລຶບແຄຊໃນການຕັ້ງຄ່າ",
+  "@storageOperationRecovery": {
+    "description": "storageOperationRecovery: user-visible application text."
+  },
+  "logsReadFailed": "ອ່ານບັນທຶກບໍ່ສຳເລັດ: {value}",
+  "@logsReadFailed": {
+    "description": "logsReadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "faqAddChannelsQuestion": "ເພີ່ມຊ່ອງໃສ່ແອັບແນວໃດ?",
+  "@faqAddChannelsQuestion": {
+    "description": "faqAddChannelsQuestion: user-visible application text."
+  },
+  "faqAddChannelsAnswer": "ແອັບໂຫຼດຊ່ອງຈາກແຫຼ່ງ IPTV ສາທາລະນະອັດຕະໂນມັດ. ແຕະ “ສະແກນ” ເພື່ອກວດວ່າຊ່ອງໃດໃຊ້ໄດ້.",
+  "@faqAddChannelsAnswer": {
+    "description": "faqAddChannelsAnswer: user-visible application text."
+  },
+  "faqUnavailableQuestion": "ເປັນຫຍັງບາງຊ່ອງໃຊ້ບໍ່ໄດ້?",
+  "@faqUnavailableQuestion": {
+    "description": "faqUnavailableQuestion: user-visible application text."
+  },
+  "faqUnavailableAnswer": "ສະຕຣີມ IPTV ອາດອອບລາຍເພາະບຳລຸງເຊີບເວີ, ລິ້ງໝົດອາຍຸ ຫຼື ຈຳກັດພູມິພາກ. ໃຊ້ການສະແກນເພື່ອກວດສະຖານະ.",
+  "@faqUnavailableAnswer": {
+    "description": "faqUnavailableAnswer: user-visible application text."
+  },
+  "faqFavoritesQuestion": "ເກັບຊ່ອງທີ່ມັກແນວໃດ?",
+  "@faqFavoritesQuestion": {
+    "description": "faqFavoritesQuestion: user-visible application text."
+  },
+  "faqFavoritesAnswer": "ແຕະຮູບຫົວໃຈຂ້າງຊ່ອງເພື່ອເພີ່ມໃສ່ລາຍການທີ່ມັກ. ແຕະຫົວໃຈໃນແຖບເທິງເພື່ອເບິ່ງລາຍການທີ່ມັກ.",
+  "@faqFavoritesAnswer": {
+    "description": "faqFavoritesAnswer: user-visible application text."
+  },
+  "faqExternalQuestion": "ໃຊ້ເຄື່ອງຫຼິ້ນພາຍນອກໄດ້ບໍ?",
+  "@faqExternalQuestion": {
+    "description": "faqExternalQuestion: user-visible application text."
+  },
+  "faqExternalAnswer": "ໄດ້! ເປີດ “ໃຊ້ເຄື່ອງຫຼິ້ນພາຍນອກ” ໃນການຕັ້ງຄ່າ. ຮອງຮັບ VLC, MX Player, MPV ແລະ Just Player.",
+  "@faqExternalAnswer": {
+    "description": "faqExternalAnswer: user-visible application text."
+  },
+  "faqFilterQuestion": "ກັ່ນຕອງຊ່ອງແນວໃດ?",
+  "@faqFilterQuestion": {
+    "description": "faqFilterQuestion: user-visible application text."
+  },
+  "faqFilterAnswer": "ໃຊ້ຕົວກອງສາມອັນດ້ານເທິງ: ປະເພດສື່ (ໂທລະພາບ/ວິທະຍຸ), ໝວດໝູ່ (ຂ່າວ, ກິລາ ແລະ ອື່ນໆ) ແລະ ປະເທດ. ໃຊ້ແຖບຄົ້ນຫາໄດ້ເຊັ່ນກັນ.",
+  "@faqFilterAnswer": {
+    "description": "faqFilterAnswer: user-visible application text."
+  },
+  "faqPipQuestion": "ແອັບຮອງຮັບຮູບໃນຮູບ (PiP) ບໍ?",
+  "@faqPipQuestion": {
+    "description": "faqPipQuestion: user-visible application text."
+  },
+  "faqPipAnswer": "ຮອງຮັບໃນ Android 8.0 ຂຶ້ນໄປ. ຂະນະຮັບຊົມ ກົດປຸ່ມໜ້າຫຼັກ ຫຼື ແຕະໄອຄອນ PiP ເພື່ອເປີດໜ້າຕ່າງລອຍ.",
+  "@faqPipAnswer": {
+    "description": "faqPipAnswer: user-visible application text."
+  },
+  "faqNetworkQuestion": "ເປັນຫຍັງແອັບຕ້ອງການສິດໃຊ້ເຄືອຂ່າຍ?",
+  "@faqNetworkQuestion": {
+    "description": "faqNetworkQuestion: user-visible application text."
+  },
+  "faqNetworkAnswer": "ຕ້ອງໃຊ້ເຄືອຂ່າຍເພື່ອໂຫຼດລາຍການຊ່ອງ ແລະ ສະຕຣີມວິດີໂອ. ບໍ່ເກັບ ຫຼື ສົ່ງຂໍ້ມູນສ່ວນຕົວ.",
+  "@faqNetworkAnswer": {
+    "description": "faqNetworkAnswer: user-visible application text."
+  },
+  "faqExportQuestion": "ສົ່ງອອກລາຍການຊ່ອງໄດ້ບໍ?",
+  "@faqExportQuestion": {
+    "description": "faqExportQuestion: user-visible application text."
+  },
+  "faqExportAnswer": "ໄດ້, ໃຊ້ການສົ່ງອອກໃນເມນູສາມຈຸດຢູ່ໜ້າຫຼັກ ເພື່ອເກັບລາຍການເປັນໄຟລ໌ M3U ສຳລັບແອັບອື່ນ.",
+  "@faqExportAnswer": {
+    "description": "faqExportAnswer: user-visible application text."
+  },
+  "faqBufferingQuestion": "ວິດີໂອຄ້າງໂຫຼດຕະຫຼອດ. ຄວນເຮັດແນວໃດ?",
+  "@faqBufferingQuestion": {
+    "description": "faqBufferingQuestion: user-visible application text."
+  },
+  "faqBufferingAnswer": "ມັກເກີດຈາກອິນເຕີເນັດຊ້າ ຫຼື ເຊີບເວີໃຊ້ງານໜັກ. ລອງ:\n• ເຄືອຂ່າຍທີ່ໄວກວ່າ\n• ຊ່ອງອື່ນ\n• ເຄື່ອງຫຼິ້ນພາຍນອກທີ່ຈັດການບັຟເຟີດີກວ່າ\n• ຫຼຸດຄຸນນະພາບວິດີໂອໃນການຕັ້ງຄ່າ",
+  "@faqBufferingAnswer": {
+    "description": "faqBufferingAnswer: user-visible application text."
+  },
+  "faqReportQuestion": "ລາຍງານຂໍ້ຜິດພາດ ຫຼື ຂໍຄຸນສົມບັດແນວໃດ?",
+  "@faqReportQuestion": {
+    "description": "faqReportQuestion: user-visible application text."
+  },
+  "faqReportAnswer": "ໃຊ້ “ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ” ດ້ານລຸ່ມເພື່ອສົ່ງອີເມວ. ລະບຸເວີຊັນແອັບ, ຮຸ່ນອຸປະກອນ ແລະ ຂັ້ນຕອນເກີດບັນຫາ.",
+  "@faqReportAnswer": {
+    "description": "faqReportAnswer: user-visible application text."
+  },
+  "troubleshootNetwork": "ກວດ Wi-Fi ຫຼື ຂໍ້ມູນມືຖື. ແອັບຕ້ອງໃຊ້ອິນເຕີເນັດເພື່ອໂຫຼດຊ່ອງ ແລະ ຫຼິ້ນເນື້ອຫາ.",
+  "@troubleshootNetwork": {
+    "description": "troubleshootNetwork: user-visible application text."
+  },
+  "troubleshootPlayback": "ລອງຕາມຂັ້ນຕອນ:\n1. ກວດວ່າຊ່ອງມີໝາຍຖືກສີຂຽວ\n2. ສະແກນເພື່ອກວດສະຖານະ\n3. ລອງເຄື່ອງຫຼິ້ນພາຍນອກ\n4. ເປີດແອັບໃໝ່",
+  "@troubleshootPlayback": {
+    "description": "troubleshootPlayback: user-visible application text."
+  },
+  "troubleshootQuality": "ຂຶ້ນກັບຄຸນນະພາບຕົ້ນທາງ. ບາງຊ່ອງມີແຕ່ SD. ເບິ່ງຄວາມລະອຽດໃຕ້ຊື່ຊ່ອງ.",
+  "@troubleshootQuality": {
+    "description": "troubleshootQuality: user-visible application text."
+  },
+  "troubleshootScan": "ສະແກນຫຼາຍກວ່າ 5000 ຊ່ອງອາດໃຊ້ເວລາ 5–10 ນາທີ. ແອັບກວດຄັ້ງລະ 5 ສະຕຣີມ. ຍົກເລີກໄດ້ທຸກເວລາ ແລະ ໃຊ້ຜົນບາງສ່ວນໄດ້.",
+  "@troubleshootScan": {
+    "description": "troubleshootScan: user-visible application text."
+  },
+  "troubleshootCrashes": "ລອງ:\n1. ລຶບແຄຊແອັບໃນການຕັ້ງຄ່າອຸປະກອນ\n2. ອັບເດດເປັນເວີຊັນຫຼ້າສຸດ\n3. ເປີດອຸປະກອນໃໝ່\n4. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າຍັງມີບັນຫາ",
+  "@troubleshootCrashes": {
+    "description": "troubleshootCrashes: user-visible application text."
+  },
+  "legalDescription": "TV Viewer ເປັນແອັບຟຣີແບບເປີດລະຫັດທີ່ລວບລວມສະຕຣີມ IPTV ສາທາລະນະ. ແອັບບໍ່ໄດ້ເກັບ ຫຼື ໃຫ້ບໍລິການເນື້ອຫາ. ສະຕຣີມທັງໝົດມາຈາກຄັງສາທາລະນະ. ຜູ້ໃຊ້ຮັບຜິດຊອບຕໍ່ການປະຕິບັດຕາມກົດໝາຍທ້ອງຖິ່ນ.",
+  "@legalDescription": {
+    "description": "legalDescription: user-visible application text."
+  },
+  "physicalScreenSize": "{width}x{height} ({physicalWidth}x{physicalHeight} ພິກເຊລຈິງ)",
+  "@physicalScreenSize": {
+    "description": "physicalScreenSize: user-visible application text.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "example": "2"
+      },
+      "height": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalWidth": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalHeight": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "streamTestSuccess": "✓ ເຂົ້າເຖິງສະຕຣີມໄດ້\nສະຖານະ: {statusCode}\nເວລາຕອບ: {milliseconds} ມິລິວິນາທີ\nປະເພດເນື້ອຫາ: {contentType}\nຄວາມຍາວເນື້ອຫາ: {contentLength}",
+  "@streamTestSuccess": {
+    "description": "streamTestSuccess: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      },
+      "milliseconds": {
+        "type": "int",
+        "example": "2"
+      },
+      "contentType": {
+        "type": "String",
+        "example": "value"
+      },
+      "contentLength": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "streamTestFailed": "✗ ທົດສອບສະຕຣີມບໍ່ສຳເລັດ\nຂໍ້ຜິດພາດ: {error}\n\nອາດເກີດຈາກ:\n• URL ບໍ່ຖືກຕ້ອງ\n• ສະຕຣີມອອບລາຍ\n• ບັນຫາເຄືອຂ່າຍ\n• ໄຟວໍບລັອກການເຂົ້າເຖິງ",
+  "@streamTestFailed": {
+    "description": "streamTestFailed: user-visible application text.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportHeading": "=== ລາຍງານວິນິດໄສ TV Viewer ===",
+  "@reportHeading": {
+    "description": "reportHeading: user-visible application text."
+  },
+  "reportGenerated": "ສ້າງເມື່ອ: {value}",
+  "@reportGenerated": {
+    "description": "reportGenerated: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportDeviceHeading": "=== ຂໍ້ມູນອຸປະກອນ ===",
+  "@reportDeviceHeading": {
+    "description": "reportDeviceHeading: user-visible application text."
+  },
+  "reportModel": "ຮຸ່ນ: {value}",
+  "@reportModel": {
+    "description": "reportModel: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportOs": "ລະບົບ: {value}",
+  "@reportOs": {
+    "description": "reportOs: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportScreen": "ໜ້າຈໍ: {value}",
+  "@reportScreen": {
+    "description": "reportScreen: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportAppVersion": "ເວີຊັນແອັບ: {value}",
+  "@reportAppVersion": {
+    "description": "reportAppVersion: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportNetworkHeading": "=== ຂໍ້ມູນເຄືອຂ່າຍ ===",
+  "@reportNetworkHeading": {
+    "description": "reportNetworkHeading: user-visible application text."
+  },
+  "reportConnectionType": "ປະເພດການເຊື່ອມຕໍ່: {value}",
+  "@reportConnectionType": {
+    "description": "reportConnectionType: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStatus": "ສະຖານະ: {value}",
+  "@reportStatus": {
+    "description": "reportStatus: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStreamHeading": "=== ຜົນທົດສອບສະຕຣີມ ===",
+  "@reportStreamHeading": {
+    "description": "reportStreamHeading: user-visible application text."
+  },
+  "reportUrl": "URL: {value}",
+  "@reportUrl": {
+    "description": "reportUrl: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportEnd": "=== ສິ້ນສຸດລາຍງານ ===",
+  "@reportEnd": {
+    "description": "reportEnd: user-visible application text."
+  },
+  "feedbackIssueBody": "**ຄະແນນ:** {stars} ({rating}/5)\n**ໝວດໝູ່:** {category}\n**ເວີຊັນແອັບ:** v{version}\n\n## ຄວາມຄິດເຫັນ\n\n{feedback}\n\n---\n_ສົ່ງຈາກ TV Viewer ({time})_\n",
+  "@feedbackIssueBody": {
+    "description": "feedbackIssueBody: user-visible application text.",
+    "placeholders": {
+      "stars": {
+        "type": "String",
+        "example": "value"
+      },
+      "rating": {
+        "type": "int",
+        "example": "2"
+      },
+      "category": {
+        "type": "String",
+        "example": "value"
+      },
+      "version": {
+        "type": "String",
+        "example": "2.10.8"
+      },
+      "feedback": {
+        "type": "String",
+        "example": "value"
+      },
+      "time": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueBody": "### ປະເພດບັນຫາ\n\nຊື່ຊ່ອງ ຫຼື ໝວດໝູ່ບໍ່ຖືກຕ້ອງ\n\n### ຊື່ຊ່ອງ\n\n{channelName}\n\n### ປະເທດ / ພູມິພາກ\n\n{country}\n\n### ລາຍລະອຽດ\n\n**ຊ່ອງຂໍ້ມູນ:** {field}\n**ຄ່າປັດຈຸບັນ:** {currentValue}\n**ຄ່າທີ່ແນະນຳ:** {correction}\n\n_ລາຍງານຈາກ TV Viewer_",
+  "@channelIssueBody": {
+    "description": "channelIssueBody: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "country": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      },
+      "currentValue": {
+        "type": "String",
+        "example": "value"
+      },
+      "correction": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "yes": "ແມ່ນ",
+  "@yes": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "no": "ບໍ່",
+  "@no": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "all": "ທັງໝົດ",
+  "@all": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "radio": "ວິທະຍຸ",
+  "@radio": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "failed": "ໃຊ້ບໍ່ໄດ້",
+  "@failed": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "unchecked": "ຍັງບໍ່ກວດ",
+  "@unchecked": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "name": "ຊື່",
+  "@name": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "other": "ອື່ນໆ",
+  "@other": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAdult": "ຜູ້ໃຫຍ່",
+  "@categoryAdult": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEntertainment": "ບັນເທີງ",
+  "@categoryEntertainment": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryMusic": "ດົນຕີ",
+  "@categoryMusic": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReligious": "ສາສະໜາ",
+  "@categoryReligious": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryKids": "ເດັກນ້ອຍ",
+  "@categoryKids": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDocumentary": "ສາລະຄະດີ",
+  "@categoryDocumentary": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryLifestyle": "ວິຖີຊີວິດ",
+  "@categoryLifestyle": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryComedy": "ຕະຫຼົກ",
+  "@categoryComedy": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDrama": "ລະຄອນ",
+  "@categoryDrama": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryHorror": "ສະຫຍອງຂວັນ",
+  "@categoryHorror": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAnimation": "ກາຕູນ",
+  "@categoryAnimation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReality": "ລາຍການຊີວິດຈິງ",
+  "@categoryReality": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryScience": "ວິທະຍາສາດ",
+  "@categoryScience": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGaming": "ເກມ",
+  "@categoryGaming": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEducation": "ການສຶກສາ",
+  "@categoryEducation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryWeather": "ອາກາດ",
+  "@categoryWeather": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGeneral": "ທົ່ວໄປ",
+  "@categoryGeneral": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "ລາຍການ FMStream ຫວ່າງເປົ່າ",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "ລາຍການ FMStream.org ບໍ່ໄດ້ສົ່ງເນື້ອຫາກັບຄືນມາ:\n• ກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງທ່ານ\n• ກວດສອບວ່າສາມາດເຂົ້າເຖິງ FMStream.org ໄດ້\n• ລອງໃໝ່ພາຍຫຼັງ",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "ບໍ່ພົບສະຖານີວິທະຍຸ",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "ບໍ່ພົບສະຖານີວິທະຍຸໃນລາຍການ FMStream:\n• ຮູບແບບຂອງລາຍການອາດມີການປ່ຽນແປງ\n• ລອງໂຫຼດລາຍການຊ່ອງໃໝ່\n• ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຫາກບັນຫາຍັງຄົງຢູ່",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "ບໍ່ສາມາດປະມວນຜົນລາຍການ FMStream ໄດ້",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "ບໍ່ສາມາດປະມວນຜົນລາຍການ FMStream.org ໄດ້:\n• ຮູບແບບຂອງເວັບໄຊອາດມີການປ່ຽນແປງ\n• ກວດສອບການອັບເດດແອັບ\n• ລອງໃໝ່ພາຍຫຼັງ",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "ຂໍ້ຜິດພາດ FMStream ທີ່ບໍ່ຮູ້ຈັກ",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກກັບ FMStream:\n• ລອງໃໝ່ພາຍຫຼັງ\n• ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຫາກບັນຫາຍັງຄົງຢູ່",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  }
+}

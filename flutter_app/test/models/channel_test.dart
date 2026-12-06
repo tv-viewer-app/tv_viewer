@@ -6,7 +6,61 @@ import 'package:tv_viewer/models/channel.dart';
 void main() {
   group('Channel Model Tests', () {
     
+    group('Health JSON compatibility', () {
+      for (final status in ['unchecked', 'working', 'failed', 'broken']) {
+        for (final isWorking in [true, false]) {
+          test('round-trip preserves $status with isWorking=$isWorking', () {
+            final original = Channel(
+              name: 'Test', status: status, isWorking: isWorking,
+            );
+            final restored = Channel.fromJson(original.toJson());
+            expect(restored.status, status);
+            expect(restored.isWorking, isWorking);
+          });
+        }
+      }
+
+      test('legacy status is used when health flags are absent', () {
+        for (final status in ['', 'unchecked', 'working', 'failed', 'broken']) {
+          final channel = Channel.fromJson({'name': 'Test', 'status': status});
+          expect(channel.isWorking, !['failed', 'broken'].contains(status));
+        }
+      });
+
+      test('snake_case health flag keeps precedence', () {
+        final channel = Channel.fromJson({
+          'name': 'Test', 'status': 'unchecked',
+          'is_working': false, 'isWorking': true,
+        });
+        expect(channel.isWorking, isFalse);
+      });
+    });
+
+    test('adult category aliases retain canonical Adult value', () {
+      for (final category in ['Adult', ' adult ', 'XXX', 'nsfw',
+        'vendor: adult', 'xxx;movies']) {
+        expect(Channel.normalizeCategory(category, channelName: 'News'), 'Adult');
+      }
+    });
+
     group('fromM3ULine - M3U Parsing', () {
+      test('preserves name commas and ignores commas in quoted attributes', () {
+        for (final info in [
+          '#EXTINF:-1,News, Weather, Sports',
+          '#EXTINF:-1 tvg-name="Other, Name" group-title="News",News, Weather, Sports',
+        ]) {
+          final channel = Channel.fromM3ULine(info, 'http://example.com/live');
+          expect(channel.name, 'News, Weather, Sports');
+        }
+      });
+
+      test('quoted attribute comma alone is not a name separator', () {
+        final channel = Channel.fromM3ULine(
+          '#EXTINF:-1 tvg-name="Other, Name"', 'http://example.com/live',
+        );
+        expect(channel.name, 'Unknown');
+      });
+
       test('FC-DATA-1: Parse valid M3U line with all attributes', () {
         const m3uLine = '#EXTINF:-1 tvg-id="cnn" tvg-name="CNN" '
             'tvg-logo="http://example.com/cnn.png" '
@@ -44,7 +98,7 @@ void main() {
         
         final channel = Channel.fromM3ULine(m3uLine, url);
         
-        // Should extract name from after last comma (empty in this case)
+        // Missing separator retains the fallback name.
         expect(channel.name, isNotNull);
         expect(channel.url, url);
       });

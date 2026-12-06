@@ -1,10 +1,15 @@
 import 'dart:io';
+
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:http/http.dart' as http;
+
+import '../utils/error_handler.dart';
+import '../l10n/l10n.dart';
 
 /// BL-024: Diagnostics screen with device info, network status, and stream tester
 class DiagnosticsScreen extends StatefulWidget {
@@ -16,18 +21,25 @@ class DiagnosticsScreen extends StatefulWidget {
 
 class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
   // Device info
-  String _deviceModel = 'Loading...';
-  String _osVersion = 'Loading...';
-  String _screenSize = 'Loading...';
-  String _appVersion = 'Loading...';
+  LocalizedMessage _deviceModelText = (l10n) => l10n.loading;
+  String get _deviceModel => _deviceModelText(context.l10n);
+  LocalizedMessage _osVersionText = (l10n) => l10n.loading;
+  String get _osVersion => _osVersionText(context.l10n);
+  LocalizedMessage _screenSizeText = (l10n) => l10n.loading;
+  String get _screenSize => _screenSizeText(context.l10n);
+  LocalizedMessage _appVersionText = (l10n) => l10n.loading;
+  String get _appVersion => _appVersionText(context.l10n);
   
   // Network info
-  String _connectionType = 'Checking...';
-  String _connectionStatus = 'Unknown';
+  LocalizedMessage _connectionTypeText = (l10n) => l10n.checking;
+  String get _connectionType => _connectionTypeText(context.l10n);
+  LocalizedMessage _connectionStatusText = (l10n) => l10n.unknown;
+  String get _connectionStatus => _connectionStatusText(context.l10n);
   
   // Stream tester
   final TextEditingController _urlController = TextEditingController();
-  String _testResult = '';
+  LocalizedMessage _testResultText = (_) => '';
+  String get _testResult => _testResultText(context.l10n);
   bool _isTesting = false;
   
   @override
@@ -54,17 +66,17 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
         final androidInfo = await deviceInfo.androidInfo;
         if (!mounted) return;
         setState(() {
-          _deviceModel = '${androidInfo.manufacturer} ${androidInfo.model}';
-          _osVersion = 'Android ${androidInfo.version.release} (SDK ${androidInfo.version.sdkInt})';
-          _appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
+          _deviceModelText = (l10n) => '${androidInfo.manufacturer} ${androidInfo.model}';
+          _osVersionText = (l10n) => 'Android ${androidInfo.version.release} (SDK ${androidInfo.version.sdkInt})';
+          _appVersionText = (l10n) => '${packageInfo.version} (${packageInfo.buildNumber})';
         });
       } else if (Platform.isIOS) {
         final iosInfo = await deviceInfo.iosInfo;
         if (!mounted) return;
         setState(() {
-          _deviceModel = '${iosInfo.name} ${iosInfo.model}';
-          _osVersion = 'iOS ${iosInfo.systemVersion}';
-          _appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
+          _deviceModelText = (l10n) => '${iosInfo.name} ${iosInfo.model}';
+          _osVersionText = (l10n) => 'iOS ${iosInfo.systemVersion}';
+          _appVersionText = (l10n) => '${packageInfo.version} (${packageInfo.buildNumber})';
         });
       }
       
@@ -73,14 +85,13 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
       final size = MediaQuery.of(context).size;
       final dpr = MediaQuery.of(context).devicePixelRatio;
       setState(() {
-        _screenSize = '${size.width.toInt()}x${size.height.toInt()} '
-            '(${(size.width * dpr).toInt()}x${(size.height * dpr).toInt()} physical)';
+        _screenSizeText = (l10n) => l10n.physicalScreenSize(size.width.toInt(), size.height.toInt(), (size.width * dpr).toInt(), (size.height * dpr).toInt());
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _deviceModel = 'Error loading device info';
-        _osVersion = e.toString();
+        _deviceModelText = (l10n) => l10n.deviceInfoError;
+        _osVersionText = (l10n) => l10n.deviceInfoError;
       });
     }
   }
@@ -95,7 +106,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _connectionType = 'Error: $e';
+        _connectionTypeText = (l10n) => l10n.errorDetail(ErrorHandler.handle(e).localizedUserMessage(l10n));
       });
     }
   }
@@ -114,24 +125,24 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
     setState(() {
       switch (result) {
         case ConnectivityResult.wifi:
-          _connectionType = 'WiFi';
-          _connectionStatus = 'Connected';
+          _connectionTypeText = (l10n) => l10n.wifi;
+          _connectionStatusText = (l10n) => l10n.connected;
           break;
         case ConnectivityResult.mobile:
-          _connectionType = 'Mobile Data';
-          _connectionStatus = 'Connected';
+          _connectionTypeText = (l10n) => l10n.mobileData;
+          _connectionStatusText = (l10n) => l10n.connected;
           break;
         case ConnectivityResult.ethernet:
-          _connectionType = 'Ethernet';
-          _connectionStatus = 'Connected';
+          _connectionTypeText = (l10n) => l10n.ethernet;
+          _connectionStatusText = (l10n) => l10n.connected;
           break;
         case ConnectivityResult.none:
-          _connectionType = 'No Connection';
-          _connectionStatus = 'Disconnected';
+          _connectionTypeText = (l10n) => l10n.noConnection;
+          _connectionStatusText = (l10n) => l10n.disconnected;
           break;
         default:
-          _connectionType = 'Unknown';
-          _connectionStatus = 'Unknown';
+          _connectionTypeText = (l10n) => l10n.unknown;
+          _connectionStatusText = (l10n) => l10n.unknown;
       }
     });
   }
@@ -141,14 +152,14 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
     final url = _urlController.text.trim();
     if (url.isEmpty) {
       setState(() {
-        _testResult = 'Please enter a URL';
+        _testResultText = (l10n) => l10n.enterUrl;
       });
       return;
     }
     
     setState(() {
       _isTesting = true;
-      _testResult = 'Testing URL...';
+      _testResultText = (l10n) => l10n.testingUrl;
     });
     
     try {
@@ -165,22 +176,12 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
       
       if (!mounted) return;
       setState(() {
-        _testResult = '✓ Stream is accessible\n'
-            'Status: ${response.statusCode}\n'
-            'Response Time: ${responseTime}ms\n'
-            'Content-Type: ${response.headers['content-type'] ?? 'Unknown'}\n'
-            'Content-Length: ${response.headers['content-length'] ?? 'Unknown'}';
+        _testResultText = (l10n) => l10n.streamTestSuccess(response.statusCode, responseTime, (response.headers['content-type'] ?? l10n.unknown).toString(), (response.headers['content-length'] ?? l10n.unknown).toString());
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _testResult = '✗ Stream test failed\n'
-            'Error: $e\n\n'
-            'This could mean:\n'
-            '• The URL is invalid\n'
-            '• The stream is offline\n'
-            '• Network connection issues\n'
-            '• Firewall blocking access';
+        _testResultText = (l10n) => l10n.streamTestFailed(ErrorHandler.handle(e).localizedUserMessage(l10n));
       });
     } finally {
       if (mounted) {
@@ -194,26 +195,26 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
   /// Generate diagnostic report
   String _generateReport() {
     final buffer = StringBuffer();
-    buffer.writeln('=== TV Viewer Diagnostic Report ===');
-    buffer.writeln('Generated: ${DateTime.now()}');
+    buffer.writeln(context.l10n.reportHeading);
+    buffer.writeln(context.l10n.reportGenerated(DateFormat.yMd(context.l10n.localeName).add_jm().format(DateTime.now())));
     buffer.writeln('');
-    buffer.writeln('=== Device Information ===');
-    buffer.writeln('Model: $_deviceModel');
-    buffer.writeln('OS: $_osVersion');
-    buffer.writeln('Screen: $_screenSize');
-    buffer.writeln('App Version: $_appVersion');
+    buffer.writeln(context.l10n.reportDeviceHeading);
+    buffer.writeln(context.l10n.reportModel((_deviceModel).toString()));
+    buffer.writeln(context.l10n.reportOs((_osVersion).toString()));
+    buffer.writeln(context.l10n.reportScreen((_screenSize).toString()));
+    buffer.writeln(context.l10n.reportAppVersion((_appVersion).toString()));
     buffer.writeln('');
-    buffer.writeln('=== Network Information ===');
-    buffer.writeln('Connection Type: $_connectionType');
-    buffer.writeln('Status: $_connectionStatus');
+    buffer.writeln(context.l10n.reportNetworkHeading);
+    buffer.writeln(context.l10n.reportConnectionType((_connectionType).toString()));
+    buffer.writeln(context.l10n.reportStatus((_connectionStatus).toString()));
     buffer.writeln('');
     if (_testResult.isNotEmpty) {
-      buffer.writeln('=== Stream Test Results ===');
-      buffer.writeln('URL: ${_urlController.text}');
+      buffer.writeln(context.l10n.reportStreamHeading);
+      buffer.writeln(context.l10n.reportUrl((_urlController.text).toString()));
       buffer.writeln(_testResult);
       buffer.writeln('');
     }
-    buffer.writeln('=== End of Report ===');
+    buffer.writeln(context.l10n.reportEnd);
     return buffer.toString();
   }
   
@@ -222,7 +223,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
     final report = _generateReport();
     Share.share(
       report,
-      subject: 'TV Viewer Diagnostic Report',
+      subject: context.l10n.diagnosticReport,
     );
   }
 
@@ -230,11 +231,11 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Diagnostics'),
+        title: Text(context.l10n.diagnostics),
         actions: [
           IconButton(
             icon: const Icon(Icons.share),
-            tooltip: 'Export Report',
+            tooltip: context.l10n.exportReport,
             onPressed: _exportReport,
           ),
         ],
@@ -249,13 +250,13 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
           children: [
             // Device Information Section
             _buildSectionCard(
-              title: 'Device Information',
+              title: context.l10n.deviceInformation,
               icon: Icons.phone_android,
               children: [
-                _buildInfoRow('Model', _deviceModel),
-                _buildInfoRow('OS Version', _osVersion),
-                _buildInfoRow('Screen Size', _screenSize),
-                _buildInfoRow('App Version', _appVersion),
+                _buildInfoRow(context.l10n.deviceModel, _deviceModel),
+                _buildInfoRow(context.l10n.osVersion, _osVersion),
+                _buildInfoRow(context.l10n.screenSize, _screenSize),
+                _buildInfoRow(context.l10n.appVersion, _appVersion),
               ],
             ),
             
@@ -263,16 +264,16 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
             
             // Network Status Section
             _buildSectionCard(
-              title: 'Network Status',
+              title: context.l10n.networkStatus,
               icon: Icons.wifi,
               children: [
-                _buildInfoRow('Connection Type', _connectionType),
-                _buildInfoRow('Status', _connectionStatus),
+                _buildInfoRow(context.l10n.connectionType, _connectionType),
+                _buildInfoRow(context.l10n.status, _connectionStatus),
                 const SizedBox(height: 8),
                 ElevatedButton.icon(
                   onPressed: _checkNetworkStatus,
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Refresh Network Status'),
+                  label: Text(context.l10n.refreshNetworkStatus),
                 ),
               ],
             ),
@@ -281,14 +282,14 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
             
             // Stream URL Tester Section
             _buildSectionCard(
-              title: 'Stream URL Tester',
+              title: context.l10n.streamUrlTester,
               icon: Icons.link,
               children: [
                 TextField(
                   controller: _urlController,
-                  decoration: const InputDecoration(
-                    labelText: 'Stream URL',
-                    hintText: 'Enter stream URL to test',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.streamUrl,
+                    hintText: context.l10n.streamUrlHint,
                     border: OutlineInputBorder(),
                     prefixIcon: Icon(Icons.link),
                   ),
@@ -304,7 +305,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.play_arrow),
-                  label: Text(_isTesting ? 'Testing...' : 'Test Stream'),
+                  label: Text(_isTesting ? context.l10n.testing : context.l10n.testStream),
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 48),
                   ),
@@ -345,7 +346,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
             OutlinedButton.icon(
               onPressed: _exportReport,
               icon: const Icon(Icons.file_download),
-              label: const Text('Export Full Diagnostic Report'),
+              label: Text(context.l10n.exportFullReport),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 48),
               ),

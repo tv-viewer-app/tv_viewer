@@ -1,8 +1,11 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../l10n/l10n.dart';
 import '../config/app_distribution.dart';
 import '../config/backend_config.dart';
 import '../utils/prefs_lock.dart';
@@ -40,7 +43,8 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
   static final Uri _communityStatsUri = Uri.parse('https://tvviewer.app');
 
   bool _loading = true;
-  String? _error;
+  LocalizedMessage? _errorText;
+  String? get _error => _errorText?.call(context.l10n);
   Map<String, dynamic>? _data;
   bool _showWebStatsButton = false;
 
@@ -66,7 +70,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
         if (!mounted) return;
         setState(() {
           _data = cached;
-          _error = null;
+          _errorText = null;
           _showWebStatsButton = false;
           _loading = false;
         });
@@ -154,7 +158,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       if (!mounted) return;
       setState(() {
         _data = result;
-        _error = null;
+        _errorText = null;
         _showWebStatsButton = false;
         _loading = false;
       });
@@ -164,10 +168,10 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       setState(() {
         if (cached != null) {
           _data = cached;
-          _error = null;
+          _errorText = null;
           _showWebStatsButton = false;
         } else {
-          _error = 'Unable to load statistics';
+          _errorText = (l10n) => l10n.statisticsLoadFailed;
           _showWebStatsButton = false;
         }
         _loading = false;
@@ -194,8 +198,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     if (!mounted) return;
     setState(() {
       _data = null;
-      _error =
-          'Community statistics are available in the web client.\n\nVisit tvviewer.app for full community statistics.';
+      _errorText = (l10n) => l10n.statisticsWebFallback;
       _showWebStatsButton = true;
       _loading = false;
     });
@@ -279,7 +282,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     if (labelParts.isNotEmpty) {
       return labelParts.join(' • ');
     }
-    return (channel['channel_hash'] as String? ?? 'Unknown channel').trim();
+    return (channel['channel_hash'] as String? ?? '').trim();
   }
 
   /// Normalize country codes: IL -> Israel, US -> United States, etc.
@@ -347,13 +350,13 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       );
       if (!launched && mounted) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not open tvviewer.app')),
+          SnackBar(content: Text(context.l10n.statisticsWebsiteFailed)),
         );
       }
     } catch (_) {
       if (mounted) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not open tvviewer.app')),
+          SnackBar(content: Text(context.l10n.statisticsWebsiteFailed)),
         );
       }
     }
@@ -401,7 +404,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('📊 Community Stats'), centerTitle: true),
+      appBar: AppBar(title: Text(context.l10n.statisticsTitle), centerTitle: true),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null && _data == null
@@ -413,7 +416,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                     if (!mounted) return;
                     setState(() {
                       _loading = true;
-                      _error = null;
+                      _errorText = null;
                       _showWebStatsButton = false;
                     });
                     await _loadStatistics();
@@ -428,32 +431,32 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                       if ((_data?['platforms'] as Map?)?.isNotEmpty == true)
                         ...[
                           _buildSection(
-                              '📱 Platforms', _buildPlatformList(colorScheme)),
+                              context.l10n.platformsTitle, _buildPlatformList(colorScheme)),
                           const SizedBox(height: 24)
                         ],
                       if ((_data?['countries'] as List?)?.isNotEmpty == true)
                         ...[
                           _buildSection(
-                              '🌍 Countries', _buildCountryList(colorScheme)),
+                              context.l10n.countriesTitle, _buildCountryList(colorScheme)),
                           const SizedBox(height: 24)
                         ],
                       if ((_data?['top_channels'] as List?)?.isNotEmpty == true)
                         ...[
                           _buildSection(
-                              '🔥 Top Channels', _buildTopChannels(colorScheme)),
+                              context.l10n.topChannelsTitle, _buildTopChannels(colorScheme)),
                           const SizedBox(height: 24)
                         ],
                       if ((_data?['country_last_access'] as List?)?.isNotEmpty ==
                           true)
                         ...[
-                          _buildSection('🕒 Country Last Access',
+                          _buildSection(context.l10n.countryLastAccessTitle,
                               _buildCountryLastAccess(colorScheme)),
                           const SizedBox(height: 24)
                         ],
                       if ((_data?['country_top_channels'] as Map?)?.isNotEmpty ==
                           true)
                         ...[
-                          _buildSection('🏁 Top Channels per Country',
+                          _buildSection(context.l10n.topChannelsCountryTitle,
                               _buildCountryTopChannels(colorScheme)),
                           const SizedBox(height: 24)
                         ],
@@ -483,8 +486,8 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           const SizedBox(height: 8),
           Text(
             _showWebStatsButton
-                ? 'Community stats require anon access to the materialized views. If access is not granted yet, use tvviewer.app.'
-                : 'Statistics require an active internet connection.',
+                ? context.l10n.statisticsAccessHint
+                : context.l10n.statisticsConnectionHint,
             style:
                 theme.textTheme.bodySmall?.copyWith(color: colorScheme.outline),
             textAlign: TextAlign.center,
@@ -494,7 +497,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
             FilledButton.icon(
               onPressed: _openCommunityStats,
               icon: const Icon(Icons.open_in_new),
-              label: const Text('Open tvviewer.app'),
+              label: Text(context.l10n.openStatisticsWebsite),
             ),
             const SizedBox(height: 12),
           ],
@@ -502,13 +505,13 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
             onPressed: () {
               setState(() {
                 _loading = true;
-                _error = null;
+                _errorText = null;
                 _showWebStatsButton = false;
               });
               _loadStatistics();
             },
             icon: const Icon(Icons.refresh),
-            label: const Text('Retry'),
+            label: Text(context.l10n.retry),
           ),
         ],
       ),
@@ -516,7 +519,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
   }
 
   Widget _buildHeader() {
-    return Text('Last 30 days • Anonymous aggregated data',
+    return Text(context.l10n.statisticsPeriod,
         style: Theme.of(context)
             .textTheme
             .bodySmall
@@ -529,13 +532,13 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     final channels = _data?['unique_channels_played'] ?? 0;
     final events = _data?['total_events'] ?? 0;
     return Row(children: [
-      Expanded(child: _statCard('▶️', '$plays', 'Plays', cs.primaryContainer)),
+      Expanded(child: _statCard('▶️', '$plays', context.l10n.plays, cs.primaryContainer)),
       const SizedBox(width: 12),
       Expanded(
           child:
-              _statCard('📺', '$channels', 'Channels', cs.secondaryContainer)),
+              _statCard('📺', '$channels', context.l10n.channels, cs.secondaryContainer)),
       const SizedBox(width: 12),
-      Expanded(child: _statCard('📊', '$events', 'Events', cs.tertiaryContainer)),
+      Expanded(child: _statCard('📊', '$events', context.l10n.events, cs.tertiaryContainer)),
     ]);
   }
 
@@ -651,12 +654,15 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                         child: Text('$rank',
                             style: TextStyle(
                                 fontSize: 12, color: cs.onPrimaryContainer))),
-                    title: Text(ch['name'] ?? '', overflow: TextOverflow.ellipsis),
-                    trailing: Text('${ch['plays']} plays',
+                    title: Text(_channelDisplayName(ch['name']), overflow: TextOverflow.ellipsis),
+                    trailing: Text(context.l10n.playsCount(((ch['plays'] as num?)?.toInt() ?? 0)),
                         style: TextStyle(color: cs.outline, fontSize: 13)));
               }).toList(),
             )));
   }
+
+  String _channelDisplayName(dynamic name) =>
+      name is String && name.isNotEmpty ? name : context.l10n.unknownChannel;
 
   Widget _buildCountryLastAccess(ColorScheme cs) {
     final lastAccess = (_data?['country_last_access'] as List?) ?? [];
@@ -716,13 +722,13 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              channel['name'] ?? '',
+                              _channelDisplayName(channel['name']),
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontSize: 13),
                             ),
                           ),
                           const SizedBox(width: 12),
-                          Text('${channel['plays']} plays',
+                          Text(context.l10n.playsCount(((channel['plays'] as num?)?.toInt() ?? 0)),
                               style:
                                   TextStyle(color: cs.outline, fontSize: 12)),
                         ],
@@ -742,7 +748,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     return Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
-            'All data is anonymous and aggregated.\nNo personal information is collected.',
+            context.l10n.statisticsPrivacy,
             style: theme.textTheme.bodySmall
                 ?.copyWith(color: theme.colorScheme.outline),
             textAlign: TextAlign.center));

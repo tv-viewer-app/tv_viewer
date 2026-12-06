@@ -302,7 +302,7 @@ class LoggerService {
     try {
       final logFiles = await _getLogFiles();
       if (logFiles.isEmpty) {
-        return 'No logs available';
+        return '';
       }
       
       final buffer = StringBuffer();
@@ -326,7 +326,7 @@ class LoggerService {
       
       return result;
     } catch (e) {
-      return 'Error reading logs: $e';
+      rethrow;
     }
   }
   

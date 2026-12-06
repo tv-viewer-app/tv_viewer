@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tv_viewer/l10n/l10n.dart';
 import 'package:tv_viewer/screens/statistics_screen.dart';
 
 void main() {
@@ -18,7 +19,11 @@ void main() {
         return http.Response('', 503);
       });
       await http.runWithClient(() async {
-        await tester.pumpWidget(const MaterialApp(home: StatisticsScreen()));
+        await tester.pumpWidget(MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const StatisticsScreen(),
+        ));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         expect(find.byType(CircularProgressIndicator), findsNothing);

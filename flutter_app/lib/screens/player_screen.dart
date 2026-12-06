@@ -1,12 +1,15 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io' show HttpException, Platform, SocketException;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'dart:async';
 import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
-import 'dart:io' show HttpException, Platform, SocketException;
+
+import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../services/background_audio_service.dart';
 import '../services/pip_service.dart';
@@ -180,7 +183,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text('Trying alternative source...'),
+          content: Text(context.l10n.tryingAlternativeSource),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
           shape: RoundedRectangleBorder(
@@ -701,7 +704,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: const Text('Channel reported as broken. Thanks! 🙏'),
+            content: Text(context.l10n.brokenReportThanks),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -834,8 +837,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
   Future<void> _showParentalBlockForNavigation(Channel channel, int index) async {
     final verified = await PinDialog.show(
       context,
-      title: 'Content Blocked',
-      subtitle: 'This channel is restricted by parental controls.\nEnter PIN to watch.',
+      title: context.l10n.contentBlocked,
+      subtitle: context.l10n.contentBlockedHint,
       onSubmit: (pin) async {
         return ParentalControlsService.instance.verifyPin(pin);
       },
@@ -947,7 +950,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     if (uri == null || !allowedSchemes.contains(uri.scheme.toLowerCase())) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invalid or unsupported stream URL')),
+          SnackBar(content: Text(context.l10n.invalidStreamUrl)),
         );
       }
       return;
@@ -1004,8 +1007,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     if (mounted) {
       Clipboard.setData(ClipboardData(text: streamUrl));
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No video player found. URL copied to clipboard. Install VLC.'),
+        SnackBar(
+          content: Text(context.l10n.noExternalPlayer),
           duration: Duration(seconds: 4),
         ),
       );
@@ -1034,7 +1037,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
               ),
             ),
             const SizedBox(height: 16),
-            Text('Cast "$channelName"',
+            Text(context.l10n.castChannel((channelName).toString()),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white),
             ),
             const SizedBox(height: 20),
@@ -1063,12 +1066,12 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   }
                   if (mounted) {
                     ScaffoldMessenger.of(this.context).showSnackBar(
-                      const SnackBar(content: Text('VLC not found. Install VLC for casting.')),
+                      SnackBar(content: Text(this.context.l10n.vlcNotFound)),
                     );
                   }
                 },
                 icon: const Icon(Icons.cast),
-                label: const Text('Cast via VLC'),
+                label: Text(context.l10n.castViaVlc),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   backgroundColor: Colors.blue[700],
@@ -1076,8 +1079,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Opens stream in VLC → tap ≡ Menu → Renderer → select Chromecast',
+            Text(
+              context.l10n.vlcCastInstructions,
               style: TextStyle(fontSize: 12, color: Colors.grey),
               textAlign: TextAlign.center,
             ),
@@ -1104,13 +1107,13 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                     Clipboard.setData(ClipboardData(text: streamUrl));
                     if (mounted) {
                       ScaffoldMessenger.of(this.context).showSnackBar(
-                        const SnackBar(content: Text('Stream URL copied — paste in your cast app')),
+                        SnackBar(content: Text(this.context.l10n.urlCopiedCast)),
                       );
                     }
                   }
                 },
                 icon: const Icon(Icons.open_in_new),
-                label: const Text('Open in Other Player'),
+                label: Text(context.l10n.openOtherPlayer),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
@@ -1125,11 +1128,11 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   Clipboard.setData(ClipboardData(text: streamUrl));
                   Navigator.pop(context);
                   ScaffoldMessenger.of(this.context).showSnackBar(
-                    const SnackBar(content: Text('Stream URL copied to clipboard')),
+                    SnackBar(content: Text(context.l10n.streamUrlCopied)),
                   );
                 },
                 icon: const Icon(Icons.copy, size: 18),
-                label: const Text('Copy Stream URL'),
+                label: Text(context.l10n.copyStreamUrl),
               ),
             ),
             const SizedBox(height: 8),
@@ -1143,8 +1146,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
   Future<void> _enablePip() async {
     if (!_isPipSupported) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Picture-in-Picture not supported (requires Android 8.0+)'),
+        SnackBar(
+          content: Text(context.l10n.pipUnsupported),
           duration: Duration(seconds: 2),
         ),
       );
@@ -1169,8 +1172,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Failed to enter Picture-in-Picture mode'),
+          SnackBar(
+            content: Text(context.l10n.pipFailed),
             duration: Duration(seconds: 2),
           ),
         );
@@ -1312,7 +1315,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                             iconSize: 22,
                             padding: const EdgeInsets.all(6),
                             constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                            tooltip: _isFullscreen ? 'Exit fullscreen' : 'Fullscreen',
+                            tooltip: _isFullscreen ? context.l10n.exitFullscreen : context.l10n.fullscreen,
                             onPressed: _toggleFullscreen,
                           ),
                           // Overflow menu — Cast / Report / External / PiP
@@ -1320,7 +1323,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                             icon: const Icon(Icons.more_vert, color: Colors.white),
                             iconSize: 22,
                             padding: const EdgeInsets.all(6),
-                            tooltip: 'More',
+                            tooltip: context.l10n.more,
                             onSelected: (v) {
                               switch (v) {
                                 case 'pip':
@@ -1339,19 +1342,19 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                             },
                             itemBuilder: (ctx) => [
                               if (_isPipSupported && !_isPipMode)
-                                const PopupMenuItem(
+                                PopupMenuItem(
                                   value: 'pip',
                                   child: ListTile(
                                     leading: Icon(Icons.picture_in_picture_alt),
-                                    title: Text('Picture in Picture'),
+                                    title: Text(context.l10n.pictureInPicture),
                                     dense: true,
                                   ),
                                 ),
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'cast',
                                 child: ListTile(
                                   leading: Icon(Icons.cast),
-                                  title: Text('Cast'),
+                                  title: Text(context.l10n.cast),
                                   dense: true,
                                 ),
                               ),
@@ -1363,15 +1366,15 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                                     _reportSent ? Icons.check_circle : Icons.report_problem,
                                     color: _reportSent ? Colors.green : Colors.amber,
                                   ),
-                                  title: Text(_reportSent ? 'Reported' : 'Report broken'),
+                                  title: Text(_reportSent ? context.l10n.reported : context.l10n.reportBroken),
                                   dense: true,
                                 ),
                               ),
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'external',
                                 child: ListTile(
                                   leading: Icon(Icons.open_in_new),
-                                  title: Text('Open in External App'),
+                                  title: Text(context.l10n.openExternalApp),
                                   dense: true,
                                 ),
                               ),
@@ -1440,7 +1443,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                                     color: _hasPrevious ? Colors.white : Colors.white24,
                                   ),
                                   iconSize: 32,
-                                  tooltip: 'Previous channel',
+                                  tooltip: context.l10n.previousChannel,
                                   onPressed: _hasPrevious ? _previousChannel : null,
                                 ),
                               const SizedBox(width: 12),
@@ -1450,7 +1453,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                                   color: Colors.white,
                                 ),
                                 iconSize: 44,
-                                tooltip: _isPlaying ? 'Pause' : 'Play',
+                                tooltip: _isPlaying ? context.l10n.pause : context.l10n.play,
                                 onPressed: _togglePlayPause,
                               ),
                               const SizedBox(width: 12),
@@ -1461,7 +1464,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                                     color: _hasNext ? Colors.white : Colors.white24,
                                   ),
                                   iconSize: 32,
-                                  tooltip: 'Next channel',
+                                  tooltip: context.l10n.nextChannel,
                                   onPressed: _hasNext ? _nextChannel : null,
                                 ),
                             ],
@@ -1505,8 +1508,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                           children: [
                             const Icon(Icons.stream, color: Colors.white70, size: 18),
                             const SizedBox(width: 10),
-                            const Text(
-                              'Source:',
+                            Text(
+                              context.l10n.sourceLabel,
                               style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: 13,
@@ -1574,7 +1577,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                           const Icon(Icons.info_outline, color: Colors.white54, size: 14),
                           const SizedBox(width: 4),
                           Text(
-                            'Tap to hide controls • Double-tap to play/pause',
+                            context.l10n.playerGestureHint,
                             style: TextStyle(color: Colors.white54, fontSize: 12),
                           ),
                         ],
@@ -1604,8 +1607,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
             ),
           ),
           const SizedBox(height: 24),
-          const Text(
-            'Loading stream...',
+          Text(
+            context.l10n.loadingStream,
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
@@ -1613,8 +1616,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Please wait',
+          Text(
+            context.l10n.pleaseWait,
             style: TextStyle(
               color: Colors.white60,
               fontSize: 13,
@@ -1645,7 +1648,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
               ),
               const SizedBox(height: 24),
               Text(
-                _error!.userMessage,
+                _error!.localizedUserMessage(context.l10n),
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
@@ -1681,8 +1684,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                           ),
                         ),
                         const SizedBox(width: 12),
-                        const Text(
-                          'What to do:',
+                        Text(
+                          context.l10n.whatToDo,
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
@@ -1693,7 +1696,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      _error!.recoverySuggestion,
+                      _error!.localizedRecoverySuggestion(context.l10n),
                       style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 14,
@@ -1705,7 +1708,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
               ),
               const SizedBox(height: 12),
               Text(
-                'Error Code: ${_error!.code}',
+                context.l10n.errorCodeLabel((_error!.code).toString()),
                 style: const TextStyle(
                   color: Colors.white30,
                   fontSize: 11,
@@ -1715,8 +1718,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
               // Issue #61: Source selector on error screen
               if (widget.channel.urls.length > 1) ...[
                 const SizedBox(height: 28),
-                const Text(
-                  'Try a different source:',
+                Text(
+                  context.l10n.tryDifferentSource,
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
@@ -1772,7 +1775,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Source ${index + 1}',
+                                    context.l10n.sourceNumber(index + 1),
                                     style: TextStyle(
                                       color: isCurrent
                                           ? Colors.white38
@@ -1806,7 +1809,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                       _initializePlayer();
                     },
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Retry'),
+                    label: Text(context.l10n.retry),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 28,
@@ -1817,7 +1820,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   OutlinedButton.icon(
                     onPressed: _openInExternalPlayer,
                     icon: const Icon(Icons.open_in_new),
-                    label: const Text('External Player'),
+                    label: Text(context.l10n.externalPlayer),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
                       side: BorderSide(
@@ -1910,8 +1913,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       );
     }
 
-    return const Text(
-      'Player not initialized',
+    return Text(
+      context.l10n.playerNotInitialized,
       style: TextStyle(color: Colors.white),
     );
   }
