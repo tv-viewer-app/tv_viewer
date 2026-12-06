@@ -19,18 +19,15 @@ If TV Viewer saves you a cable bill or just makes your day better, consider supp
 
 <a href="https://ko-fi.com/tvviewerapp"><img src="https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Beer%20🍺-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 
-## ✨ What's New in v2.25.0
+## ✨ What's New in v2.25.5
 
-- **LG webOS TV client** with remote-first navigation, native/HLS.js playback,
-  local favorites, search, filters, and multi-source failover
-- **1080p and 720p IPK downloads** published with the other GitHub Release
-  clients
-- **LG UX compliance hardening** for Back-to-Home behavior, Magic Remote wheel
-  input, FHD control sizing, and TV-distance text legibility
-- **Curated public-interest discovery** for the LG edition with no analytics,
-  account, ads, or privileged webOS APIs
+- Updated aiohttp, certifi, FastAPI, uvicorn, and PyInstaller dependencies after reviewing and validating the proposed maintenance updates.
+- Updated Android's get_it and cupertino_icons dependencies while retaining the compatible Gradle, Android Gradle Plugin, and Kotlin toolchain.
+- Updated GitHub Actions dependencies for validation, builds, and distribution.
+- Aligned desktop, Android, and LG webOS package versions for this release.
+- Android request user agents and the Help screen's version fallback now identify the current release instead of older versions.
 
-_See the [CHANGELOG](CHANGELOG.md) for full release history._
+_See the [CHANGELOG](CHANGELOG.md) for the full release history._
 
 ## Features
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.25.5] - 2026-12-06
+
+### Changed
+- Updated aiohttp, certifi, FastAPI, uvicorn, and PyInstaller dependencies after reviewing and validating the proposed maintenance updates.
+- Updated Android's get_it and cupertino_icons dependencies while retaining the compatible Gradle, Android Gradle Plugin, and Kotlin toolchain.
+- Updated GitHub Actions dependencies for validation, builds, and distribution.
+- Aligned desktop, Android, and LG webOS package versions for this release.
+
+### Fixed
+- Android request user agents and the Help screen's version fallback now identify the current release instead of older versions.
+
 ## [2.25.4] - 2026-10-13
 
 ### Fixed

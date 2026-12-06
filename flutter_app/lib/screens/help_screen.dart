@@ -37,7 +37,7 @@ class _HelpScreenState extends State<HelpScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _appVersion = '2.6.1+31'; // Fallback to hardcoded version
+        _appVersion = '2.25.5+145'; // Fallback to hardcoded version
       });
     }
   }

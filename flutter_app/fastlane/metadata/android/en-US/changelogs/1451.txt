@@ -1,0 +1,2 @@
+Updated reviewed networking, certificate, and app dependencies.
+Corrected the version shown in request user agents and the Help fallback.
