@@ -86,27 +86,15 @@ def abiCodes = [
     "arm64-v8a"  : 2,
     "x86_64"     : 3,
 ]
-def abiVersionOverrides = []
-
-androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+// Flutter's legacy ABI offsets run after public variant properties are finalized.
+// Register this legacy callback afterward to preserve the published version-code scheme.
+android.applicationVariants.all { variant ->
     variant.outputs.each { output ->
-        def abiIdentifier = output.filters.find {
-            it.filterType.toString() == "ABI"
-        }?.identifier
+        def abiIdentifier = output.getFilter(com.android.build.VariantOutput.FilterType.ABI)
         def abiVersionCode = abiCodes[abiIdentifier]
         if (abiVersionCode != null) {
-            abiVersionOverrides.add([
-                output: output,
-                code: flutterVersionCode.toInteger() * 10 + abiVersionCode,
-            ])
+            output.versionCodeOverride = flutterVersionCode.toInteger() * 10 + abiVersionCode
         }
-    }
-}
-
-// Flutter adds split-ABI offsets after variant creation; preserve our published scheme afterward.
-afterEvaluate {
-    abiVersionOverrides.each { entry ->
-        entry.output.versionCode.set(entry.code)
     }
 }
 

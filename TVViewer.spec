@@ -11,11 +11,16 @@ Hardening (#190, #200, #201):
 """
 import os
 from PyInstaller.utils.hooks import collect_data_files
+from build import write_channel_config_file
+
+channel_config = os.path.join('build', 'package-defaults', 'channels_config.json')
+write_channel_config_file(channel_config)
 
 # -- Defender / dependency hardening -----------------------------------------
 binaries = []
 datas = [
     ('config.py', '.'),
+    (channel_config, '.'),
     ('channels.json', '.'),
     ('tv_viewer.ico', '.'),
 ]

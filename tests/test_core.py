@@ -161,6 +161,50 @@ class TestLogger:
 
 class TestConfig:
     """Tests for config.py"""
+
+    @pytest.mark.parametrize('include_repositories', [True, False])
+    def test_packaged_catalog_preserves_sources_without_importing_user_consent(
+            self, tmp_path, monkeypatch, include_repositories):
+        import json
+        import config
+        from build import write_channel_config_file
+
+        source_data = {
+            'custom_channels': [{
+                'name': 'Music TV', 'url': 'https://example.com/live.m3u8',
+                'country': 'France', 'category': 'Music', 'media_type': 'TV',
+            }],
+            'adult_repositories': ['https://example.com/optional.m3u'],
+            'consent_accepted': True,
+            'onboarding_completed': True,
+            'analytics_enabled': True,
+            'show_adult_content': True,
+        }
+        if include_repositories:
+            source_data['repositories'] = ['https://example.com/channels.m3u']
+        source = tmp_path / 'source.json'
+        source.write_text(json.dumps(source_data), encoding='utf-8')
+        packaged = tmp_path / 'packaged' / 'channels_config.json'
+        write_channel_config_file(str(packaged), str(source))
+
+        assert json.loads(source.read_text()) == source_data
+        packaged_data = json.loads(packaged.read_text())
+        assert set(packaged_data) == {
+            key for key in ('repositories', 'custom_channels', 'adult_repositories')
+            if key in source_data
+        }
+        assert packaged_data['adult_repositories'] == source_data['adult_repositories']
+
+        monkeypatch.setattr(config, 'CHANNELS_CONFIG_FILE', str(tmp_path / 'missing.json'))
+        fallback_repositories, _ = config.load_external_config()
+        monkeypatch.setattr(config, 'CHANNELS_CONFIG_FILE', str(packaged))
+        monkeypatch.setattr(config, 'CONSENT_ACCEPTED', True)
+        monkeypatch.setattr(config, 'ONBOARDING_COMPLETED', True)
+        repositories, custom = config.load_external_config()
+        assert repositories == source_data.get('repositories', fallback_repositories)
+        assert custom == source_data['custom_channels']
+        assert config.CONSENT_ACCEPTED is False
+        assert config.ONBOARDING_COMPLETED is False
     
     def test_config_has_required_attrs(self):
         """Test config has all required attributes."""

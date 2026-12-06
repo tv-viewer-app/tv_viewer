@@ -14,6 +14,7 @@ import sys
 import shutil
 import subprocess
 import platform
+import json
 
 # Build configuration
 APP_NAME = "TV_Viewer"
@@ -91,6 +92,20 @@ EXCLUDED_MODULES = [
     "turtle",
     "turtledemo",
 ]
+
+
+def write_channel_config_file(path: str, source_path: str = "channels_config.json") -> None:
+    """Package catalog defaults without copying a developer's consent or settings."""
+    with open(source_path, encoding="utf-8") as source:
+        data = json.load(source)
+    catalog = {
+        key: data[key]
+        for key in ("repositories", "custom_channels", "adult_repositories")
+        if key in data
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as output:
+        json.dump(catalog, output, ensure_ascii=False, indent=2)
 
 
 def write_version_file(path: str) -> None:
@@ -195,6 +210,9 @@ def build_executable(onefile=True):
     """Build the executable using PyInstaller."""
     check_pyinstaller()
     create_icon()
+    channel_config = os.path.join("build", "package-defaults", "channels_config.json")
+    write_channel_config_file(channel_config)
+    data_files = DATA_FILES + [(channel_config, ".")]
     
     # Base PyInstaller command
     cmd = [
@@ -238,7 +256,7 @@ def build_executable(onefile=True):
         cmd.extend(["--exclude-module", exc])
     
     # Data files
-    for src, dst in DATA_FILES:
+    for src, dst in data_files:
         if os.path.exists(src):
             sep = ";" if platform.system() == "Windows" else ":"
             cmd.extend(["--add-data", f"{src}{sep}{dst}"])
