@@ -1,38 +1,30 @@
-name: Build APK (arm64 + x86_64)
+name: Build development APKs (arm64 + x86_64)
 
-# Builds per-ABI release APKs for arm64-v8a (phones) and x86_64
-# (emulators / x86 devices) and publishes them to a GitHub Release.
-# Signing falls back to the debug key when no keystore secrets are
-# configured (e.g. in forks), so the workflow runs anywhere.
+# Debug variants use a separate application ID and are never release assets.
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag to create/update"
-        required: true
-        default: "fork-i18n"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     name: Build arm64 + x86_64 APKs
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: "3.44.4"
           channel: stable
@@ -40,34 +32,24 @@ jobs:
       - name: Install dependencies
         run: cd flutter_app && flutter pub get
 
-      - name: Build release APKs (arm64-v8a + x86_64)
+      - name: Build development APKs (arm64-v8a + x86_64)
         run: >-
           cd flutter_app &&
-          flutter build apk --release --split-per-abi
+          flutter build apk --debug --split-per-abi
           --target-platform android-arm64,android-x64
           --no-tree-shake-icons
 
       - name: Rename APKs
         run: |
           mkdir -p dist
-          cp flutter_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
-             dist/tv-viewer-arm64-v8a.apk
-          cp flutter_app/build/app/outputs/flutter-apk/app-x86_64-release.apk \
-             dist/tv-viewer-x86_64.apk
+          cp flutter_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk \
+             dist/tv-viewer-debug-arm64-v8a.apk
+          cp flutter_app/build/app/outputs/flutter-apk/app-x86_64-debug.apk \
+             dist/tv-viewer-debug-x86_64.apk
           ls -lh dist
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: tv-viewer-apks
+          name: tv-viewer-development-apks
           path: dist/*.apk
-
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: |
-          gh release view "$TAG" >/dev/null 2>&1 || \
-            gh release create "$TAG" --title "TV Viewer $TAG" \
-              --notes "Per-ABI builds: arm64-v8a for phones, x86_64 for emulators/x86 devices."
-          gh release upload "$TAG" dist/*.apk --clobber

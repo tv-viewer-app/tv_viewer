@@ -1066,7 +1066,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   }
                   if (mounted) {
                     ScaffoldMessenger.of(this.context).showSnackBar(
-                      SnackBar(content: Text(context.l10n.vlcNotFound)),
+                      SnackBar(content: Text(this.context.l10n.vlcNotFound)),
                     );
                   }
                 },
@@ -1107,7 +1107,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                     Clipboard.setData(ClipboardData(text: streamUrl));
                     if (mounted) {
                       ScaffoldMessenger.of(this.context).showSnackBar(
-                        SnackBar(content: Text(context.l10n.urlCopiedCast)),
+                        SnackBar(content: Text(this.context.l10n.urlCopiedCast)),
                       );
                     }
                   }
