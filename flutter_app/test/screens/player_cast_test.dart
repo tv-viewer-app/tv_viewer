@@ -19,12 +19,6 @@ class _CastOnlyChannel extends Channel {
 void main() {
   testWidgets('cast failure uses the player context after the sheet is disposed',
       (tester) async {
-    // The LIVE badge repeats indefinitely; pump route animations explicitly.
-    Future<void> pumpTransition() async {
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-    }
-
     SharedPreferences.setMockInitialValues({});
     final messenger = tester.binding.defaultBinaryMessenger;
     const launcher = MethodChannel('plugins.flutter.io/url_launcher');
@@ -49,23 +43,27 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: PlayerScreen(channel: _CastOnlyChannel()),
+      // Mute the repeating LIVE badge without disabling Navigator transitions.
+      home: TickerMode(
+        enabled: false,
+        child: PlayerScreen(channel: _CastOnlyChannel()),
+      ),
     ));
     await tester.pump(const Duration(seconds: 4));
-    await pumpTransition();
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.more_vert));
-    await pumpTransition();
+    await tester.pumpAndSettle();
     await tester.tap(find.text(englishLocalizations.cast));
-    await pumpTransition();
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(find.text(englishLocalizations.openOtherPlayer));
     await tester.tap(find.text(englishLocalizations.openOtherPlayer));
-    await pumpTransition();
+    await tester.pumpAndSettle();
     expect(launched, isTrue);
     expect(find.byType(BottomSheet), findsNothing);
 
     pending.completeError(PlatformException(code: 'no-player'));
-    await pumpTransition();
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text(englishLocalizations.urlCopiedCast), findsOneWidget);
 
