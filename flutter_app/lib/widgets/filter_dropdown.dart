@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 /// Reusable dropdown filter component (BL-015)
 class FilterDropdown extends StatelessWidget {
   final String value;
   final List<String> items;
   final String hint;
+  final String Function(String value)? labelBuilder;
   final IconData icon;
   final void Function(String?) onChanged;
 
@@ -13,6 +16,7 @@ class FilterDropdown extends StatelessWidget {
     required this.value,
     required this.items,
     required this.hint,
+    this.labelBuilder,
     required this.icon,
     required this.onChanged,
   });
@@ -35,7 +39,7 @@ class FilterDropdown extends StatelessWidget {
             return DropdownMenuItem<String>(
               value: item,
               child: Text(
-                item,
+                labelBuilder?.call(item) ?? (item == 'All' ? context.l10n.all : item),
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 13),
               ),

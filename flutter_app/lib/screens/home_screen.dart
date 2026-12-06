@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
+import '../l10n/l10n.dart';
 import '../config/app_distribution.dart';
 import '../providers/channel_provider.dart';
 import '../models/channel.dart';
@@ -149,12 +151,12 @@ class _HomeScreenState extends State<HomeScreen> {
     switch (tooltipId) {
       case 'scan_button':
         targetKey = _scanButtonKey;
-        message = 'Tap to check which channels are working';
+        message = context.l10n.scanTooltip;
         position = ArrowPosition.top;
         break;
       case 'filter_area':
         targetKey = _filterAreaKey;
-        message = 'Filter by category, country, or type';
+        message = context.l10n.filterTooltip;
         position = ArrowPosition.top;
         break;
       case 'favorite_button':
@@ -265,7 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
               iconSize: 20,
               padding: const EdgeInsets.all(0),
               constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              tooltip: 'Filters',
+              tooltip: AppLocalizations.of(context)!.filters,
               onPressed: () => _scaffoldKey.currentState?.openDrawer(),
             ),
           // Add Channel button
@@ -274,14 +276,14 @@ class _HomeScreenState extends State<HomeScreen> {
             iconSize: compactAppBar ? 20 : null,
             padding: compactAppBar ? const EdgeInsets.all(0) : const EdgeInsets.all(8),
             constraints: compactAppBar ? const BoxConstraints(minWidth: 32, minHeight: 32) : null,
-            tooltip: 'Contribute Channel',
+            tooltip: AppLocalizations.of(context)!.contributeChannel,
             onPressed: () => ContributeChannelDialog.show(context),
           ),
           // World Map button
           if (!compactAppBar)
             IconButton(
               icon: const Icon(Icons.map),
-              tooltip: 'World Map',
+              tooltip: AppLocalizations.of(context)!.worldMap,
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const MapScreen()),
@@ -296,7 +298,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   iconSize: compactAppBar ? 20 : null,
                   padding: compactAppBar ? const EdgeInsets.all(0) : const EdgeInsets.all(8),
                   constraints: compactAppBar ? const BoxConstraints(minWidth: 32, minHeight: 32) : null,
-                  tooltip: 'Stop Scan',
+                  tooltip: AppLocalizations.of(context)!.stopScan,
                   onPressed: () => provider.stopValidation(),
                 );
               }
@@ -306,14 +308,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 iconSize: compactAppBar ? 20 : null,
                 padding: compactAppBar ? const EdgeInsets.all(0) : const EdgeInsets.all(8),
                 constraints: compactAppBar ? const BoxConstraints(minWidth: 32, minHeight: 32) : null,
-                tooltip: 'Scan Channels',
+                tooltip: AppLocalizations.of(context)!.scanChannels,
                 onPressed: () => provider.validateChannels(),
               );
             },
           ),
           Consumer<ChannelProvider>(
             builder: (context, provider, _) => PopupMenuButton<String>(
-              tooltip: 'Sort Channels',
+              tooltip: AppLocalizations.of(context)!.sortChannels,
               icon: const Icon(Icons.sort),
               iconSize: compactAppBar ? 20 : null,
               padding: compactAppBar ? const EdgeInsets.all(0) : const EdgeInsets.all(8),
@@ -337,22 +339,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 CheckedPopupMenuItem<String>(
                   value: 'smart',
                   checked: provider.sortField == SortField.smart,
-                  child: const Text('Smart'),
+                  child: Text(AppLocalizations.of(context)!.sortSmart),
                 ),
                 CheckedPopupMenuItem<String>(
                   value: 'name_asc',
                   checked: provider.sortField == SortField.name && provider.sortAscending,
-                  child: const Text('A-Z'),
+                  child: Text(AppLocalizations.of(context)!.sortAscending),
                 ),
                 CheckedPopupMenuItem<String>(
                   value: 'name_desc',
                   checked: provider.sortField == SortField.name && !provider.sortAscending,
-                  child: const Text('Z-A'),
+                  child: Text(AppLocalizations.of(context)!.sortDescending),
                 ),
                 CheckedPopupMenuItem<String>(
                   value: 'recent',
                   checked: provider.sortField == SortField.recent,
-                  child: const Text('Recently Added'),
+                  child: Text(AppLocalizations.of(context)!.recentlyAdded),
                 ),
               ],
             ),
@@ -363,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen> {
             iconSize: compactAppBar ? 20 : null,
             padding: compactAppBar ? const EdgeInsets.all(0) : const EdgeInsets.all(8),
             constraints: compactAppBar ? const BoxConstraints(minWidth: 32, minHeight: 32) : null,
-            tooltip: 'Settings',
+            tooltip: AppLocalizations.of(context)!.settings,
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const SettingsScreen()),
@@ -411,89 +413,89 @@ class _HomeScreenState extends State<HomeScreen> {
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'radio',
                 child: Row(
                   children: [
-                    Icon(Icons.radio),
-                    SizedBox(width: 8),
-                    Text('Radio Player'),
+                    const Icon(Icons.radio),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.of(context)!.radioPlayer),
                   ],
                 ),
               ),
               if (compactAppBar)
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'map',
                   child: Row(
                     children: [
-                      Icon(Icons.map),
-                      SizedBox(width: 8),
-                      Text('World Map'),
+                      const Icon(Icons.map),
+                      const SizedBox(width: 8),
+                      Text(AppLocalizations.of(context)!.worldMap),
                     ],
                   ),
                 ),
               const PopupMenuDivider(),
               // ── Feedback ───────────────────────────────────────────
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'feedback',
                 child: Row(
                   children: [
-                    Icon(Icons.feedback),
-                    SizedBox(width: 8),
-                    Text('Send Feedback'),
+                    const Icon(Icons.feedback),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.of(context)!.sendFeedback),
                   ],
                 ),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'rate',
                 child: Row(
                   children: [
-                    Icon(Icons.star),
-                    SizedBox(width: 8),
-                    Text('Rate App'),
+                    const Icon(Icons.star),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.of(context)!.rateApp),
                   ],
                 ),
               ),
               const PopupMenuDivider(),
               // ── Help & info ────────────────────────────────────────
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'help',
                 child: Row(
                   children: [
-                    Icon(Icons.help_outline),
-                    SizedBox(width: 8),
-                    Text('Help & Support'),
+                    const Icon(Icons.help_outline),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.of(context)!.helpSupport),
                   ],
                 ),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'diagnostics',
                 child: Row(
                   children: [
-                    Icon(Icons.bug_report),
-                    SizedBox(width: 8),
-                    Text('Diagnostics'),
+                    const Icon(Icons.bug_report),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.of(context)!.diagnostics),
                   ],
                 ),
               ),
               if (AppDistribution.allowsSupabase)
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'statistics',
                   child: Row(
                     children: [
-                      Icon(Icons.bar_chart),
-                      SizedBox(width: 8),
-                      Text('Community Stats'),
+                      const Icon(Icons.bar_chart),
+                      const SizedBox(width: 8),
+                      Text(AppLocalizations.of(context)!.communityStats),
                     ],
                   ),
                 ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'about',
                 child: Row(
                   children: [
-                    Icon(Icons.info),
-                    SizedBox(width: 8),
-                    Text('About'),
+                    const Icon(Icons.info),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.of(context)!.about),
                   ],
                 ),
               ),
@@ -535,12 +537,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildErrorBanner() {
     return Consumer<ChannelProvider>(
       builder: (context, provider, _) {
-        if (provider.errorMessage.isEmpty) {
+        if (provider.errorMessageFor(context.l10n).isEmpty) {
           return const SizedBox.shrink();
         }
         return MaterialBanner(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          content: Text(provider.errorMessage),
+          content: Text(provider.errorMessageFor(context.l10n)),
           leading: Icon(
             provider.isOffline ? Icons.wifi_off : Icons.error_outline,
             color: provider.isOffline ? Colors.orange : Colors.red,
@@ -554,11 +556,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 provider.clearError();
                 provider.fetchChannels();
               },
-              child: const Text('RETRY'),
+              child: Text(AppLocalizations.of(context)!.retry),
             ),
             TextButton(
               onPressed: () => provider.clearError(),
-              child: const Text('DISMISS'),
+              child: Text(AppLocalizations.of(context)!.dismiss),
             ),
           ],
         );
@@ -579,7 +581,7 @@ class _HomeScreenState extends State<HomeScreen> {
           isDense: true,
           filled: true,
           fillColor: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.5),
-          hintText: 'Search channels…',
+          hintText: AppLocalizations.of(context)!.searchChannelsHint,
           hintStyle: const TextStyle(fontSize: 13),
           prefixIcon: const Icon(Icons.search, size: 18),
           prefixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -610,7 +612,7 @@ class _HomeScreenState extends State<HomeScreen> {
       padding: EdgeInsets.all(padding),
       child: SearchBar(
         controller: _searchController,
-        hintText: 'Search channels...',
+        hintText: AppLocalizations.of(context)!.searchChannelsHint,
         leading: const Padding(
           padding: EdgeInsets.only(left: 8),
           child: Icon(Icons.search),
@@ -650,7 +652,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('${provider.channels.length} channels', style: style),
+              Text(AppLocalizations.of(context)!.channelCount(provider.channels.length), style: style),
               Row(
                 children: [
                   Icon(Icons.favorite, size: iconSize, color: Colors.red.shade300),
@@ -661,7 +663,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    '${provider.workingCount} working',
+                    AppLocalizations.of(context)!.workingCount(provider.workingCount),
                     style: style?.copyWith(color: Colors.green),
                   ),
                 ],
@@ -714,14 +716,14 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         if (working.isNotEmpty)
           _buildHorizontalSection(
-            'Popular Now',
+            context.l10n.popularNow,
             working.take(15).toList(),
             onChannelTap: onChannelTap,
             compact: compact,
           ),
         if (sports.isNotEmpty)
           _buildHorizontalSection(
-            'Sports',
+            context.l10n.categorySports,
             sports,
             showAvailabilityWarning: _categoryHasAvailabilityWarning(channels, 'Sports'),
             onChannelTap: onChannelTap,
@@ -729,7 +731,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         if (movies.isNotEmpty)
           _buildHorizontalSection(
-            'Movies',
+            context.l10n.categoryMovies,
             movies,
             showAvailabilityWarning: _categoryHasAvailabilityWarning(channels, 'Movies'),
             onChannelTap: onChannelTap,
@@ -737,7 +739,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         if (news.isNotEmpty)
           _buildHorizontalSection(
-            'News',
+            context.l10n.categoryNews,
             news,
             showAvailabilityWarning: _categoryHasAvailabilityWarning(channels, 'News'),
             onChannelTap: onChannelTap,
@@ -774,7 +776,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(title, style: titleStyle),
                 if (showAvailabilityWarning)
                   Text(
-                    '(some channels may be unavailable)',
+                    context.l10n.availabilityWarning,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                       fontSize: compact ? 10 : 11,
@@ -860,7 +862,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  meta.isEmpty ? 'Working first' : meta,
+                  meta.isEmpty ? context.l10n.workingFirst : meta,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -902,14 +904,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Loading channels...',
+                  context.l10n.loadingChannels,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Please wait',
+                  context.l10n.pleaseWait,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                   ),
@@ -933,14 +935,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'No channels found',
+                    context.l10n.noChannelsFound,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Try adjusting your filters or refresh to load channels',
+                    context.l10n.adjustFiltersHint,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
                     ),
@@ -950,7 +952,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   FilledButton.icon(
                     onPressed: () => provider.fetchChannels(),
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Refresh Channels'),
+                    label: Text(AppLocalizations.of(context)!.refreshChannels),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 32,
@@ -1113,7 +1115,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Icon(Icons.tv_off, size: 36,
                                       color: Theme.of(context).colorScheme.primary.withOpacity(0.3)),
                                   const SizedBox(height: 8),
-                                  const Text('No channels', style: TextStyle(fontSize: 12)),
+                                  Text(AppLocalizations.of(context)!.noChannels, style: const TextStyle(fontSize: 12)),
                                 ],
                               ),
                             );
@@ -1156,7 +1158,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             Icon(Icons.play_circle_outline, size: 64,
                                 color: Theme.of(context).colorScheme.primary.withOpacity(0.3)),
                             const SizedBox(height: 12),
-                            Text('Select a channel',
+                            Text(AppLocalizations.of(context)!.selectChannel,
                                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                     color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5))),
                           ],
@@ -1187,7 +1189,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       const Icon(Icons.filter_list, size: 20),
                       const SizedBox(width: 8),
-                      const Text('Filters', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      Text(AppLocalizations.of(context)!.filters, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                       const Spacer(),
                       if (provider.hasActiveFilters)
                         TextButton(
@@ -1195,7 +1197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _searchController.clear();
                             provider.clearFilters();
                           },
-                          child: const Text('Clear All', style: TextStyle(fontSize: 12)),
+                          child: Text(AppLocalizations.of(context)!.clearAll, style: const TextStyle(fontSize: 12)),
                         ),
                     ],
                   ),
@@ -1209,7 +1211,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedMediaType,
                           items: provider.mediaTypes,
-                          hint: 'Type',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                          hint: context.l10n.mediaType,
                           icon: Icons.live_tv,
                           onChanged: (value) => provider.setMediaType(value!),
                         ),
@@ -1217,7 +1220,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedStatus,
                           items: provider.statusOptions,
-                          hint: 'Status',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                          hint: context.l10n.status,
                           icon: Icons.check_circle_outline,
                           onChanged: (value) => provider.setStatus(value!),
                         ),
@@ -1225,7 +1229,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedCategory,
                           items: provider.categories,
-                          hint: 'Category',
+                          hint: context.l10n.category,
                           icon: Icons.category,
                           onChanged: (value) => provider.setCategory(value!),
                         ),
@@ -1233,7 +1237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedCountry,
                           items: provider.countries,
-                          hint: 'Country',
+                          hint: context.l10n.country,
                           icon: Icons.flag,
                           onChanged: (value) => provider.setCountry(value!),
                         ),
@@ -1241,14 +1245,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilterDropdown(
                           value: provider.selectedLanguage,
                           items: provider.languages,
-                          hint: 'Language',
+                          hint: context.l10n.language,
                           icon: Icons.language,
                           onChanged: (value) => provider.setLanguage(value!),
                         ),
                         const SizedBox(height: 12),
                         FilterChip(
                           label: Text(
-                            '★ Favorites (${provider.favoritesCount})',
+                            context.l10n.favoritesCount(provider.favoritesCount),
                             style: TextStyle(
                               fontSize: 12,
                               color: provider.showFavoritesOnly ? Colors.amber.shade900 : null,
@@ -1265,7 +1269,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 8),
                         FilterChip(
-                          label: const Text('Show all channels'),
+                          label: Text(AppLocalizations.of(context)!.showAllChannels),
                           selected: provider.showAllChannels,
                           avatar: Icon(
                             provider.showAllChannels ? Icons.visibility : Icons.visibility_off,
@@ -1281,7 +1285,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Icon(Icons.history, size: 14,
                                   color: Theme.of(context).colorScheme.primary),
                               const SizedBox(width: 4),
-                              Text('Recently Played',
+                              Text(AppLocalizations.of(context)!.recentlyPlayed,
                                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                       fontWeight: FontWeight.bold)),
                             ],
@@ -1350,7 +1354,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  'Filters',
+                  context.l10n.filters,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -1367,7 +1371,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          'Active',
+                          context.l10n.active,
                           style: TextStyle(
                             fontSize: 10,
                             color: Theme.of(context).colorScheme.primary,
@@ -1402,7 +1406,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     provider.clearFilters();
                   },
                   icon: const Icon(Icons.clear_all, size: 18),
-                  label: const Text('Clear Filters'),
+                  label: Text(AppLocalizations.of(context)!.clearFilters),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 36),
                   ),
@@ -1435,7 +1439,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           color: Theme.of(context).colorScheme.primary),
                       const SizedBox(width: 4),
                       Text(
-                        'Recently Played (${_recentChannels.length})',
+                        context.l10n.recentlyPlayedCount(_recentChannels.length),
                         style: Theme.of(context).textTheme.labelMedium?.copyWith(
                               color: Theme.of(context).colorScheme.primary,
                               fontWeight: FontWeight.w600,
@@ -1535,7 +1539,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Icon(Icons.tv_off, size: 48,
                                       color: Theme.of(context).colorScheme.primary.withOpacity(0.3)),
                                   const SizedBox(height: 12),
-                                  const Text('No channels found'),
+                                  Text(AppLocalizations.of(context)!.noChannelsFound),
                                 ],
                               ),
                             );
@@ -1586,14 +1590,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'Select a channel to play',
+                              context.l10n.selectChannelToPlay,
                               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Tap any channel from the list',
+                              context.l10n.tapChannelHint,
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
                               ),
@@ -1630,7 +1634,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  'Filters',
+                  context.l10n.filters,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -1647,7 +1651,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          'Active',
+                          context.l10n.active,
                           style: TextStyle(
                             fontSize: 10,
                             color: Theme.of(context).colorScheme.primary,
@@ -1681,7 +1685,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     provider.clearFilters();
                   },
                   icon: const Icon(Icons.clear_all, size: 18),
-                  label: const Text('Clear Filters'),
+                  label: Text(AppLocalizations.of(context)!.clearFilters),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 36),
                   ),
@@ -1706,7 +1710,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: Theme.of(context).colorScheme.primary),
                     const SizedBox(width: 6),
                     Text(
-                      'Recently Played',
+                      context.l10n.recentlyPlayed,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -1778,7 +1782,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedMediaType,
                   items: provider.mediaTypes,
-                  hint: 'Type',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                  hint: context.l10n.mediaType,
                   icon: Icons.live_tv,
                   onChanged: (value) => provider.setMediaType(value!),
                 ),
@@ -1789,7 +1794,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedStatus,
                   items: provider.statusOptions,
-                  hint: 'Status',
+                          labelBuilder: (value) => filterLabel(context.l10n, value),
+                  hint: context.l10n.status,
                   icon: Icons.check_circle_outline,
                   onChanged: (value) => provider.setStatus(value!),
                 ),
@@ -1801,7 +1807,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedCategory,
                   items: provider.categories,
-                  hint: 'Category',
+                  hint: context.l10n.category,
                   icon: Icons.category,
                   onChanged: (value) => provider.setCategory(value!),
                 ),
@@ -1813,7 +1819,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedCountry,
                   items: provider.countries,
-                  hint: 'Country',
+                  hint: context.l10n.country,
                   icon: Icons.flag,
                   onChanged: (value) => provider.setCountry(value!),
                 ),
@@ -1828,7 +1834,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FilterDropdown(
                   value: provider.selectedLanguage,
                   items: provider.languages,
-                  hint: 'Language',
+                  hint: context.l10n.language,
                   icon: Icons.language,
                   onChanged: (value) => provider.setLanguage(value!),
                 ),
@@ -1837,7 +1843,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // Favorites toggle button
               FilterChip(
                 label: Text(
-                  '★ Favorites (${provider.favoritesCount})',
+                  context.l10n.favoritesCount(provider.favoritesCount),
                   style: TextStyle(
                     fontSize: 12,
                     color: provider.showFavoritesOnly
@@ -1860,7 +1866,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Show all channels'),
+                label: Text(AppLocalizations.of(context)!.showAllChannels),
                 selected: provider.showAllChannels,
                 avatar: Icon(
                   provider.showAllChannels ? Icons.visibility : Icons.visibility_off,
@@ -1891,8 +1897,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _showParentalPinForChannel(Channel channel, [int? index]) async {
     final verified = await PinDialog.show(
       context,
-      title: 'Content Blocked',
-      subtitle: 'This channel is restricted by parental controls.\nEnter PIN to watch.',
+      title: context.l10n.contentBlocked,
+      subtitle: context.l10n.contentBlockedHint,
       onSubmit: (pin) async {
         return ParentalControlsService.instance.verifyPin(pin);
       },
@@ -1937,13 +1943,12 @@ class _HomeScreenState extends State<HomeScreen> {
       applicationVersion: version,
       applicationIcon: const Icon(Icons.tv, size: 48),
       children: [
-        const Text(
-          'A free IPTV streaming app that discovers and validates '
-          'publicly available TV streams from open repositories.',
+        Text(
+          context.l10n.appDescription,
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Built with Flutter for Android.',
+        Text(
+          context.l10n.builtWithFlutter,
           style: TextStyle(fontStyle: FontStyle.italic),
         ),
       ],
@@ -1963,16 +1968,16 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Sort Channels',
+                  context.l10n.sortChannels,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-              _buildSortOption(context, provider, 'Smart', SortField.smart, true),
-              _buildSortOption(context, provider, 'Name (A→Z)', SortField.name, true),
-              _buildSortOption(context, provider, 'Name (Z→A)', SortField.name, false),
-              _buildSortOption(context, provider, 'Recently Added', SortField.recent, true),
+              _buildSortOption(context, provider, context.l10n.sortSmart, SortField.smart, true),
+              _buildSortOption(context, provider, context.l10n.sortNameAscending, SortField.name, true),
+              _buildSortOption(context, provider, context.l10n.sortNameDescending, SortField.name, false),
+              _buildSortOption(context, provider, context.l10n.recentlyAdded, SortField.recent, true),
               const SizedBox(height: 8),
             ],
           ),

@@ -1,0 +1,2477 @@
+{
+  "@@locale": "de",
+  "settings": "Einstellungen",
+  "@settings": {
+    "description": "Settings — home control or settings entry point."
+  },
+  "filters": "Filter",
+  "@filters": {
+    "description": "Filters — home control or settings entry point."
+  },
+  "contributeChannel": "Sender beitragen",
+  "@contributeChannel": {
+    "description": "Contribute Channel — home control or settings entry point."
+  },
+  "worldMap": "Weltkarte",
+  "@worldMap": {
+    "description": "World Map — home control or settings entry point."
+  },
+  "stopScan": "Suche stoppen",
+  "@stopScan": {
+    "description": "Stop Scan — home control or settings entry point."
+  },
+  "scanChannels": "Sender suchen",
+  "@scanChannels": {
+    "description": "Scan Channels — home control or settings entry point."
+  },
+  "sortChannels": "Sender sortieren",
+  "@sortChannels": {
+    "description": "Sort Channels — home control or settings entry point."
+  },
+  "sortSmart": "Intelligent",
+  "@sortSmart": {
+    "description": "Smart — home control or settings entry point."
+  },
+  "sortAscending": "A-Z",
+  "@sortAscending": {
+    "description": "A-Z — home control or settings entry point."
+  },
+  "sortDescending": "Z-A",
+  "@sortDescending": {
+    "description": "Z-A — home control or settings entry point."
+  },
+  "recentlyAdded": "Kürzlich hinzugefügt",
+  "@recentlyAdded": {
+    "description": "Recently Added — home control or settings entry point."
+  },
+  "radioPlayer": "Radioplayer",
+  "@radioPlayer": {
+    "description": "Radio Player — home control or settings entry point."
+  },
+  "sendFeedback": "Feedback senden",
+  "@sendFeedback": {
+    "description": "Send Feedback — home control or settings entry point."
+  },
+  "rateApp": "App bewerten",
+  "@rateApp": {
+    "description": "Rate App — home control or settings entry point."
+  },
+  "helpSupport": "Hilfe & Support",
+  "@helpSupport": {
+    "description": "Help & Support — home control or settings entry point."
+  },
+  "diagnostics": "Diagnose",
+  "@diagnostics": {
+    "description": "Diagnostics — home control or settings entry point."
+  },
+  "communityStats": "Community-Statistiken",
+  "@communityStats": {
+    "description": "Community Stats — home control or settings entry point."
+  },
+  "about": "Über die App",
+  "@about": {
+    "description": "About — home control or settings entry point."
+  },
+  "searchChannelsHint": "Sender suchen…",
+  "@searchChannelsHint": {
+    "description": "Search channels… — home control or settings entry point."
+  },
+  "retry": "ERNEUT VERSUCHEN",
+  "@retry": {
+    "description": "RETRY — home control or settings entry point."
+  },
+  "dismiss": "SCHLIESSEN",
+  "@dismiss": {
+    "description": "DISMISS — home control or settings entry point."
+  },
+  "refreshChannels": "Sender aktualisieren",
+  "@refreshChannels": {
+    "description": "Refresh Channels — home control or settings entry point."
+  },
+  "noChannels": "Keine Sender",
+  "@noChannels": {
+    "description": "No channels — home control or settings entry point."
+  },
+  "noChannelsFound": "Keine Sender gefunden",
+  "@noChannelsFound": {
+    "description": "No channels found — home control or settings entry point."
+  },
+  "selectChannel": "Sender auswählen",
+  "@selectChannel": {
+    "description": "Select a channel — home control or settings entry point."
+  },
+  "clearAll": "Alles löschen",
+  "@clearAll": {
+    "description": "Clear All — home control or settings entry point."
+  },
+  "clearFilters": "Filter zurücksetzen",
+  "@clearFilters": {
+    "description": "Clear Filters — home control or settings entry point."
+  },
+  "showAllChannels": "Alle Sender anzeigen",
+  "@showAllChannels": {
+    "description": "Show all channels — home control or settings entry point."
+  },
+  "recentlyPlayed": "Zuletzt wiedergegeben",
+  "@recentlyPlayed": {
+    "description": "Recently Played — home control or settings entry point."
+  },
+  "channelCount": "{count, plural, one{1 Sender} other{{count} Sender}}",
+  "@channelCount": {
+    "description": "Total number of channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "workingCount": "{count} verfügbar",
+  "@workingCount": {
+    "description": "Number of working channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "streamSettings": "Stream-Einstellungen",
+  "@streamSettings": {
+    "description": "Stream Settings — home control or settings entry point."
+  },
+  "displaySettings": "Anzeige",
+  "@displaySettings": {
+    "description": "Display — home control or settings entry point."
+  },
+  "repositories": "Quellen",
+  "@repositories": {
+    "description": "Repositories — home control or settings entry point."
+  },
+  "manageRepositories": "M3U-Quellen verwalten",
+  "@manageRepositories": {
+    "description": "Manage M3U Repositories — home control or settings entry point."
+  },
+  "manageRepositoriesDescription": "Senderquellen hinzufügen, entfernen oder zurücksetzen",
+  "@manageRepositoriesDescription": {
+    "description": "Add, remove, or reset channel sources — home control or settings entry point."
+  },
+  "privacy": "Datenschutz",
+  "@privacy": {
+    "description": "Privacy — home control or settings entry point."
+  },
+  "privacyPolicy": "Datenschutzerklärung",
+  "@privacyPolicy": {
+    "description": "Privacy Policy — home control or settings entry point."
+  },
+  "parentalControls": "Kindersicherung",
+  "@parentalControls": {
+    "description": "Parental Controls — home control or settings entry point."
+  },
+  "parentalControlsDescription": "PIN, gesperrte Kategorien und Alterseinstellungen verwalten",
+  "@parentalControlsDescription": {
+    "description": "Manage PIN, blocked categories, and age settings — home control or settings entry point."
+  },
+  "version": "Version",
+  "@version": {
+    "description": "Version — home control or settings entry point."
+  },
+  "getUpdates": "Updates erhalten",
+  "@getUpdates": {
+    "description": "Get updates — home control or settings entry point."
+  },
+  "getUpdatesDescription": "Über den App-Store, Obtainium oder GitHub Releases aktualisieren.",
+  "@getUpdatesDescription": {
+    "description": "Use your app store, Obtainium, or GitHub Releases. — home control or settings entry point."
+  },
+  "openSourceLicenses": "Open-Source-Lizenzen",
+  "@openSourceLicenses": {
+    "description": "Open Source Licenses — home control or settings entry point."
+  },
+  "sourceCodeDescription": "Quellcode ansehen und Probleme melden",
+  "@sourceCodeDescription": {
+    "description": "View source code & report issues — home control or settings entry point."
+  },
+  "loading": "Wird geladen …",
+  "@loading": {
+    "description": "loading: user-visible application text."
+  },
+  "checking": "Wird geprüft …",
+  "@checking": {
+    "description": "checking: user-visible application text."
+  },
+  "unknown": "Unbekannt",
+  "@unknown": {
+    "description": "unknown: user-visible application text."
+  },
+  "deviceInfoError": "Geräteinformationen konnten nicht geladen werden",
+  "@deviceInfoError": {
+    "description": "deviceInfoError: user-visible application text."
+  },
+  "errorDetail": "Fehler: {value}",
+  "@errorDetail": {
+    "description": "errorDetail: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wifi": "WLAN",
+  "@wifi": {
+    "description": "wifi: user-visible application text."
+  },
+  "connected": "Verbunden",
+  "@connected": {
+    "description": "connected: user-visible application text."
+  },
+  "mobileData": "Mobile Daten",
+  "@mobileData": {
+    "description": "mobileData: user-visible application text."
+  },
+  "ethernet": "Ethernet",
+  "@ethernet": {
+    "description": "ethernet: user-visible application text."
+  },
+  "noConnection": "Keine Verbindung",
+  "@noConnection": {
+    "description": "noConnection: user-visible application text."
+  },
+  "disconnected": "Getrennt",
+  "@disconnected": {
+    "description": "disconnected: user-visible application text."
+  },
+  "enterUrl": "Bitte eine URL eingeben",
+  "@enterUrl": {
+    "description": "enterUrl: user-visible application text."
+  },
+  "testingUrl": "URL wird getestet …",
+  "@testingUrl": {
+    "description": "testingUrl: user-visible application text."
+  },
+  "diagnosticReport": "TV Viewer Diagnosebericht",
+  "@diagnosticReport": {
+    "description": "diagnosticReport: user-visible application text."
+  },
+  "exportReport": "Bericht exportieren",
+  "@exportReport": {
+    "description": "exportReport: user-visible application text."
+  },
+  "deviceInformation": "Geräteinformationen",
+  "@deviceInformation": {
+    "description": "deviceInformation: user-visible application text."
+  },
+  "deviceModel": "Modell",
+  "@deviceModel": {
+    "description": "deviceModel: user-visible application text."
+  },
+  "osVersion": "Betriebssystemversion",
+  "@osVersion": {
+    "description": "osVersion: user-visible application text."
+  },
+  "screenSize": "Bildschirmgröße",
+  "@screenSize": {
+    "description": "screenSize: user-visible application text."
+  },
+  "appVersion": "App-Version",
+  "@appVersion": {
+    "description": "appVersion: user-visible application text."
+  },
+  "networkStatus": "Netzwerkstatus",
+  "@networkStatus": {
+    "description": "networkStatus: user-visible application text."
+  },
+  "connectionType": "Verbindungstyp",
+  "@connectionType": {
+    "description": "connectionType: user-visible application text."
+  },
+  "status": "Status",
+  "@status": {
+    "description": "status: user-visible application text."
+  },
+  "refreshNetworkStatus": "Netzwerkstatus aktualisieren",
+  "@refreshNetworkStatus": {
+    "description": "refreshNetworkStatus: user-visible application text."
+  },
+  "streamUrlTester": "Stream-URL testen",
+  "@streamUrlTester": {
+    "description": "streamUrlTester: user-visible application text."
+  },
+  "streamUrl": "Stream-URL",
+  "@streamUrl": {
+    "description": "streamUrl: user-visible application text."
+  },
+  "streamUrlHint": "Stream-URL zum Testen eingeben",
+  "@streamUrlHint": {
+    "description": "streamUrlHint: user-visible application text."
+  },
+  "testing": "Wird getestet …",
+  "@testing": {
+    "description": "testing: user-visible application text."
+  },
+  "testStream": "Stream testen",
+  "@testStream": {
+    "description": "testStream: user-visible application text."
+  },
+  "exportFullReport": "Vollständigen Diagnosebericht exportieren",
+  "@exportFullReport": {
+    "description": "exportFullReport: user-visible application text."
+  },
+  "supportRequest": "Supportanfrage (v{version})",
+  "@supportRequest": {
+    "description": "supportRequest: user-visible application text.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "githubOpenFailed": "GitHub Issues konnte nicht geöffnet werden",
+  "@githubOpenFailed": {
+    "description": "githubOpenFailed: user-visible application text."
+  },
+  "somethingWentWrong": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+  "@somethingWentWrong": {
+    "description": "somethingWentWrong: user-visible application text."
+  },
+  "appLogsShareSubject": "TV Viewer App-Protokolle",
+  "@appLogsShareSubject": {
+    "description": "appLogsShareSubject: user-visible application text."
+  },
+  "appLogsShareText": "Exportierte Protokolle der TV Viewer App",
+  "@appLogsShareText": {
+    "description": "appLogsShareText: user-visible application text."
+  },
+  "logsExported": "Protokolle erfolgreich exportiert",
+  "@logsExported": {
+    "description": "logsExported: user-visible application text."
+  },
+  "noLogsToExport": "Keine Protokolle zum Exportieren vorhanden",
+  "@noLogsToExport": {
+    "description": "noLogsToExport: user-visible application text."
+  },
+  "logsExportFailed": "Protokollexport fehlgeschlagen: {value}",
+  "@logsExportFailed": {
+    "description": "logsExportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "resetOnboarding": "Einführung zurücksetzen",
+  "@resetOnboarding": {
+    "description": "resetOnboarding: user-visible application text."
+  },
+  "resetOnboardingConfirm": "Die Einführungshinweise auf der Startseite werden erneut angezeigt. Fortfahren?",
+  "@resetOnboardingConfirm": {
+    "description": "resetOnboardingConfirm: user-visible application text."
+  },
+  "cancel": "Abbrechen",
+  "@cancel": {
+    "description": "cancel: user-visible application text."
+  },
+  "reset": "Zurücksetzen",
+  "@reset": {
+    "description": "reset: user-visible application text."
+  },
+  "onboardingReset": "Einführung zurückgesetzt. App neu starten, um die Hinweise zu sehen.",
+  "@onboardingReset": {
+    "description": "onboardingReset: user-visible application text."
+  },
+  "faq": "Häufig gestellte Fragen",
+  "@faq": {
+    "description": "faq: user-visible application text."
+  },
+  "troubleshooting": "Fehlerbehebung",
+  "@troubleshooting": {
+    "description": "troubleshooting: user-visible application text."
+  },
+  "noInternetConnection": "Keine Internetverbindung",
+  "@noInternetConnection": {
+    "description": "noInternetConnection: user-visible application text."
+  },
+  "videoWontPlay": "Video lässt sich nicht abspielen",
+  "@videoWontPlay": {
+    "description": "videoWontPlay: user-visible application text."
+  },
+  "poorVideoQuality": "Schlechte Videoqualität",
+  "@poorVideoQuality": {
+    "description": "poorVideoQuality: user-visible application text."
+  },
+  "scanTakingTooLong": "Scan dauert zu lange",
+  "@scanTakingTooLong": {
+    "description": "scanTakingTooLong: user-visible application text."
+  },
+  "appCrashes": "App stürzt ab oder friert ein",
+  "@appCrashes": {
+    "description": "appCrashes: user-visible application text."
+  },
+  "supportInformation": "Support und Informationen",
+  "@supportInformation": {
+    "description": "supportInformation: user-visible application text."
+  },
+  "feedbackDescription": "Teile deine Gedanken und Vorschläge",
+  "@feedbackDescription": {
+    "description": "feedbackDescription: user-visible application text."
+  },
+  "ratePlayStore": "Bewerte uns im Play Store",
+  "@ratePlayStore": {
+    "description": "ratePlayStore: user-visible application text."
+  },
+  "contactSupport": "Support kontaktieren",
+  "@contactSupport": {
+    "description": "contactSupport: user-visible application text."
+  },
+  "emailSupport": "Schreib uns eine E-Mail",
+  "@emailSupport": {
+    "description": "emailSupport: user-visible application text."
+  },
+  "exportLogs": "Protokolle exportieren",
+  "@exportLogs": {
+    "description": "exportLogs: user-visible application text."
+  },
+  "shareLogsSupport": "Protokolle mit dem Support teilen",
+  "@shareLogsSupport": {
+    "description": "shareLogsSupport: user-visible application text."
+  },
+  "showWelcomeTooltips": "Willkommenshinweise erneut anzeigen",
+  "@showWelcomeTooltips": {
+    "description": "showWelcomeTooltips: user-visible application text."
+  },
+  "supportDeveloper": "Entwickler unterstützen",
+  "@supportDeveloper": {
+    "description": "supportDeveloper: user-visible application text."
+  },
+  "buyDeveloperBeer": "Gefällt dir TV Viewer?\nSpendiere dem Entwickler ein Bier!",
+  "@buyDeveloperBeer": {
+    "description": "buyDeveloperBeer: user-visible application text."
+  },
+  "linkOpenFailed": "Link konnte nicht geöffnet werden",
+  "@linkOpenFailed": {
+    "description": "linkOpenFailed: user-visible application text."
+  },
+  "buyBeer": "Spendiere mir ein Bier 🍺",
+  "@buyBeer": {
+    "description": "buyBeer: user-visible application text."
+  },
+  "missingCountryChannels": "Fehlen Sender aus deinem Land?",
+  "@missingCountryChannels": {
+    "description": "missingCountryChannels: user-visible application text."
+  },
+  "requestChannels": "Sender anfragen",
+  "@requestChannels": {
+    "description": "requestChannels: user-visible application text."
+  },
+  "requestChannelsDescription": "Unser Bot findet sie und fügt sie automatisch hinzu!",
+  "@requestChannelsDescription": {
+    "description": "requestChannelsDescription: user-visible application text."
+  },
+  "legal": "Rechtliche Hinweise",
+  "@legal": {
+    "description": "legal: user-visible application text."
+  },
+  "scanTooltip": "Tippe hier, um funktionierende Sender zu prüfen",
+  "@scanTooltip": {
+    "description": "scanTooltip: user-visible application text."
+  },
+  "filterTooltip": "Nach Kategorie, Land oder Typ filtern",
+  "@filterTooltip": {
+    "description": "filterTooltip: user-visible application text."
+  },
+  "popularNow": "Jetzt beliebt",
+  "@popularNow": {
+    "description": "popularNow: user-visible application text."
+  },
+  "categorySports": "Sport",
+  "@categorySports": {
+    "description": "categorySports: user-visible application text."
+  },
+  "categoryMovies": "Filme",
+  "@categoryMovies": {
+    "description": "categoryMovies: user-visible application text."
+  },
+  "categoryNews": "Nachrichten",
+  "@categoryNews": {
+    "description": "categoryNews: user-visible application text."
+  },
+  "availabilityWarning": "(einige Sender sind möglicherweise nicht verfügbar)",
+  "@availabilityWarning": {
+    "description": "availabilityWarning: user-visible application text."
+  },
+  "workingFirst": "Verfügbare zuerst",
+  "@workingFirst": {
+    "description": "workingFirst: user-visible application text."
+  },
+  "loadingChannels": "Sender werden geladen …",
+  "@loadingChannels": {
+    "description": "loadingChannels: user-visible application text."
+  },
+  "pleaseWait": "Bitte warten",
+  "@pleaseWait": {
+    "description": "pleaseWait: user-visible application text."
+  },
+  "adjustFiltersHint": "Filter anpassen oder aktualisieren, um Sender zu laden",
+  "@adjustFiltersHint": {
+    "description": "adjustFiltersHint: user-visible application text."
+  },
+  "mediaType": "Typ",
+  "@mediaType": {
+    "description": "mediaType: user-visible application text."
+  },
+  "category": "Kategorie",
+  "@category": {
+    "description": "category: user-visible application text."
+  },
+  "country": "Land",
+  "@country": {
+    "description": "country: user-visible application text."
+  },
+  "language": "Sprache",
+  "@language": {
+    "description": "language: user-visible application text."
+  },
+  "favoritesCount": "★ Favoriten ({count})",
+  "@favoritesCount": {
+    "description": "favoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "active": "Aktiv",
+  "@active": {
+    "description": "active: user-visible application text."
+  },
+  "recentlyPlayedCount": "Zuletzt gespielt ({count})",
+  "@recentlyPlayedCount": {
+    "description": "recentlyPlayedCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "selectChannelToPlay": "Sender zum Abspielen auswählen",
+  "@selectChannelToPlay": {
+    "description": "selectChannelToPlay: user-visible application text."
+  },
+  "tapChannelHint": "Tippe auf einen Sender in der Liste",
+  "@tapChannelHint": {
+    "description": "tapChannelHint: user-visible application text."
+  },
+  "contentBlocked": "Inhalt gesperrt",
+  "@contentBlocked": {
+    "description": "contentBlocked: user-visible application text."
+  },
+  "contentBlockedHint": "Dieser Sender ist durch die Kindersicherung gesperrt.\nPIN zum Anschauen eingeben.",
+  "@contentBlockedHint": {
+    "description": "contentBlockedHint: user-visible application text."
+  },
+  "appDescription": "Eine kostenlose IPTV-App, die öffentlich verfügbare TV-Streams aus offenen Repositories findet und prüft.",
+  "@appDescription": {
+    "description": "appDescription: user-visible application text."
+  },
+  "builtWithFlutter": "Mit Flutter für Android entwickelt.",
+  "@builtWithFlutter": {
+    "description": "builtWithFlutter: user-visible application text."
+  },
+  "sortNameAscending": "Name (A→Z)",
+  "@sortNameAscending": {
+    "description": "sortNameAscending: user-visible application text."
+  },
+  "sortNameDescending": "Name (Z→A)",
+  "@sortNameDescending": {
+    "description": "sortNameDescending: user-visible application text."
+  },
+  "logsLoadFailed": "Protokolle konnten nicht geladen werden: {value}",
+  "@logsLoadFailed": {
+    "description": "logsLoadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsShareSubject": "TV Viewer Protokolle",
+  "@logsShareSubject": {
+    "description": "logsShareSubject: user-visible application text."
+  },
+  "logsShareText": "Anwendungsprotokolle zur Fehlerbehebung",
+  "@logsShareText": {
+    "description": "logsShareText: user-visible application text."
+  },
+  "exportFailed": "Export fehlgeschlagen: {value}",
+  "@exportFailed": {
+    "description": "exportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsCopied": "Protokolle in die Zwischenablage kopiert",
+  "@logsCopied": {
+    "description": "logsCopied: user-visible application text."
+  },
+  "clearLogs": "Protokolle löschen",
+  "@clearLogs": {
+    "description": "clearLogs: user-visible application text."
+  },
+  "clearLogsConfirm": "Möchtest du wirklich alle Protokolldateien löschen?",
+  "@clearLogsConfirm": {
+    "description": "clearLogsConfirm: user-visible application text."
+  },
+  "clear": "Löschen",
+  "@clear": {
+    "description": "clear: user-visible application text."
+  },
+  "logsCleared": "Alle Protokolle gelöscht",
+  "@logsCleared": {
+    "description": "logsCleared: user-visible application text."
+  },
+  "logLevelChanged": "Protokollstufe geändert zu: {level}",
+  "@logLevelChanged": {
+    "description": "logLevelChanged: user-visible application text.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "applicationLogs": "Anwendungsprotokolle",
+  "@applicationLogs": {
+    "description": "applicationLogs: user-visible application text."
+  },
+  "refresh": "Aktualisieren",
+  "@refresh": {
+    "description": "refresh: user-visible application text."
+  },
+  "copyToClipboard": "In die Zwischenablage kopieren",
+  "@copyToClipboard": {
+    "description": "copyToClipboard: user-visible application text."
+  },
+  "clearAllLogs": "Alle Protokolle löschen",
+  "@clearAllLogs": {
+    "description": "clearAllLogs: user-visible application text."
+  },
+  "files": "Dateien",
+  "@files": {
+    "description": "files: user-visible application text."
+  },
+  "size": "Größe",
+  "@size": {
+    "description": "size: user-visible application text."
+  },
+  "lines": "Zeilen",
+  "@lines": {
+    "description": "lines: user-visible application text."
+  },
+  "logLevel": "Protokollstufe: ",
+  "@logLevel": {
+    "description": "logLevel: user-visible application text."
+  },
+  "logDebug": "Debug",
+  "@logDebug": {
+    "description": "logDebug: user-visible application text."
+  },
+  "logInfo": "Info",
+  "@logInfo": {
+    "description": "logInfo: user-visible application text."
+  },
+  "logWarning": "Warnung",
+  "@logWarning": {
+    "description": "logWarning: user-visible application text."
+  },
+  "logError": "Fehler",
+  "@logError": {
+    "description": "logError: user-visible application text."
+  },
+  "noLogs": "Keine Protokolle vorhanden",
+  "@noLogs": {
+    "description": "noLogs: user-visible application text."
+  },
+  "export": "Exportieren",
+  "@export": {
+    "description": "export: user-visible application text."
+  },
+  "copy": "Kopieren",
+  "@copy": {
+    "description": "copy: user-visible application text."
+  },
+  "mapUnavailable": "Karte nicht verfügbar – Netzwerkverbindung prüfen",
+  "@mapUnavailable": {
+    "description": "mapUnavailable: user-visible application text."
+  },
+  "browseWithoutMap": "Du kannst Sender auch ohne Karte durchsuchen.",
+  "@browseWithoutMap": {
+    "description": "browseWithoutMap: user-visible application text."
+  },
+  "mapTitle": "🗺️ Weltkarte",
+  "@mapTitle": {
+    "description": "mapTitle: user-visible application text."
+  },
+  "favorites": "Favoriten",
+  "@favorites": {
+    "description": "favorites: user-visible application text."
+  },
+  "working": "Verfügbar",
+  "@working": {
+    "description": "working: user-visible application text."
+  },
+  "total": "gesamt",
+  "@total": {
+    "description": "total: user-visible application text."
+  },
+  "liveCountLabel": "live",
+  "@liveCountLabel": {
+    "description": "liveCountLabel: user-visible application text."
+  },
+  "workingStatus": "Verfügbar ✅",
+  "@workingStatus": {
+    "description": "workingStatus: user-visible application text."
+  },
+  "offlineStatus": "Offline ❌",
+  "@offlineStatus": {
+    "description": "offlineStatus: user-visible application text."
+  },
+  "resolution": "Auflösung",
+  "@resolution": {
+    "description": "resolution: user-visible application text."
+  },
+  "unfavorite": "Aus Favoriten entfernen",
+  "@unfavorite": {
+    "description": "unfavorite: user-visible application text."
+  },
+  "favorite": "Zu Favoriten hinzufügen",
+  "@favorite": {
+    "description": "favorite: user-visible application text."
+  },
+  "play": "Abspielen",
+  "@play": {
+    "description": "play: user-visible application text."
+  },
+  "countries": "Länder",
+  "@countries": {
+    "description": "countries: user-visible application text."
+  },
+  "channels": "Sender",
+  "@channels": {
+    "description": "channels: user-visible application text."
+  },
+  "parentalActive": "Kindersicherung aktiv",
+  "@parentalActive": {
+    "description": "parentalActive: user-visible application text."
+  },
+  "parentalOff": "Kindersicherung aus",
+  "@parentalOff": {
+    "description": "parentalOff: user-visible application text."
+  },
+  "parentalStatus": "{count, plural, one{{count} Kategorie gesperrt • Über 18: {ageConfirmed}} other{{count} Kategorien gesperrt • Über 18: {ageConfirmed}}}",
+  "@parentalStatus": {
+    "description": "parentalStatus: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "ageConfirmed": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "setupPinRestrict": "Richte eine PIN ein, um Inhalte zu sperren",
+  "@setupPinRestrict": {
+    "description": "setupPinRestrict: user-visible application text."
+  },
+  "enableParentalControls": "Kindersicherung aktivieren",
+  "@enableParentalControls": {
+    "description": "enableParentalControls: user-visible application text."
+  },
+  "requirePinBlocked": "PIN für gesperrte Inhalte erforderlich",
+  "@requirePinBlocked": {
+    "description": "requirePinBlocked: user-visible application text."
+  },
+  "setupPinFirst": "Zuerst eine PIN einrichten",
+  "@setupPinFirst": {
+    "description": "setupPinFirst: user-visible application text."
+  },
+  "verifyPin": "PIN bestätigen",
+  "@verifyPin": {
+    "description": "verifyPin: user-visible application text."
+  },
+  "disableParentalPin": "PIN eingeben, um die Kindersicherung zu deaktivieren",
+  "@disableParentalPin": {
+    "description": "disableParentalPin: user-visible application text."
+  },
+  "changePin": "PIN ändern",
+  "@changePin": {
+    "description": "changePin: user-visible application text."
+  },
+  "setupPin": "PIN einrichten",
+  "@setupPin": {
+    "description": "setupPin: user-visible application text."
+  },
+  "changePinDescription": "4-stellige PIN der Kindersicherung ändern",
+  "@changePinDescription": {
+    "description": "changePinDescription: user-visible application text."
+  },
+  "createPinProtect": "4-stellige PIN zum Schutz der Einstellungen erstellen",
+  "@createPinProtect": {
+    "description": "createPinProtect: user-visible application text."
+  },
+  "blockedCategories": "Gesperrte Kategorien",
+  "@blockedCategories": {
+    "description": "blockedCategories: user-visible application text."
+  },
+  "blockedCategoriesDescription": "Sender dieser Kategorien werden ausgeblendet",
+  "@blockedCategoriesDescription": {
+    "description": "blockedCategoriesDescription: user-visible application text."
+  },
+  "ageVerification": "Altersbestätigung",
+  "@ageVerification": {
+    "description": "ageVerification: user-visible application text."
+  },
+  "confirmAgeSettings": "Bestätige dein Alter für die Einstellungen zu Erwachseneninhalten",
+  "@confirmAgeSettings": {
+    "description": "confirmAgeSettings: user-visible application text."
+  },
+  "confirmAdult": "Ich bestätige, dass ich mindestens 18 Jahre alt bin",
+  "@confirmAdult": {
+    "description": "confirmAdult: user-visible application text."
+  },
+  "adultSettingsEnabled": "Dies ermöglicht den Zugriff auf Einstellungen zu Erwachseneninhalten",
+  "@adultSettingsEnabled": {
+    "description": "adultSettingsEnabled: user-visible application text."
+  },
+  "resetParentalControls": "Kindersicherung zurücksetzen",
+  "@resetParentalControls": {
+    "description": "resetParentalControls: user-visible application text."
+  },
+  "createPin": "PIN erstellen",
+  "@createPin": {
+    "description": "createPin: user-visible application text."
+  },
+  "createPinHint": "4-stellige PIN für die Kindersicherung eingeben",
+  "@createPinHint": {
+    "description": "createPinHint: user-visible application text."
+  },
+  "confirmPin": "PIN bestätigen",
+  "@confirmPin": {
+    "description": "confirmPin: user-visible application text."
+  },
+  "confirmPinHint": "PIN zur Bestätigung erneut eingeben",
+  "@confirmPinHint": {
+    "description": "confirmPinHint: user-visible application text."
+  },
+  "pinSetupSuccess": "PIN der Kindersicherung eingerichtet",
+  "@pinSetupSuccess": {
+    "description": "pinSetupSuccess: user-visible application text."
+  },
+  "currentPin": "Aktuelle PIN",
+  "@currentPin": {
+    "description": "currentPin: user-visible application text."
+  },
+  "currentPinHint": "Aktuelle PIN eingeben",
+  "@currentPinHint": {
+    "description": "currentPinHint: user-visible application text."
+  },
+  "newPin": "Neue PIN",
+  "@newPin": {
+    "description": "newPin: user-visible application text."
+  },
+  "newPinHint": "Neue 4-stellige PIN eingeben",
+  "@newPinHint": {
+    "description": "newPinHint: user-visible application text."
+  },
+  "confirmNewPin": "Neue PIN bestätigen",
+  "@confirmNewPin": {
+    "description": "confirmNewPin: user-visible application text."
+  },
+  "confirmNewPinHint": "Neue PIN zur Bestätigung erneut eingeben",
+  "@confirmNewPinHint": {
+    "description": "confirmNewPinHint: user-visible application text."
+  },
+  "pinChanged": "PIN erfolgreich geändert",
+  "@pinChanged": {
+    "description": "pinChanged: user-visible application text."
+  },
+  "resetParentalTitle": "Kindersicherung zurücksetzen?",
+  "@resetParentalTitle": {
+    "description": "resetParentalTitle: user-visible application text."
+  },
+  "resetParentalConfirm": "Deine PIN und alle Sperreinstellungen werden entfernt. Du musst die Kindersicherung erneut einrichten.",
+  "@resetParentalConfirm": {
+    "description": "resetParentalConfirm: user-visible application text."
+  },
+  "resetPinHint": "PIN eingeben, um das Zurücksetzen zu bestätigen",
+  "@resetPinHint": {
+    "description": "resetPinHint: user-visible application text."
+  },
+  "parentalReset": "Kindersicherung wurde zurückgesetzt",
+  "@parentalReset": {
+    "description": "parentalReset: user-visible application text."
+  },
+  "tryingAlternativeSource": "Alternative Quelle wird versucht …",
+  "@tryingAlternativeSource": {
+    "description": "tryingAlternativeSource: user-visible application text."
+  },
+  "invalidStreamUrl": "Ungültige oder nicht unterstützte Stream-URL",
+  "@invalidStreamUrl": {
+    "description": "invalidStreamUrl: user-visible application text."
+  },
+  "noExternalPlayer": "Kein Videoplayer gefunden. URL kopiert. Bitte VLC installieren.",
+  "@noExternalPlayer": {
+    "description": "noExternalPlayer: user-visible application text."
+  },
+  "castChannel": "„{channelName}“ übertragen",
+  "@castChannel": {
+    "description": "castChannel: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "vlcNotFound": "VLC nicht gefunden. Zum Übertragen VLC installieren.",
+  "@vlcNotFound": {
+    "description": "vlcNotFound: user-visible application text."
+  },
+  "castViaVlc": "Mit VLC übertragen",
+  "@castViaVlc": {
+    "description": "castViaVlc: user-visible application text."
+  },
+  "vlcCastInstructions": "Öffnet den Stream in VLC → ≡ Menü → Renderer → Chromecast auswählen",
+  "@vlcCastInstructions": {
+    "description": "vlcCastInstructions: user-visible application text."
+  },
+  "urlCopiedCast": "Stream-URL kopiert – in deine Cast-App einfügen",
+  "@urlCopiedCast": {
+    "description": "urlCopiedCast: user-visible application text."
+  },
+  "openOtherPlayer": "In anderem Player öffnen",
+  "@openOtherPlayer": {
+    "description": "openOtherPlayer: user-visible application text."
+  },
+  "streamUrlCopied": "Stream-URL in die Zwischenablage kopiert",
+  "@streamUrlCopied": {
+    "description": "streamUrlCopied: user-visible application text."
+  },
+  "copyStreamUrl": "Stream-URL kopieren",
+  "@copyStreamUrl": {
+    "description": "copyStreamUrl: user-visible application text."
+  },
+  "pipUnsupported": "Bild-in-Bild wird nicht unterstützt (Android 8.0+ erforderlich)",
+  "@pipUnsupported": {
+    "description": "pipUnsupported: user-visible application text."
+  },
+  "pipFailed": "Bild-in-Bild-Modus konnte nicht gestartet werden",
+  "@pipFailed": {
+    "description": "pipFailed: user-visible application text."
+  },
+  "exitFullscreen": "Vollbild beenden",
+  "@exitFullscreen": {
+    "description": "exitFullscreen: user-visible application text."
+  },
+  "fullscreen": "Vollbild",
+  "@fullscreen": {
+    "description": "fullscreen: user-visible application text."
+  },
+  "more": "Mehr",
+  "@more": {
+    "description": "more: user-visible application text."
+  },
+  "pictureInPicture": "Bild-in-Bild",
+  "@pictureInPicture": {
+    "description": "pictureInPicture: user-visible application text."
+  },
+  "cast": "Übertragen",
+  "@cast": {
+    "description": "cast: user-visible application text."
+  },
+  "reported": "Gemeldet",
+  "@reported": {
+    "description": "reported: user-visible application text."
+  },
+  "reportBroken": "Defekten Sender melden",
+  "@reportBroken": {
+    "description": "reportBroken: user-visible application text."
+  },
+  "openExternalApp": "In externer App öffnen",
+  "@openExternalApp": {
+    "description": "openExternalApp: user-visible application text."
+  },
+  "previousChannel": "Vorheriger Sender",
+  "@previousChannel": {
+    "description": "previousChannel: user-visible application text."
+  },
+  "pause": "Pause",
+  "@pause": {
+    "description": "pause: user-visible application text."
+  },
+  "nextChannel": "Nächster Sender",
+  "@nextChannel": {
+    "description": "nextChannel: user-visible application text."
+  },
+  "sourceLabel": "Quelle:",
+  "@sourceLabel": {
+    "description": "sourceLabel: user-visible application text."
+  },
+  "playerGestureHint": "Tippen zum Ausblenden • Doppeltippen zum Abspielen/Pausieren",
+  "@playerGestureHint": {
+    "description": "playerGestureHint: user-visible application text."
+  },
+  "loadingStream": "Stream wird geladen …",
+  "@loadingStream": {
+    "description": "loadingStream: user-visible application text."
+  },
+  "whatToDo": "Was du tun kannst:",
+  "@whatToDo": {
+    "description": "whatToDo: user-visible application text."
+  },
+  "errorCodeLabel": "Fehlercode: {code}",
+  "@errorCodeLabel": {
+    "description": "errorCodeLabel: user-visible application text.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "tryDifferentSource": "Andere Quelle versuchen:",
+  "@tryDifferentSource": {
+    "description": "tryDifferentSource: user-visible application text."
+  },
+  "sourceNumber": "Quelle {index}",
+  "@sourceNumber": {
+    "description": "sourceNumber: user-visible application text.",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "externalPlayer": "Externer Player",
+  "@externalPlayer": {
+    "description": "externalPlayer: user-visible application text."
+  },
+  "playerNotInitialized": "Player nicht initialisiert",
+  "@playerNotInitialized": {
+    "description": "playerNotInitialized: user-visible application text."
+  },
+  "noStreamUrl": "Keine Stream-URL",
+  "@noStreamUrl": {
+    "description": "noStreamUrl: user-visible application text."
+  },
+  "playbackError": "Wiedergabefehler",
+  "@playbackError": {
+    "description": "playbackError: user-visible application text."
+  },
+  "stationPlayFailed": "Sender konnte nicht abgespielt werden",
+  "@stationPlayFailed": {
+    "description": "stationPlayFailed: user-visible application text."
+  },
+  "radioTitle": "📻 Radio",
+  "@radioTitle": {
+    "description": "radioTitle: user-visible application text."
+  },
+  "showAllStations": "Alle Sender anzeigen",
+  "@showAllStations": {
+    "description": "showAllStations: user-visible application text."
+  },
+  "showFavoritesCount": "Favoriten anzeigen ({count})",
+  "@showFavoritesCount": {
+    "description": "showFavoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filterGenre": "Nach Genre filtern",
+  "@filterGenre": {
+    "description": "filterGenre: user-visible application text."
+  },
+  "searchStationsHint": "Radiosender suchen …",
+  "@searchStationsHint": {
+    "description": "searchStationsHint: user-visible application text."
+  },
+  "noFavoriteStations": "Noch keine Lieblingssender.\nTippe auf ♥ bei einem Sender.",
+  "@noFavoriteStations": {
+    "description": "noFavoriteStations: user-visible application text."
+  },
+  "noStations": "Keine Radiosender gefunden.\nScanne die Sender, um welche zu entdecken.",
+  "@noStations": {
+    "description": "noStations: user-visible application text."
+  },
+  "noStationsMatch": "Keine Sender passen zum Filter.",
+  "@noStationsMatch": {
+    "description": "noStationsMatch: user-visible application text."
+  },
+  "removeFavorite": "Aus Favoriten entfernen",
+  "@removeFavorite": {
+    "description": "removeFavorite: user-visible application text."
+  },
+  "addFavorite": "Zu Favoriten hinzufügen",
+  "@addFavorite": {
+    "description": "addFavorite: user-visible application text."
+  },
+  "repositoriesReset": "Repositories auf Standard zurückgesetzt",
+  "@repositoriesReset": {
+    "description": "repositoriesReset: user-visible application text."
+  },
+  "addRepository": "Repository hinzufügen",
+  "@addRepository": {
+    "description": "addRepository: user-visible application text."
+  },
+  "repositoryUrl": "Repository-URL",
+  "@repositoryUrl": {
+    "description": "repositoryUrl: user-visible application text."
+  },
+  "add": "Hinzufügen",
+  "@add": {
+    "description": "add: user-visible application text."
+  },
+  "repositoryExists": "Repository bereits vorhanden",
+  "@repositoryExists": {
+    "description": "repositoryExists: user-visible application text."
+  },
+  "invalidUrlFormat": "Ungültiges URL-Format",
+  "@invalidUrlFormat": {
+    "description": "invalidUrlFormat: user-visible application text."
+  },
+  "urlSchemeRequired": "URL muss http oder https verwenden",
+  "@urlSchemeRequired": {
+    "description": "urlSchemeRequired: user-visible application text."
+  },
+  "urlHostRequired": "URL muss einen gültigen Host enthalten",
+  "@urlHostRequired": {
+    "description": "urlHostRequired: user-visible application text."
+  },
+  "repositoryRemoved": "Repository entfernt",
+  "@repositoryRemoved": {
+    "description": "repositoryRemoved: user-visible application text."
+  },
+  "undo": "Rückgängig",
+  "@undo": {
+    "description": "undo: user-visible application text."
+  },
+  "manageRepositoriesTitle": "Repositories verwalten",
+  "@manageRepositoriesTitle": {
+    "description": "manageRepositoriesTitle: user-visible application text."
+  },
+  "resetDefaults": "Auf Standard zurücksetzen",
+  "@resetDefaults": {
+    "description": "resetDefaults: user-visible application text."
+  },
+  "customRepositoriesCount": "{count, plural, one{Eigenes Repository ({count})} other{Eigene Repositories ({count})}}",
+  "@customRepositoriesCount": {
+    "description": "customRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "defaultRepositoriesCount": "{count, plural, one{Standard-Repository ({count})} other{Standard-Repositories ({count})}}",
+  "@defaultRepositoriesCount": {
+    "description": "defaultRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "noRepositories": "Keine Repositories",
+  "@noRepositories": {
+    "description": "noRepositories: user-visible application text."
+  },
+  "streamCheckTimeout": "Zeitlimit für Stream-Prüfung",
+  "@streamCheckTimeout": {
+    "description": "streamCheckTimeout: user-visible application text."
+  },
+  "secondsShort": "{seconds} s",
+  "@secondsShort": {
+    "description": "secondsShort: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "requestTimeout": "Zeitlimit für Anfragen",
+  "@requestTimeout": {
+    "description": "requestTimeout: user-visible application text."
+  },
+  "backgroundPlayback": "Hintergrundwiedergabe",
+  "@backgroundPlayback": {
+    "description": "backgroundPlayback: user-visible application text."
+  },
+  "backgroundPlaybackDescription": "Audio bei minimierter App fortsetzen (mit Benachrichtigung)",
+  "@backgroundPlaybackDescription": {
+    "description": "backgroundPlaybackDescription: user-visible application text."
+  },
+  "theme": "Design",
+  "@theme": {
+    "description": "theme: user-visible application text."
+  },
+  "defaultGroupBy": "Standardgruppierung",
+  "@defaultGroupBy": {
+    "description": "defaultGroupBy: user-visible application text."
+  },
+  "analyticsTelemetry": "Analyse und Telemetrie",
+  "@analyticsTelemetry": {
+    "description": "analyticsTelemetry: user-visible application text."
+  },
+  "analyticsDescription": "Standardmäßig aus. Teilt Nutzungsdaten, Sendernamen, URL-Hashes und Fehlerberichte. Hashes können bekannten Streams zugeordnet werden.",
+  "@analyticsDescription": {
+    "description": "analyticsDescription: user-visible application text."
+  },
+  "shareCommunityData": "Senderdaten mit der Community teilen",
+  "@shareCommunityData": {
+    "description": "shareCommunityData: user-visible application text."
+  },
+  "communityDataDescription": "Standardmäßig aus. Sendet URL-Hashes für Zustandsberichte und kann URLs neuer Playlist-Sender teilen. Hashes können bekannten Streams zugeordnet werden.",
+  "@communityDataDescription": {
+    "description": "communityDataDescription: user-visible application text."
+  },
+  "enterPin": "PIN eingeben",
+  "@enterPin": {
+    "description": "enterPin: user-visible application text."
+  },
+  "parentalSettingsPinHint": "PIN für den Zugriff auf die Kindersicherung eingeben",
+  "@parentalSettingsPinHint": {
+    "description": "parentalSettingsPinHint: user-visible application text."
+  },
+  "themeDark": "Dunkel",
+  "@themeDark": {
+    "description": "themeDark: user-visible application text."
+  },
+  "themeLight": "Hell",
+  "@themeLight": {
+    "description": "themeLight: user-visible application text."
+  },
+  "themeSystem": "Systemstandard",
+  "@themeSystem": {
+    "description": "themeSystem: user-visible application text."
+  },
+  "statisticsLoadFailed": "Statistiken konnten nicht geladen werden",
+  "@statisticsLoadFailed": {
+    "description": "statisticsLoadFailed: user-visible application text."
+  },
+  "statisticsWebFallback": "Community-Statistiken sind im Webclient verfügbar.\n\nBesuche tvviewer.app für die vollständige Statistik.",
+  "@statisticsWebFallback": {
+    "description": "statisticsWebFallback: user-visible application text."
+  },
+  "unknownChannel": "Unbekannter Sender",
+  "@unknownChannel": {
+    "description": "unknownChannel: user-visible application text."
+  },
+  "statisticsWebsiteFailed": "tvviewer.app konnte nicht geöffnet werden",
+  "@statisticsWebsiteFailed": {
+    "description": "statisticsWebsiteFailed: user-visible application text."
+  },
+  "statisticsTitle": "📊 Community-Statistik",
+  "@statisticsTitle": {
+    "description": "statisticsTitle: user-visible application text."
+  },
+  "platformsTitle": "📱 Plattformen",
+  "@platformsTitle": {
+    "description": "platformsTitle: user-visible application text."
+  },
+  "countriesTitle": "🌍 Länder",
+  "@countriesTitle": {
+    "description": "countriesTitle: user-visible application text."
+  },
+  "topChannelsTitle": "🔥 Beliebteste Sender",
+  "@topChannelsTitle": {
+    "description": "topChannelsTitle: user-visible application text."
+  },
+  "countryLastAccessTitle": "🕒 Letzter Zugriff nach Land",
+  "@countryLastAccessTitle": {
+    "description": "countryLastAccessTitle: user-visible application text."
+  },
+  "topChannelsCountryTitle": "🏁 Beliebteste Sender je Land",
+  "@topChannelsCountryTitle": {
+    "description": "topChannelsCountryTitle: user-visible application text."
+  },
+  "statisticsAccessHint": "Community-Statistiken benötigen anonymen Zugriff auf die materialisierten Ansichten. Nutze tvviewer.app, falls der Zugriff noch nicht freigegeben ist.",
+  "@statisticsAccessHint": {
+    "description": "statisticsAccessHint: user-visible application text."
+  },
+  "statisticsConnectionHint": "Statistiken benötigen eine aktive Internetverbindung.",
+  "@statisticsConnectionHint": {
+    "description": "statisticsConnectionHint: user-visible application text."
+  },
+  "openStatisticsWebsite": "tvviewer.app öffnen",
+  "@openStatisticsWebsite": {
+    "description": "openStatisticsWebsite: user-visible application text."
+  },
+  "statisticsPeriod": "Letzte 30 Tage • Anonyme aggregierte Daten",
+  "@statisticsPeriod": {
+    "description": "statisticsPeriod: user-visible application text."
+  },
+  "plays": "Wiedergaben",
+  "@plays": {
+    "description": "plays: user-visible application text."
+  },
+  "events": "Ereignisse",
+  "@events": {
+    "description": "events: user-visible application text."
+  },
+  "playsCount": "{count, plural, one{{count} Wiedergabe} other{{count} Wiedergaben}}",
+  "@playsCount": {
+    "description": "playsCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "statisticsPrivacy": "Alle Daten sind anonym und aggregiert.\nEs werden keine persönlichen Daten erhoben.",
+  "@statisticsPrivacy": {
+    "description": "statisticsPrivacy: user-visible application text."
+  },
+  "liveTv": "Live-TV",
+  "@liveTv": {
+    "description": "liveTv: user-visible application text."
+  },
+  "playbackNotificationName": "TV Viewer Wiedergabe",
+  "@playbackNotificationName": {
+    "description": "playbackNotificationName: user-visible application text."
+  },
+  "playbackNotificationDescription": "Wird bei TV-/Radiowiedergabe angezeigt",
+  "@playbackNotificationDescription": {
+    "description": "playbackNotificationDescription: user-visible application text."
+  },
+  "enjoyingApp": "Gefällt dir TV Viewer?",
+  "@enjoyingApp": {
+    "description": "enjoyingApp: user-visible application text."
+  },
+  "ratingPrompt": "Wir hoffen, dir gefällt die App! Möchtest du uns kurz im Play Store bewerten? Das hilft uns, die App zu verbessern und mehr Nutzer zu erreichen.",
+  "@ratingPrompt": {
+    "description": "ratingPrompt: user-visible application text."
+  },
+  "noThanks": "Nein danke",
+  "@noThanks": {
+    "description": "noThanks: user-visible application text."
+  },
+  "later": "Später",
+  "@later": {
+    "description": "later: user-visible application text."
+  },
+  "rateNow": "Jetzt bewerten",
+  "@rateNow": {
+    "description": "rateNow: user-visible application text."
+  },
+  "helpImproveApp": "Hilf uns, TV Viewer zu verbessern",
+  "@helpImproveApp": {
+    "description": "helpImproveApp: user-visible application text."
+  },
+  "rateExperience": "Wie bewertest du deine Erfahrung?",
+  "@rateExperience": {
+    "description": "rateExperience: user-visible application text."
+  },
+  "generalFeedback": "Allgemeines Feedback",
+  "@generalFeedback": {
+    "description": "generalFeedback: user-visible application text."
+  },
+  "bugReport": "Fehlerbericht",
+  "@bugReport": {
+    "description": "bugReport: user-visible application text."
+  },
+  "featureRequest": "Funktionswunsch",
+  "@featureRequest": {
+    "description": "featureRequest: user-visible application text."
+  },
+  "yourFeedback": "Dein Feedback",
+  "@yourFeedback": {
+    "description": "yourFeedback: user-visible application text."
+  },
+  "feedbackHint": "Sag uns deine Meinung …",
+  "@feedbackHint": {
+    "description": "feedbackHint: user-visible application text."
+  },
+  "send": "Senden",
+  "@send": {
+    "description": "send: user-visible application text."
+  },
+  "feedbackThanks": "Vielen Dank für dein Feedback!",
+  "@feedbackThanks": {
+    "description": "feedbackThanks: user-visible application text."
+  },
+  "githubFeedbackFailed": "GitHub Issues konnte nicht geöffnet werden. Besuche https://github.com/tv-viewer-app/tv_viewer/issues",
+  "@githubFeedbackFailed": {
+    "description": "githubFeedbackFailed: user-visible application text."
+  },
+  "reliability": "Zuverlässigkeit {percent}",
+  "@reliability": {
+    "description": "reliability: user-visible application text.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "noChannelDescription": "{channelName} – keine weiteren Informationen verfügbar.",
+  "@noChannelDescription": {
+    "description": "noChannelDescription: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wrongInfo": "Falsche Angaben 🏷️",
+  "@wrongInfo": {
+    "description": "wrongInfo: user-visible application text."
+  },
+  "brokenReportThanks": "Sender als defekt gemeldet. Danke! 🙏",
+  "@brokenReportThanks": {
+    "description": "brokenReportThanks: user-visible application text."
+  },
+  "reportWrongInfo": "Falsche Angaben melden",
+  "@reportWrongInfo": {
+    "description": "reportWrongInfo: user-visible application text."
+  },
+  "whatsWrong": "Was ist falsch?",
+  "@whatsWrong": {
+    "description": "whatsWrong: user-visible application text."
+  },
+  "currentValue": "Aktuell: {value}",
+  "@currentValue": {
+    "description": "currentValue: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "correctValueOptional": "Richtiger Wert (optional)",
+  "@correctValueOptional": {
+    "description": "correctValueOptional: user-visible application text."
+  },
+  "countryExample": "z. B. Vereinigte Staaten",
+  "@countryExample": {
+    "description": "countryExample: user-visible application text."
+  },
+  "categoryExample": "z. B. Sport",
+  "@categoryExample": {
+    "description": "categoryExample: user-visible application text."
+  },
+  "leaveBlankCorrection": "Leer lassen für „gehört nicht dazu“",
+  "@leaveBlankCorrection": {
+    "description": "leaveBlankCorrection: user-visible application text."
+  },
+  "submit": "Absenden",
+  "@submit": {
+    "description": "submit: user-visible application text."
+  },
+  "notApplicable": "Nicht zutreffend",
+  "@notApplicable": {
+    "description": "notApplicable: user-visible application text."
+  },
+  "doesNotBelong": "gehört nicht zu diesem Feld: {value}",
+  "@doesNotBelong": {
+    "description": "doesNotBelong: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueTitle": "[Sender] {channelName} – falsche Angabe: {field}",
+  "@channelIssueTitle": {
+    "description": "channelIssueTitle: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "openingGithubReport": "GitHub wird zum Melden geöffnet … 📝",
+  "@openingGithubReport": {
+    "description": "openingGithubReport: user-visible application text."
+  },
+  "browserReportFailed": "Browser konnte nicht geöffnet werden. Melde das Problem unter github.com/tv-viewer-app/tv_viewer",
+  "@browserReportFailed": {
+    "description": "browserReportFailed: user-visible application text."
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "ok: user-visible application text."
+  },
+  "programGuide": "Programmübersicht",
+  "@programGuide": {
+    "description": "programGuide: user-visible application text."
+  },
+  "now": "Jetzt",
+  "@now": {
+    "description": "now: user-visible application text."
+  },
+  "next": "Danach",
+  "@next": {
+    "description": "next: user-visible application text."
+  },
+  "noSchedule": "Keine Programmübersicht für diesen Sender verfügbar.",
+  "@noSchedule": {
+    "description": "noSchedule: user-visible application text."
+  },
+  "noData": "Keine Daten verfügbar",
+  "@noData": {
+    "description": "noData: user-visible application text."
+  },
+  "minutesLeftShort": "Noch {minutes} Min.",
+  "@minutesLeftShort": {
+    "description": "minutesLeftShort: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "welcome": "Willkommen bei TV Viewer",
+  "@welcome": {
+    "description": "welcome: user-visible application text."
+  },
+  "contentNotice": "Inhaltshinweis",
+  "@contentNotice": {
+    "description": "contentNotice: user-visible application text."
+  },
+  "contentNoticeDescription": "Diese App spielt öffentlich verfügbare IPTV-Sender ab. Einige Inhalte richten sich möglicherweise an Erwachsene.",
+  "@contentNoticeDescription": {
+    "description": "contentNoticeDescription: user-visible application text."
+  },
+  "requiredToUseApp": "Zur Nutzung dieser App erforderlich",
+  "@requiredToUseApp": {
+    "description": "requiredToUseApp: user-visible application text."
+  },
+  "consentAnalyticsDescription": "Teile Nutzungsdaten, Sendernamen, URL-Hashes und Fehlerberichte. Hashes können bekannten Streams zugeordnet werden. In den Einstellungen änderbar.",
+  "@consentAnalyticsDescription": {
+    "description": "consentAnalyticsDescription: user-visible application text."
+  },
+  "exit": "Beenden",
+  "@exit": {
+    "description": "exit: user-visible application text."
+  },
+  "continueAction": "Weiter",
+  "@continueAction": {
+    "description": "continueAction: user-visible application text."
+  },
+  "channelNameRequired": "Sendername erforderlich",
+  "@channelNameRequired": {
+    "description": "channelNameRequired: user-visible application text."
+  },
+  "streamUrlRequired": "Stream-URL erforderlich",
+  "@streamUrlRequired": {
+    "description": "streamUrlRequired: user-visible application text."
+  },
+  "validHttpUrl": "Gültige http- oder https-URL eingeben",
+  "@validHttpUrl": {
+    "description": "validHttpUrl: user-visible application text."
+  },
+  "channelContributed": "Sender beigetragen! Danke für deine Hilfe! 🎉",
+  "@channelContributed": {
+    "description": "channelContributed: user-visible application text."
+  },
+  "contributeFailed": "Sender konnte nicht beigetragen werden. Bitte erneut versuchen.",
+  "@contributeFailed": {
+    "description": "contributeFailed: user-visible application text."
+  },
+  "contributeChannelTitle": "Sender beitragen",
+  "@contributeChannelTitle": {
+    "description": "contributeChannelTitle: user-visible application text."
+  },
+  "channelName": "Sendername",
+  "@channelName": {
+    "description": "channelName: user-visible application text."
+  },
+  "channelNameExample": "z. B. BBC World News",
+  "@channelNameExample": {
+    "description": "channelNameExample: user-visible application text."
+  },
+  "countryOptional": "Land (optional)",
+  "@countryOptional": {
+    "description": "countryOptional: user-visible application text."
+  },
+  "countryUkExample": "z. B. Vereinigtes Königreich",
+  "@countryUkExample": {
+    "description": "countryUkExample: user-visible application text."
+  },
+  "schedule": "PROGRAMM",
+  "@schedule": {
+    "description": "schedule: user-visible application text."
+  },
+  "nowPlaying": "JETZT LÄUFT",
+  "@nowPlaying": {
+    "description": "nowPlaying: user-visible application text."
+  },
+  "nextProgramLabel": "DANACH",
+  "@nextProgramLabel": {
+    "description": "nextProgramLabel: user-visible application text."
+  },
+  "minutesRemaining": "{minutes, plural, one{Noch {minutes} Minute} other{Noch {minutes} Minuten}}",
+  "@minutesRemaining": {
+    "description": "minutesRemaining: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "nowProgram": "JETZT: {programTitle}",
+  "@nowProgram": {
+    "description": "nowProgram: user-visible application text.",
+    "placeholders": {
+      "programTitle": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "minutesLeftCompact": "• Noch {minutes} Min.",
+  "@minutesLeftCompact": {
+    "description": "minutesLeftCompact: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "live": "LIVE",
+  "@live": {
+    "description": "live: user-visible application text."
+  },
+  "gotIt": "Verstanden",
+  "@gotIt": {
+    "description": "gotIt: user-visible application text."
+  },
+  "pinLockout": "{seconds, plural, one{Zu viele Versuche. In {seconds} Sekunde erneut versuchen.} other{Zu viele Versuche. In {seconds} Sekunden erneut versuchen.}}",
+  "@pinLockout": {
+    "description": "pinLockout: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pinIncorrect": "{attempts, plural, one{Falsche PIN. Noch {attempts} Versuch.} other{Falsche PIN. Noch {attempts} Versuche.}}",
+  "@pinIncorrect": {
+    "description": "pinIncorrect: user-visible application text.",
+    "placeholders": {
+      "attempts": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scanProgress": "Scan: {progress}/{total}",
+  "@scanProgress": {
+    "description": "scanProgress: user-visible application text.",
+    "placeholders": {
+      "progress": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} Min.",
+  "@durationMinutes": {
+    "description": "durationMinutes: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} Std. {minutes} Min.",
+  "@durationHoursMinutes": {
+    "description": "durationHoursMinutes: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHours": "{hours} Std.",
+  "@durationHours": {
+    "description": "durationHours: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "unknownProgram": "Unbekannte Sendung",
+  "@unknownProgram": {
+    "description": "unknownProgram: user-visible application text."
+  },
+  "liveBroadcast": "Liveübertragung",
+  "@liveBroadcast": {
+    "description": "liveBroadcast: user-visible application text."
+  },
+  "scheduledProgram": "Geplante Sendung",
+  "@scheduledProgram": {
+    "description": "scheduledProgram: user-visible application text."
+  },
+  "noEpg": "Keine EPG-Daten für diesen Sender verfügbar",
+  "@noEpg": {
+    "description": "noEpg: user-visible application text."
+  },
+  "offlineCachedChannels": "Offline – zwischengespeicherte Sender werden angezeigt",
+  "@offlineCachedChannels": {
+    "description": "offlineCachedChannels: user-visible application text."
+  },
+  "noInternetRetry": "Keine Internetverbindung. Mit WLAN oder mobilen Daten verbinden und erneut versuchen.",
+  "@noInternetRetry": {
+    "description": "noInternetRetry: user-visible application text."
+  },
+  "checkNetworkRetry": "Keine Internetverbindung. Netzwerk prüfen und erneut versuchen.",
+  "@checkNetworkRetry": {
+    "description": "checkNetworkRetry: user-visible application text."
+  },
+  "channelsLoadCached": "Sender konnten nicht geladen werden. Falls verfügbar, werden zwischengespeicherte Daten verwendet.",
+  "@channelsLoadCached": {
+    "description": "channelsLoadCached: user-visible application text."
+  },
+  "networkErrorCached": "Netzwerkfehler – zwischengespeicherte Sender werden angezeigt",
+  "@networkErrorCached": {
+    "description": "networkErrorCached: user-visible application text."
+  },
+  "channelsLoadRetry": "Sender konnten nicht geladen werden. Verbindung prüfen und erneut versuchen.",
+  "@channelsLoadRetry": {
+    "description": "channelsLoadRetry: user-visible application text."
+  },
+  "offlineCannotValidate": "Sender können offline nicht geprüft werden",
+  "@offlineCannotValidate": {
+    "description": "offlineCannotValidate: user-visible application text."
+  },
+  "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten",
+  "@unexpectedError": {
+    "description": "unexpectedError: user-visible application text."
+  },
+  "unexpectedErrorRecovery": "Bitte erneut versuchen. Falls das Problem weiterhin besteht, die App neu starten.",
+  "@unexpectedErrorRecovery": {
+    "description": "unexpectedErrorRecovery: user-visible application text."
+  },
+  "noInternetDetected": "Keine Internetverbindung erkannt",
+  "@noInternetDetected": {
+    "description": "noInternetDetected: user-visible application text."
+  },
+  "wifiRecovery": "WLAN oder mobile Daten prüfen und erneut versuchen.",
+  "@wifiRecovery": {
+    "description": "wifiRecovery: user-visible application text."
+  },
+  "cannotConnectServer": "Verbindung zum Server nicht möglich",
+  "@cannotConnectServer": {
+    "description": "cannotConnectServer: user-visible application text."
+  },
+  "serverDownRecovery": "Der Server ist möglicherweise ausgefallen. Später erneut versuchen oder den Support kontaktieren.",
+  "@serverDownRecovery": {
+    "description": "serverDownRecovery: user-visible application text."
+  },
+  "networkProblem": "Netzwerkproblem",
+  "@networkProblem": {
+    "description": "networkProblem: user-visible application text."
+  },
+  "networkProblemRecovery": "Internetverbindung prüfen:\n• WLAN oder mobile Daten aktivieren\n• Router neu starten\n• Verbindung anderer Apps prüfen",
+  "@networkProblemRecovery": {
+    "description": "networkProblemRecovery: user-visible application text."
+  },
+  "connectionTimedOut": "Zeitüberschreitung bei der Verbindung",
+  "@connectionTimedOut": {
+    "description": "connectionTimedOut: user-visible application text."
+  },
+  "timeoutRecovery": "Der Server antwortet zu langsam:\n• Internetgeschwindigkeit prüfen\n• Gleich erneut versuchen\n• Der Server ist möglicherweise überlastet",
+  "@timeoutRecovery": {
+    "description": "timeoutRecovery: user-visible application text."
+  },
+  "serverCommunicationFailed": "Kommunikation mit dem Server fehlgeschlagen",
+  "@serverCommunicationFailed": {
+    "description": "serverCommunicationFailed: user-visible application text."
+  },
+  "internetRetryRecovery": "Internetverbindung prüfen und erneut versuchen.",
+  "@internetRetryRecovery": {
+    "description": "internetRetryRecovery: user-visible application text."
+  },
+  "serverCommunicationError": "Fehler bei der Serverkommunikation",
+  "@serverCommunicationError": {
+    "description": "serverCommunicationError: user-visible application text."
+  },
+  "serverIssueRecovery": "Beim Server ist ein Problem aufgetreten. Später erneut versuchen.",
+  "@serverIssueRecovery": {
+    "description": "serverIssueRecovery: user-visible application text."
+  },
+  "invalidDataFormat": "Ungültiges Datenformat",
+  "@invalidDataFormat": {
+    "description": "invalidDataFormat: user-visible application text."
+  },
+  "dataFormatRecovery": "Playlist- oder Streamformat nicht unterstützt:\n• M3U-URL prüfen\n• Andere Playlist-Quelle versuchen",
+  "@dataFormatRecovery": {
+    "description": "dataFormatRecovery: user-visible application text."
+  },
+  "storageAccessFailed": "Speicherzugriff fehlgeschlagen",
+  "@storageAccessFailed": {
+    "description": "storageAccessFailed: user-visible application text."
+  },
+  "storageAccessRecovery": "Kein Zugriff auf den Gerätespeicher:\n• Freien Speicherplatz prüfen\n• App-Berechtigungen prüfen\n• App-Cache leeren",
+  "@storageAccessRecovery": {
+    "description": "storageAccessRecovery: user-visible application text."
+  },
+  "unsupportedStreamFormat": "Streamformat nicht unterstützt",
+  "@unsupportedStreamFormat": {
+    "description": "unsupportedStreamFormat: user-visible application text."
+  },
+  "codecRecovery": "Dieses Videoformat kann nicht abgespielt werden:\n• Anderen Stream versuchen\n• Dein Gerät unterstützt den Codec möglicherweise nicht",
+  "@codecRecovery": {
+    "description": "codecRecovery: user-visible application text."
+  },
+  "streamUnavailable": "Stream nicht verfügbar",
+  "@streamUnavailable": {
+    "description": "streamUnavailable: user-visible application text."
+  },
+  "streamUnavailableRecovery": "Stream kann nicht geladen werden:\n• Der Stream ist möglicherweise offline\n• Anderen Sender versuchen\n• Internetverbindung prüfen",
+  "@streamUnavailableRecovery": {
+    "description": "streamUnavailableRecovery: user-visible application text."
+  },
+  "playbackErrorOccurred": "Wiedergabefehler aufgetreten",
+  "@playbackErrorOccurred": {
+    "description": "playbackErrorOccurred: user-visible application text."
+  },
+  "playbackRecovery": "Stream kann nicht abgespielt werden:\n• Wiedergabe neu starten\n• Anderen Stream wählen\n• Prüfen, ob der Stream noch aktiv ist",
+  "@playbackRecovery": {
+    "description": "playbackRecovery: user-visible application text."
+  },
+  "invalidRequest": "Ungültige Anfrage",
+  "@invalidRequest": {
+    "description": "invalidRequest: user-visible application text."
+  },
+  "invalidRequestRecovery": "Das Anfrageformat ist falsch. Bitte URL prüfen.",
+  "@invalidRequestRecovery": {
+    "description": "invalidRequestRecovery: user-visible application text."
+  },
+  "authenticationRequired": "Authentifizierung erforderlich",
+  "@authenticationRequired": {
+    "description": "authenticationRequired: user-visible application text."
+  },
+  "authenticationRecovery": "Dieser Inhalt erfordert eine Anmeldung:\n• Prüfen, ob Zugangsdaten nötig sind\n• URL prüfen",
+  "@authenticationRecovery": {
+    "description": "authenticationRecovery: user-visible application text."
+  },
+  "accessDenied": "Zugriff verweigert",
+  "@accessDenied": {
+    "description": "accessDenied: user-visible application text."
+  },
+  "accessDeniedRecovery": "Du hast keine Berechtigung für diesen Inhalt.",
+  "@accessDeniedRecovery": {
+    "description": "accessDeniedRecovery: user-visible application text."
+  },
+  "contentNotFound": "Inhalt nicht gefunden",
+  "@contentNotFound": {
+    "description": "contentNotFound: user-visible application text."
+  },
+  "contentNotFoundRecovery": "Der angeforderte Inhalt existiert nicht:\n• URL prüfen\n• Der Inhalt wurde möglicherweise entfernt",
+  "@contentNotFoundRecovery": {
+    "description": "contentNotFoundRecovery: user-visible application text."
+  },
+  "serverError": "Serverfehler",
+  "@serverError": {
+    "description": "serverError: user-visible application text."
+  },
+  "serverErrorRecovery": "Der Server hat Probleme:\n• In einigen Minuten erneut versuchen\n• Der Server wird möglicherweise gewartet",
+  "@serverErrorRecovery": {
+    "description": "serverErrorRecovery: user-visible application text."
+  },
+  "serverStatusError": "Server meldet Fehler {statusCode}",
+  "@serverStatusError": {
+    "description": "serverStatusError: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "serverUnexpectedRecovery": "Unerwarteter Serverfehler. Später erneut versuchen.",
+  "@serverUnexpectedRecovery": {
+    "description": "serverUnexpectedRecovery: user-visible application text."
+  },
+  "playlistEmpty": "Playlist ist leer",
+  "@playlistEmpty": {
+    "description": "playlistEmpty: user-visible application text."
+  },
+  "playlistEmptyRecovery": "Die M3U-Playlist enthält keine Sender:\n• Playlist-URL prüfen\n• Andere Playlist versuchen",
+  "@playlistEmptyRecovery": {
+    "description": "playlistEmptyRecovery: user-visible application text."
+  },
+  "invalidPlaylistFormat": "Ungültiges Playlist-Format",
+  "@invalidPlaylistFormat": {
+    "description": "invalidPlaylistFormat: user-visible application text."
+  },
+  "playlistFormatRecovery": "Ungültiges Playlist-Format:\n• Gültige M3U-Datei verwenden\n• Dateikodierung prüfen\n• Datei herunterladen und Inhalt prüfen",
+  "@playlistFormatRecovery": {
+    "description": "playlistFormatRecovery: user-visible application text."
+  },
+  "playlistParseFailed": "Playlist konnte nicht gelesen werden",
+  "@playlistParseFailed": {
+    "description": "playlistParseFailed: user-visible application text."
+  },
+  "playlistParseRecovery": "Playlist kann nicht gelesen werden:\n• Die Datei ist möglicherweise beschädigt\n• Andere Quelle versuchen",
+  "@playlistParseRecovery": {
+    "description": "playlistParseRecovery: user-visible application text."
+  },
+  "noValidChannels": "Keine gültigen Sender gefunden",
+  "@noValidChannels": {
+    "description": "noValidChannels: user-visible application text."
+  },
+  "noValidChannelsRecovery": "Keine abspielbaren Sender in der Playlist:\n• Möglicherweise sind alle Sender offline\n• Andere Playlist versuchen",
+  "@noValidChannelsRecovery": {
+    "description": "noValidChannelsRecovery: user-visible application text."
+  },
+  "playlistError": "Playlist-Fehler",
+  "@playlistError": {
+    "description": "playlistError: user-visible application text."
+  },
+  "playlistRecovery": "Playlist kann nicht verarbeitet werden. Erneut versuchen.",
+  "@playlistRecovery": {
+    "description": "playlistRecovery: user-visible application text."
+  },
+  "streamAccessRecovery": "Kein Zugriff auf diesen Stream:\n• Der Sender ist möglicherweise offline\n• Anderen Sender versuchen",
+  "@streamAccessRecovery": {
+    "description": "streamAccessRecovery: user-visible application text."
+  },
+  "streamLoadTimeout": "Zeitüberschreitung beim Laden des Streams",
+  "@streamLoadTimeout": {
+    "description": "streamLoadTimeout: user-visible application text."
+  },
+  "streamTimeoutRecovery": "Das Laden des Streams dauert zu lange:\n• Internetgeschwindigkeit prüfen\n• Der Streamserver ist möglicherweise langsam\n• Später erneut versuchen",
+  "@streamTimeoutRecovery": {
+    "description": "streamTimeoutRecovery: user-visible application text."
+  },
+  "streamFormatRecovery": "Dieses Streamformat wird auf deinem Gerät nicht unterstützt:\n• Anderen Sender versuchen\n• Der Codec wird möglicherweise nicht unterstützt",
+  "@streamFormatRecovery": {
+    "description": "streamFormatRecovery: user-visible application text."
+  },
+  "streamInitFailed": "Stream konnte nicht initialisiert werden",
+  "@streamInitFailed": {
+    "description": "streamInitFailed: user-visible application text."
+  },
+  "streamInitRecovery": "Stream kann nicht gestartet werden:\n• Wiedergabe neu starten\n• Anderen Stream wählen",
+  "@streamInitRecovery": {
+    "description": "streamInitRecovery: user-visible application text."
+  },
+  "streamPlaybackError": "Stream-Wiedergabefehler",
+  "@streamPlaybackError": {
+    "description": "streamPlaybackError: user-visible application text."
+  },
+  "streamPlaybackRecovery": "Stream kann nicht abgespielt werden. Anderen Sender versuchen.",
+  "@streamPlaybackRecovery": {
+    "description": "streamPlaybackRecovery: user-visible application text."
+  },
+  "storageOperationFailed": "Speichervorgang fehlgeschlagen",
+  "@storageOperationFailed": {
+    "description": "storageOperationFailed: user-visible application text."
+  },
+  "storageOperationRecovery": "Kein Speicherzugriff:\n• Freien Speicherplatz prüfen\n• App-Berechtigungen prüfen\n• Cache in den Einstellungen leeren",
+  "@storageOperationRecovery": {
+    "description": "storageOperationRecovery: user-visible application text."
+  },
+  "logsReadFailed": "Fehler beim Lesen der Protokolle: {value}",
+  "@logsReadFailed": {
+    "description": "logsReadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "faqAddChannelsQuestion": "Wie füge ich Sender hinzu?",
+  "@faqAddChannelsQuestion": {
+    "description": "faqAddChannelsQuestion: user-visible application text."
+  },
+  "faqAddChannelsAnswer": "Die App lädt Sender automatisch aus öffentlichen IPTV-Quellen. Tippe auf „Scannen“, um zu prüfen, welche Sender aktuell funktionieren.",
+  "@faqAddChannelsAnswer": {
+    "description": "faqAddChannelsAnswer: user-visible application text."
+  },
+  "faqUnavailableQuestion": "Warum funktionieren manche Sender nicht?",
+  "@faqUnavailableQuestion": {
+    "description": "faqUnavailableQuestion: user-visible application text."
+  },
+  "faqUnavailableAnswer": "IPTV-Streams können wegen Serverwartung, abgelaufener Links oder geografischer Einschränkungen offline gehen. Prüfe ihre Verfügbarkeit mit der Scan-Funktion.",
+  "@faqUnavailableAnswer": {
+    "description": "faqUnavailableAnswer: user-visible application text."
+  },
+  "faqFavoritesQuestion": "Wie speichere ich Lieblingssender?",
+  "@faqFavoritesQuestion": {
+    "description": "faqFavoritesQuestion: user-visible application text."
+  },
+  "faqFavoritesAnswer": "Tippe auf das Herz neben einem Sender, um ihn zu den Favoriten hinzuzufügen. Über das Herz in der oberen Leiste öffnest du die Favoriten.",
+  "@faqFavoritesAnswer": {
+    "description": "faqFavoritesAnswer: user-visible application text."
+  },
+  "faqExternalQuestion": "Kann ich einen externen Player nutzen?",
+  "@faqExternalQuestion": {
+    "description": "faqExternalQuestion: user-visible application text."
+  },
+  "faqExternalAnswer": "Ja! Aktiviere „Externen Player verwenden“ in den Einstellungen. Unterstützt werden VLC, MX Player, MPV und Just Player.",
+  "@faqExternalAnswer": {
+    "description": "faqExternalAnswer: user-visible application text."
+  },
+  "faqFilterQuestion": "Wie filtere ich Sender?",
+  "@faqFilterQuestion": {
+    "description": "faqFilterQuestion: user-visible application text."
+  },
+  "faqFilterAnswer": "Nutze die drei Filter oben: Medientyp (TV/Radio), Kategorie (Nachrichten, Sport usw.) und Land. Du kannst auch die Suche verwenden.",
+  "@faqFilterAnswer": {
+    "description": "faqFilterAnswer: user-visible application text."
+  },
+  "faqPipQuestion": "Unterstützt die App Bild-in-Bild (PiP)?",
+  "@faqPipQuestion": {
+    "description": "faqPipQuestion: user-visible application text."
+  },
+  "faqPipAnswer": "Ja, auf Geräten mit Android 8.0 oder neuer. Drücke beim Anschauen die Home-Taste oder tippe auf das PiP-Symbol, um das schwebende Fenster zu aktivieren.",
+  "@faqPipAnswer": {
+    "description": "faqPipAnswer: user-visible application text."
+  },
+  "faqNetworkQuestion": "Warum benötigt die App Netzwerkberechtigungen?",
+  "@faqNetworkQuestion": {
+    "description": "faqNetworkQuestion: user-visible application text."
+  },
+  "faqNetworkAnswer": "Netzwerkzugriff wird zum Laden von Senderlisten und Videostreams benötigt. Es werden keine persönlichen Daten erhoben oder übertragen.",
+  "@faqNetworkAnswer": {
+    "description": "faqNetworkAnswer: user-visible application text."
+  },
+  "faqExportQuestion": "Kann ich die Senderliste exportieren?",
+  "@faqExportQuestion": {
+    "description": "faqExportQuestion: user-visible application text."
+  },
+  "faqExportAnswer": "Ja, über die Exportfunktion im Dreipunktmenü der Startseite kannst du die Liste als M3U-Datei für andere Apps speichern.",
+  "@faqExportAnswer": {
+    "description": "faqExportAnswer: user-visible application text."
+  },
+  "faqBufferingQuestion": "Das Video puffert ständig. Was kann ich tun?",
+  "@faqBufferingQuestion": {
+    "description": "faqBufferingQuestion: user-visible application text."
+  },
+  "faqBufferingAnswer": "Häufig sind langsames Internet oder überlastete Server die Ursache. Versuche:\n• Ein schnelleres Netzwerk\n• Einen anderen Sender\n• Einen externen Player mit besserer Pufferung\n• Eine niedrigere Videoqualität in den Einstellungen",
+  "@faqBufferingAnswer": {
+    "description": "faqBufferingAnswer: user-visible application text."
+  },
+  "faqReportQuestion": "Wie melde ich Fehler oder Funktionswünsche?",
+  "@faqReportQuestion": {
+    "description": "faqReportQuestion: user-visible application text."
+  },
+  "faqReportAnswer": "Nutze unten „Support kontaktieren“, um eine E-Mail zu senden. Gib App-Version, Gerätemodell und Schritte zum Nachstellen des Problems an.",
+  "@faqReportAnswer": {
+    "description": "faqReportAnswer: user-visible application text."
+  },
+  "troubleshootNetwork": "WLAN oder mobile Daten prüfen. Die App benötigt Internet zum Laden von Sendern und Streams.",
+  "@troubleshootNetwork": {
+    "description": "troubleshootNetwork: user-visible application text."
+  },
+  "troubleshootPlayback": "Versuche diese Schritte:\n1. Auf die grüne Verfügbarkeitsmarkierung achten\n2. Streamstatus durch einen Scan prüfen\n3. Externen Player verwenden\n4. App neu starten",
+  "@troubleshootPlayback": {
+    "description": "troubleshootPlayback: user-visible application text."
+  },
+  "troubleshootQuality": "Das hängt von der Quelle ab. Manche Sender senden nur in SD. Die Auflösung steht in den Senderdetails.",
+  "@troubleshootQuality": {
+    "description": "troubleshootQuality: user-visible application text."
+  },
+  "troubleshootScan": "Das Scannen von über 5000 Sendern kann 5–10 Minuten dauern. Die App prüft jeweils 5 Streams. Du kannst jederzeit abbrechen und Teilergebnisse nutzen.",
+  "@troubleshootScan": {
+    "description": "troubleshootScan: user-visible application text."
+  },
+  "troubleshootCrashes": "Versuche:\n1. App-Cache in den Geräteeinstellungen leeren\n2. Neueste Version installieren\n3. Gerät neu starten\n4. Bei anhaltenden Problemen den Support kontaktieren",
+  "@troubleshootCrashes": {
+    "description": "troubleshootCrashes: user-visible application text."
+  },
+  "legalDescription": "TV Viewer ist eine kostenlose Open-Source-App, die öffentlich verfügbare IPTV-Streams bündelt. Die App hostet oder liefert selbst keine Inhalte. Alle Streams stammen aus öffentlichen Repositories. Nutzer sind für die Einhaltung lokaler Gesetze und Vorschriften verantwortlich.",
+  "@legalDescription": {
+    "description": "legalDescription: user-visible application text."
+  },
+  "physicalScreenSize": "{width}x{height} ({physicalWidth}x{physicalHeight} physisch)",
+  "@physicalScreenSize": {
+    "description": "physicalScreenSize: user-visible application text.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "example": "2"
+      },
+      "height": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalWidth": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalHeight": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "streamTestSuccess": "✓ Stream ist erreichbar\nStatus: {statusCode}\nAntwortzeit: {milliseconds} ms\nInhaltstyp: {contentType}\nInhaltslänge: {contentLength}",
+  "@streamTestSuccess": {
+    "description": "streamTestSuccess: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      },
+      "milliseconds": {
+        "type": "int",
+        "example": "2"
+      },
+      "contentType": {
+        "type": "String",
+        "example": "value"
+      },
+      "contentLength": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "streamTestFailed": "✗ Streamtest fehlgeschlagen\nFehler: {error}\n\nMögliche Ursachen:\n• Ungültige URL\n• Stream offline\n• Netzwerkprobleme\n• Firewall blockiert den Zugriff",
+  "@streamTestFailed": {
+    "description": "streamTestFailed: user-visible application text.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportHeading": "=== TV Viewer Diagnosebericht ===",
+  "@reportHeading": {
+    "description": "reportHeading: user-visible application text."
+  },
+  "reportGenerated": "Erstellt: {value}",
+  "@reportGenerated": {
+    "description": "reportGenerated: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportDeviceHeading": "=== Geräteinformationen ===",
+  "@reportDeviceHeading": {
+    "description": "reportDeviceHeading: user-visible application text."
+  },
+  "reportModel": "Modell: {value}",
+  "@reportModel": {
+    "description": "reportModel: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportOs": "Betriebssystem: {value}",
+  "@reportOs": {
+    "description": "reportOs: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportScreen": "Bildschirm: {value}",
+  "@reportScreen": {
+    "description": "reportScreen: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportAppVersion": "App-Version: {value}",
+  "@reportAppVersion": {
+    "description": "reportAppVersion: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportNetworkHeading": "=== Netzwerkinformationen ===",
+  "@reportNetworkHeading": {
+    "description": "reportNetworkHeading: user-visible application text."
+  },
+  "reportConnectionType": "Verbindungstyp: {value}",
+  "@reportConnectionType": {
+    "description": "reportConnectionType: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStatus": "Status: {value}",
+  "@reportStatus": {
+    "description": "reportStatus: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStreamHeading": "=== Streamtestergebnisse ===",
+  "@reportStreamHeading": {
+    "description": "reportStreamHeading: user-visible application text."
+  },
+  "reportUrl": "URL: {value}",
+  "@reportUrl": {
+    "description": "reportUrl: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportEnd": "=== Ende des Berichts ===",
+  "@reportEnd": {
+    "description": "reportEnd: user-visible application text."
+  },
+  "feedbackIssueBody": "**Bewertung:** {stars} ({rating}/5)\n**Kategorie:** {category}\n**App-Version:** v{version}\n\n## Feedback\n\n{feedback}\n\n---\n_Über TV Viewer gesendet ({time})_\n",
+  "@feedbackIssueBody": {
+    "description": "feedbackIssueBody: user-visible application text.",
+    "placeholders": {
+      "stars": {
+        "type": "String",
+        "example": "value"
+      },
+      "rating": {
+        "type": "int",
+        "example": "2"
+      },
+      "category": {
+        "type": "String",
+        "example": "value"
+      },
+      "version": {
+        "type": "String",
+        "example": "2.10.8"
+      },
+      "feedback": {
+        "type": "String",
+        "example": "value"
+      },
+      "time": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueBody": "### Problemtyp\n\nFalscher Sendername oder falsche Kategorie\n\n### Sendername\n\n{channelName}\n\n### Land / Region\n\n{country}\n\n### Weitere Angaben\n\n**Feld:** {field}\n**Aktueller Wert:** {currentValue}\n**Vorgeschlagene Korrektur:** {correction}\n\n_Gemeldet aus TV Viewer_",
+  "@channelIssueBody": {
+    "description": "channelIssueBody: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "country": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      },
+      "currentValue": {
+        "type": "String",
+        "example": "value"
+      },
+      "correction": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "yes": "Ja",
+  "@yes": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "no": "Nein",
+  "@no": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "all": "Alle",
+  "@all": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "radio": "Radio",
+  "@radio": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "failed": "Fehlgeschlagen",
+  "@failed": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "unchecked": "Ungeprüft",
+  "@unchecked": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "name": "Name",
+  "@name": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "other": "Sonstiges",
+  "@other": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAdult": "Erwachsene",
+  "@categoryAdult": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEntertainment": "Unterhaltung",
+  "@categoryEntertainment": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryMusic": "Musik",
+  "@categoryMusic": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReligious": "Religion",
+  "@categoryReligious": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryKids": "Kinder",
+  "@categoryKids": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDocumentary": "Dokumentation",
+  "@categoryDocumentary": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryLifestyle": "Lifestyle",
+  "@categoryLifestyle": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryComedy": "Komödie",
+  "@categoryComedy": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDrama": "Drama",
+  "@categoryDrama": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryHorror": "Horror",
+  "@categoryHorror": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAnimation": "Animation",
+  "@categoryAnimation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReality": "Reality-TV",
+  "@categoryReality": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryScience": "Wissenschaft",
+  "@categoryScience": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGaming": "Spiele",
+  "@categoryGaming": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEducation": "Bildung",
+  "@categoryEducation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryWeather": "Wetter",
+  "@categoryWeather": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGeneral": "Allgemein",
+  "@categoryGeneral": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "Das FMStream-Verzeichnis ist leer",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "Das Verzeichnis von FMStream.org hat keine Inhalte zurückgegeben:\n• Prüfen Sie Ihre Internetverbindung\n• Prüfen Sie, ob FMStream.org erreichbar ist\n• Versuchen Sie es später erneut",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "Keine Radiosender gefunden",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "Im FMStream-Verzeichnis wurden keine Radiosender gefunden:\n• Das Format des Verzeichnisses wurde möglicherweise geändert\n• Aktualisieren Sie die Senderliste\n• Wenden Sie sich an den Support, wenn das Problem weiterhin besteht",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "Das FMStream-Verzeichnis konnte nicht verarbeitet werden",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "Das Verzeichnis von FMStream.org konnte nicht verarbeitet werden:\n• Das Format der Website wurde möglicherweise geändert\n• Suchen Sie nach App-Updates\n• Versuchen Sie es später erneut",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "Unbekannter FMStream-Fehler",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "Bei FMStream ist ein unbekannter Fehler aufgetreten:\n• Versuchen Sie es später erneut\n• Wenden Sie sich an den Support, wenn das Problem weiterhin besteht",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  }
+}

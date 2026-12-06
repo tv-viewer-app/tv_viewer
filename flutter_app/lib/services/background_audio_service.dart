@@ -1,6 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:video_player/video_player.dart';
+
+import '../l10n/l10n.dart';
 import '../utils/logger_service.dart';
 
 /// Background audio handler that creates a foreground service notification
@@ -13,7 +15,9 @@ class BackgroundAudioHandler extends BaseAudioHandler with SeekHandler {
   VideoPlayerController? _videoController;
   final AudioPlayer _audioPlayer = AudioPlayer();
   String _channelName = '';
-  String _channelCategory = '';
+  String? _channelCategory;
+  AppLocalizations _l10n;
+  String get _displayCategory => _channelCategory ?? _l10n.liveTv;
   String? _currentUrl;
   bool _isBackgroundActive = false;
 
@@ -22,7 +26,7 @@ class BackgroundAudioHandler extends BaseAudioHandler with SeekHandler {
   /// Singleton access — initialized via AudioService.init() in main.dart
   static BackgroundAudioHandler? get instance => _instance;
 
-  BackgroundAudioHandler() {
+  BackgroundAudioHandler(this._l10n) {
     _instance = this;
     // Set initial playback state
     playbackState.add(PlaybackState(
@@ -37,17 +41,17 @@ class BackgroundAudioHandler extends BaseAudioHandler with SeekHandler {
       {required String channelName, String? category, String? streamUrl}) {
     _videoController = controller;
     _channelName = channelName;
-    _channelCategory = category ?? 'Live TV';
+    _channelCategory = category;
     _currentUrl = streamUrl;
 
     // Update media item metadata (shown in notification)
     mediaItem.add(MediaItem(
       id: channelName,
       title: channelName,
-      artist: _channelCategory,
+      artist: _displayCategory,
       album: 'TV Viewer',
       displayTitle: channelName,
-      displaySubtitle: _channelCategory,
+      displaySubtitle: _displayCategory,
       playable: true,
     ));
 
@@ -113,16 +117,28 @@ class BackgroundAudioHandler extends BaseAudioHandler with SeekHandler {
   /// Update the channel name in the notification (e.g., when switching channels).
   void updateMetadata({required String channelName, String? category}) {
     _channelName = channelName;
-    _channelCategory = category ?? 'Live TV';
+    _channelCategory = category;
     mediaItem.add(MediaItem(
       id: channelName,
       title: channelName,
-      artist: _channelCategory,
+      artist: _displayCategory,
       album: 'TV Viewer',
       displayTitle: channelName,
-      displaySubtitle: _channelCategory,
+      displaySubtitle: _displayCategory,
       playable: true,
     ));
+  }
+
+  /// Re-resolve app-owned metadata when the platform locale changes.
+  void updateLocalizations(AppLocalizations l10n) {
+    if (_l10n.localeName == l10n.localeName) return;
+    _l10n = l10n;
+    if (_channelName.isNotEmpty && mediaItem.value != null) {
+      mediaItem.add(mediaItem.value!.copyWith(
+        artist: _displayCategory,
+        displaySubtitle: _displayCategory,
+      ));
+    }
   }
 
   @override
@@ -183,13 +199,13 @@ class BackgroundAudioHandler extends BaseAudioHandler with SeekHandler {
 
 /// Initialize the audio service (call once in main.dart).
 /// Returns the handler instance for use throughout the app.
-Future<BackgroundAudioHandler> initAudioService() async {
+Future<BackgroundAudioHandler> initAudioService(AppLocalizations l10n) async {
   final handler = await AudioService.init(
-    builder: () => BackgroundAudioHandler(),
+    builder: () => BackgroundAudioHandler(l10n),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.tvviewer.app.audio',
-      androidNotificationChannelName: 'TV Viewer Playback',
-      androidNotificationChannelDescription: 'Shows when TV/Radio is playing',
+      androidNotificationChannelName: l10n.playbackNotificationName,
+      androidNotificationChannelDescription: l10n.playbackNotificationDescription,
       androidNotificationOngoing: true,
       androidStopForegroundOnPause: false,
       androidNotificationIcon: 'drawable/ic_notification',

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 /// LIVE indicator badge for live streams (BL-027)
 class LiveBadge extends StatefulWidget {
   const LiveBadge({super.key});
@@ -50,8 +52,8 @@ class _LiveBadgeState extends State<LiveBadge> with SingleTickerProviderStateMix
               ),
             ),
             const SizedBox(width: 4),
-            const Text(
-              'LIVE',
+            Text(
+              context.l10n.live,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 11,

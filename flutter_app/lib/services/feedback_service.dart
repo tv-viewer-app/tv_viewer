@@ -1,6 +1,10 @@
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../constants.dart' as app_constants;
+import '../l10n/l10n.dart';
 import 'analytics_service.dart';
 import '../utils/prefs_lock.dart';
 
@@ -75,15 +79,15 @@ class FeedbackService {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.star, color: Colors.amber, size: 28),
             SizedBox(width: 8),
-            Text('Enjoying TV Viewer?'),
+            Text(context.l10n.enjoyingApp),
           ],
         ),
-        content: const Text(
-          'We hope you\'re enjoying the app! Would you mind taking a moment to rate us on the Play Store? It helps us improve and reach more users.',
+        content: Text(
+          context.l10n.ratingPrompt,
         ),
         actions: [
           TextButton(
@@ -91,14 +95,14 @@ class FeedbackService {
               Navigator.pop(context);
               markAsRated(); // Don't ask again
             },
-            child: const Text('No Thanks'),
+            child: Text(context.l10n.noThanks),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               // Ask again later (already marked as shown)
             },
-            child: const Text('Later'),
+            child: Text(context.l10n.later),
           ),
           ElevatedButton.icon(
             onPressed: () async {
@@ -111,7 +115,7 @@ class FeedbackService {
               });
             },
             icon: const Icon(Icons.star),
-            label: const Text('Rate Now'),
+            label: Text(context.l10n.rateNow),
           ),
         ],
       ),
@@ -128,11 +132,11 @@ class FeedbackService {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Row(
+          title: Row(
             children: [
               Icon(Icons.feedback, size: 24),
               SizedBox(width: 8),
-              Text('Send Feedback'),
+              Text(context.l10n.sendFeedback),
             ],
           ),
           content: SingleChildScrollView(
@@ -140,12 +144,12 @@ class FeedbackService {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Help us improve TV Viewer'),
+                Text(context.l10n.helpImproveApp),
                 const SizedBox(height: 20),
                 
                 // Rating stars
-                const Text(
-                  'How would you rate your experience?',
+                Text(
+                  context.l10n.rateExperience,
                   style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
                 ),
                 const SizedBox(height: 8),
@@ -172,15 +176,15 @@ class FeedbackService {
                 // Category dropdown
                 DropdownButtonFormField<String>(
                   value: feedbackType,
-                  decoration: const InputDecoration(
-                    labelText: 'Category',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.category,
                     border: OutlineInputBorder(),
                     prefixIcon: Icon(Icons.category),
                   ),
-                  items: const [
-                    DropdownMenuItem(value: 'General', child: Text('General Feedback')),
-                    DropdownMenuItem(value: 'Bug', child: Text('Bug Report')),
-                    DropdownMenuItem(value: 'Feature Request', child: Text('Feature Request')),
+                  items: [
+                    DropdownMenuItem(value: 'General', child: Text(context.l10n.generalFeedback)),
+                    DropdownMenuItem(value: 'Bug', child: Text(context.l10n.bugReport)),
+                    DropdownMenuItem(value: 'Feature Request', child: Text(context.l10n.featureRequest)),
                   ],
                   onChanged: (value) {
                     setState(() {
@@ -195,9 +199,9 @@ class FeedbackService {
                   controller: feedbackController,
                   maxLines: 5,
                   maxLength: 500,
-                  decoration: const InputDecoration(
-                    labelText: 'Your Feedback',
-                    hintText: 'Tell us what you think...',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.yourFeedback,
+                    hintText: context.l10n.feedbackHint,
                     border: OutlineInputBorder(),
                     alignLabelWithHint: true,
                   ),
@@ -208,7 +212,7 @@ class FeedbackService {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             ElevatedButton.icon(
               onPressed: () {
@@ -219,7 +223,7 @@ class FeedbackService {
                 }
               },
               icon: const Icon(Icons.send),
-              label: const Text('Send'),
+              label: Text(context.l10n.send),
             ),
           ],
         ),
@@ -234,6 +238,13 @@ class FeedbackService {
     String feedback,
     int rating,
   ) async {
+    final l10n = context.l10n;
+    var version = app_constants.appVersion;
+    try {
+      version = (await PackageInfo.fromPlatform()).version;
+    } catch (_) {
+      // Keep the existing application constant as an offline/platform fallback.
+    }
     // Track feedback submission in analytics (backend integration)
     try {
       await AnalyticsService.instance.trackEvent('feedback_submitted', {
@@ -248,17 +259,7 @@ class FeedbackService {
     }
     
     // Compose issue body to prefill on the GitHub new-issue form
-    final issueBody = '''**Rating:** ${'⭐' * rating} ($rating/5)
-**Category:** $type
-**App version:** v2.9.6
-
-## Feedback
-
-$feedback
-
----
-_Submitted via TV Viewer in-app feedback (${DateTime.now().toIso8601String()})_
-''';
+    final issueBody = l10n.feedbackIssueBody('⭐' * rating, rating, feedbackTypeLabel(l10n, type), version, feedback, DateTime.now().toIso8601String());
 
     // Map category → label for triage. Don't reference a template — the legacy
     // template=feedback.yml pointed at a file that doesn't exist, which
@@ -269,14 +270,15 @@ _Submitted via TV Viewer in-app feedback (${DateTime.now().toIso8601String()})_
       _ => 'feedback',
     };
 
+    final localizedType = feedbackTypeLabel(l10n, type);
     final issuesUri = Uri(
       scheme: 'https',
       host: 'github.com',
       pathSegments: ['tv-viewer-app', 'tv_viewer', 'issues', 'new'],
       queryParameters: {
-        'title': '[$type] $feedback'.length > 80
-            ? '[$type] ${feedback.substring(0, feedback.length > 60 ? 60 : feedback.length)}...'
-            : '[$type] $feedback',
+        'title': '[$localizedType] $feedback'.length > 80
+            ? '[$localizedType] ${feedback.substring(0, feedback.length > 60 ? 60 : feedback.length)}...'
+            : '[$localizedType] $feedback',
         'body': issueBody,
         'labels': label,
       },
@@ -292,8 +294,8 @@ _Submitted via TV Viewer in-app feedback (${DateTime.now().toIso8601String()})_
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(feedbackOpened 
-              ? 'Thank you for your feedback!' 
-              : 'Could not open GitHub Issues. Visit https://github.com/tv-viewer-app/tv_viewer/issues'),
+              ? context.l10n.feedbackThanks
+              : context.l10n.githubFeedbackFailed),
           backgroundColor: feedbackOpened ? null : Colors.orange,
           duration: const Duration(seconds: 3),
         ),
