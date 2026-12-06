@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-10-18T10:07:51.564563+00:00",
-  "total_channels": 21928,
-  "countries": 50,
-  "categories": 43,
+  "updated_at": "2026-12-06T14:55:51.359113+00:00",
+  "total_channels": 24905,
+  "countries": 67,
+  "categories": 47,
   "top_countries": [
     {
       "name": "China",
@@ -10,11 +10,11 @@
     },
     {
       "name": "France",
-      "count": 156
+      "count": 110
     },
     {
       "name": "Brazil",
-      "count": 104
+      "count": 106
     },
     {
       "name": "CZ",
@@ -34,7 +34,7 @@
     },
     {
       "name": "Chile",
-      "count": 29
+      "count": 31
     },
     {
       "name": "AZ",
@@ -45,16 +45,16 @@
       "count": 25
     },
     {
+      "name": "CL",
+      "count": 25
+    },
+    {
       "name": "FI",
-      "count": 24
+      "count": 25
     },
     {
       "name": "ES",
       "count": 23
-    },
-    {
-      "name": "CL",
-      "count": 22
     },
     {
       "name": "Argentina",
@@ -78,7 +78,7 @@
     },
     {
       "name": "FR",
-      "count": 16
+      "count": 17
     },
     {
       "name": "AL",
@@ -88,63 +88,63 @@
   "top_categories": [
     {
       "name": "Education",
-      "count": 383
+      "count": 357
     },
     {
       "name": "Documentary",
-      "count": 196
-    },
-    {
-      "name": "Entertainment",
-      "count": 116
+      "count": 220
     },
     {
       "name": "Culture",
-      "count": 44
+      "count": 59
+    },
+    {
+      "name": "Business",
+      "count": 47
     },
     {
       "name": "Czech Republic",
       "count": 42
     },
     {
-      "name": "Business",
-      "count": 33
+      "name": "Animation;Kids",
+      "count": 38
+    },
+    {
+      "name": "Comedy",
+      "count": 31
     },
     {
       "name": "Animation",
-      "count": 25
+      "count": 28
     },
     {
       "name": "Australia",
       "count": 20
     },
     {
-      "name": "Comedy",
-      "count": 18
+      "name": "Cooking",
+      "count": 15
+    },
+    {
+      "name": "Auto",
+      "count": 14
+    },
+    {
+      "name": "Chile",
+      "count": 12
+    },
+    {
+      "name": "Classic",
+      "count": 12
+    },
+    {
+      "name": "Croatia",
+      "count": 11
     },
     {
       "name": "Azerbaijan",
       "count": 10
-    },
-    {
-      "name": "Chile",
-      "count": 9
-    },
-    {
-      "name": "Classic",
-      "count": 9
-    },
-    {
-      "name": "Auto",
-      "count": 8
-    },
-    {
-      "name": "Belarus",
-      "count": 8
-    },
-    {
-      "name": "Bulgaria",
-      "count": 8
     }
   ]
 }
