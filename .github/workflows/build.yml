@@ -336,10 +336,9 @@ jobs:
           flutter build apk --release \
             --split-per-abi \
             --no-tree-shake-icons
-          # AAB build is best-effort (strip debug symbols may fail without NDK)
           flutter build appbundle --release \
             --split-debug-info=build/debug-info \
-            --obfuscate || echo "⚠️ AAB build failed (non-fatal, APK available)"
+            --obfuscate
 
       - name: Package native debug symbols
         run: |

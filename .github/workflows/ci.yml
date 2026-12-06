@@ -215,6 +215,35 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - name: Compile Android app
         run: flutter build apk --no-pub --debug --target-platform android-arm64
+      - name: Compile release APKs and app bundle
+        run: |
+          flutter build apk --no-pub --release --split-per-abi --no-tree-shake-icons
+          flutter build appbundle --no-pub --release --split-debug-info=build/debug-info --obfuscate
+      - name: Verify ABI versions and release packaging
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import subprocess
+          import zipfile
+          from pathlib import Path
+
+          version, build = re.search(r'^version: (\S+)\+(\d+)$', Path('pubspec.yaml').read_text(), re.M).groups()
+          aapt = sorted(Path(os.environ['ANDROID_HOME']).glob('build-tools/*/aapt2'))[-1]
+          for abi, suffix in [('armeabi-v7a', 1), ('arm64-v8a', 2), ('x86_64', 3)]:
+              apk = Path(f'build/app/outputs/flutter-apk/app-{abi}-release.apk')
+              badging = subprocess.check_output([str(aapt), 'dump', 'badging', str(apk)], text=True)
+              package = next(line for line in badging.splitlines() if line.startswith('package:'))
+              fields = dict(re.findall(r"(\w+)='([^']*)'", package))
+              assert fields['name'] == 'app.tvviewer.player', fields
+              assert fields['versionName'] == version, fields
+              assert int(fields['versionCode']) == int(build) * 10 + suffix, fields
+              print(f'{abi}: release version and ABI code verified')
+          with zipfile.ZipFile('build/app/outputs/bundle/release/app-release.aab') as bundle:
+              assert bundle.testzip() is None
+              assert 'base/manifest/AndroidManifest.xml' in bundle.namelist()
+          print('Release bundle packaging verified; CI artifacts are not published.')
+          PY
 
   # ---------------------------------------------------------------------------
   # Security — pip-audit dependency vulnerability scan
