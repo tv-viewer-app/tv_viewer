@@ -692,17 +692,18 @@ class ChannelProvider extends ChangeNotifier {
     if (_isScanning || _isDisposed) return;
     final targets = List<Channel>.from(_filteredChannels);
     if (targets.isEmpty) return;
+    final generation = ++_scanGeneration;
 
     // #41: Check connectivity before validation
-    if (!await _hasConnectivity()) {
-      if (_isDisposed) return;
+    final online = await _hasConnectivity();
+    if (generation != _scanGeneration || _isDisposed) return;
+    if (!online) {
       _errorMessage = (l10n) => l10n.offlineCannotValidate;
       notifyListeners();
       return;
     }
 
     if (_isScanning || _isDisposed) return;
-    final generation = ++_scanGeneration;
     bool isActive() => !_isDisposed && _isScanning && generation == _scanGeneration;
     final checkedResults = <String, ChannelResult>{};
     logger.info('Starting channel validation for ${targets.length} filtered channels');

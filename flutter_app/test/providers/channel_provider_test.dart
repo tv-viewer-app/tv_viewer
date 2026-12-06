@@ -239,6 +239,40 @@ void main() {
       });
     });
 
+    test('cancellation also invalidates a pending connectivity check', () async {
+      final connectivityStarted = Completer<void>();
+      final pending = Completer<List<String>>();
+      final repository = _ScanRepository((url) async => true);
+      await _withScanProvider(repository, [
+        Channel(name: 'Cancelled US', url: 'https://example.test/us', country: 'US'),
+        Channel(name: 'Current UK', url: 'https://example.test/uk', country: 'UK'),
+      ], (provider, _) async {
+        var first = true;
+        const connectivity = MethodChannel('dev.fluttercommunity.plus/connectivity');
+        final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(connectivity, (_) async {
+          if (first) {
+            first = false;
+            connectivityStarted.complete();
+            return pending.future;
+          }
+          return ['wifi'];
+        });
+        provider.setCountry('US');
+        final oldScan = provider.validateChannels();
+        await connectivityStarted.future;
+        provider.stopValidation();
+        provider.setCountry('UK');
+        await provider.validateChannels();
+        pending.complete(['wifi']);
+        await oldScan;
+        expect(repository.calls, ['https://example.test/uk']);
+        expect(provider.scanTotal, 1);
+        expect(provider.scanProgress, 1);
+        expect(provider.workingCount, 1);
+      });
+    });
+
     test('a throwing stream check is recoverable and persists failed health', () async {
       final repository = _ScanRepository((url) async => throw StateError('network failed'));
       await _withScanProvider(repository, [
