@@ -1024,7 +1024,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      builder: (context) => Padding(
+      builder: (context) => SingleChildScrollView(child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1128,7 +1128,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   Clipboard.setData(ClipboardData(text: streamUrl));
                   Navigator.pop(context);
                   ScaffoldMessenger.of(this.context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.streamUrlCopied)),
+                    SnackBar(content: Text(this.context.l10n.streamUrlCopied)),
                   );
                 },
                 icon: const Icon(Icons.copy, size: 18),
@@ -1138,7 +1138,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
             const SizedBox(height: 8),
           ],
         ),
-      ),
+      )),
     );
   }
 
