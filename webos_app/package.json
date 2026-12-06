@@ -1,6 +1,6 @@
 {
   "name": "tv-viewer-webos",
-  "version": "2.25.0",
+  "version": "2.25.5",
   "private": true,
   "description": "LG webOS TV client for TV Viewer",
   "scripts": {
