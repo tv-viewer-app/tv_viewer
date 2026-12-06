@@ -22,7 +22,7 @@ If TV Viewer saves you a cable bill or just makes your day better, consider supp
 ## ✨ What's New in v2.26.0
 
 - **Localized Android interface:** English, German, Russian, Chinese, and Lao catalogs replace hardcoded interface text.
-- **Air Connect TV:** added the verified French music video channel to desktop/web custom sources and Android priority feeds (#313), including catalog defaults in packaged desktop builds without importing developer consent or settings.
+- **Air Connect TV:** added the verified French music video channel to desktop/web custom sources and Android priority feeds (#313), including packaged desktop catalog defaults without importing developer consent or overwriting user configuration.
 - **Filtered channel scans:** validate only the selected channel list and preserve completed health checks across refreshes, cancellation, and restarts (#294).
 - **Country correction:** recognize Canal 5 Santa Fe as Argentina, including legacy cached France values, without misclassifying generic Canal names as French (#324).
 - **Cast reliability:** make the cast sheet scrollable and report delayed launch failures through a still-mounted player context after the sheet closes.

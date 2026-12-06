@@ -4,7 +4,7 @@
 
 ### Added
 - **Localized Android interface:** English, German, Russian, Chinese, and Lao catalogs replace hardcoded interface text.
-- **Air Connect TV:** added the verified French music video channel to desktop/web custom sources and Android priority feeds (#313), including catalog defaults in packaged desktop builds without importing developer consent or settings.
+- **Air Connect TV:** added the verified French music video channel to desktop/web custom sources and Android priority feeds (#313), including packaged desktop catalog defaults without importing developer consent or overwriting user configuration.
 
 ### Fixed
 - **Filtered channel scans:** validate only the selected channel list and preserve completed health checks across refreshes, cancellation, and restarts (#294).

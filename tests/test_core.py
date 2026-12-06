@@ -184,7 +184,7 @@ class TestConfig:
             source_data['repositories'] = ['https://example.com/channels.m3u']
         source = tmp_path / 'source.json'
         source.write_text(json.dumps(source_data), encoding='utf-8')
-        packaged = tmp_path / 'packaged' / 'channels_config.json'
+        packaged = tmp_path / 'packaged' / 'channels_defaults.json'
         write_channel_config_file(str(packaged), str(source))
 
         assert json.loads(source.read_text()) == source_data
@@ -196,8 +196,9 @@ class TestConfig:
         assert packaged_data['adult_repositories'] == source_data['adult_repositories']
 
         monkeypatch.setattr(config, 'CHANNELS_CONFIG_FILE', str(tmp_path / 'missing.json'))
+        monkeypatch.setattr(config, 'CHANNELS_DEFAULTS_FILE', str(tmp_path / 'missing-defaults.json'))
         fallback_repositories, _ = config.load_external_config()
-        monkeypatch.setattr(config, 'CHANNELS_CONFIG_FILE', str(packaged))
+        monkeypatch.setattr(config, 'CHANNELS_DEFAULTS_FILE', str(packaged))
         monkeypatch.setattr(config, 'CONSENT_ACCEPTED', True)
         monkeypatch.setattr(config, 'ONBOARDING_COMPLETED', True)
         repositories, custom = config.load_external_config()
@@ -205,6 +206,42 @@ class TestConfig:
         assert custom == source_data['custom_channels']
         assert config.CONSENT_ACCEPTED is False
         assert config.ONBOARDING_COMPLETED is False
+
+    @pytest.mark.parametrize('explicit_custom_override', [True, False])
+    def test_packaged_defaults_do_not_overwrite_existing_user_configuration(
+            self, tmp_path, monkeypatch, explicit_custom_override):
+        import json
+        import config
+        from build import write_channel_config_file
+
+        catalog = {'custom_channels': [{
+            'name': 'Default Music TV', 'url': 'https://example.com/music.m3u8',
+        }]}
+        source = tmp_path / 'source.json'
+        source.write_text(json.dumps(catalog), encoding='utf-8')
+        defaults = tmp_path / 'packaged' / 'channels_defaults.json'
+        write_channel_config_file(str(defaults), str(source))
+        user_data = {
+            'repositories': ['https://example.com/user-playlist.m3u'],
+            'consent_accepted': True,
+            'onboarding_completed': True,
+        }
+        if explicit_custom_override:
+            user_data['custom_channels'] = []
+        user_file = tmp_path / 'channels_config.json'
+        user_file.write_text(json.dumps(user_data), encoding='utf-8')
+        original = user_file.read_bytes()
+        monkeypatch.setattr(config, 'CHANNELS_CONFIG_FILE', str(user_file))
+        monkeypatch.setattr(config, 'CHANNELS_DEFAULTS_FILE', str(defaults))
+        monkeypatch.setattr(config, 'CONSENT_ACCEPTED', False)
+        monkeypatch.setattr(config, 'ONBOARDING_COMPLETED', False)
+
+        repositories, custom = config.load_external_config()
+        assert repositories == user_data['repositories']
+        assert custom == ([] if explicit_custom_override else catalog['custom_channels'])
+        assert config.CONSENT_ACCEPTED is True
+        assert config.ONBOARDING_COMPLETED is True
+        assert user_file.read_bytes() == original
     
     def test_config_has_required_attrs(self):
         """Test config has all required attributes."""

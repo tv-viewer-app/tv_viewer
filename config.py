@@ -29,6 +29,7 @@ APP_VERSION = "2.26.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CHANNELS_FILE = os.path.join(BASE_DIR, "channels.json")
 CHANNELS_CONFIG_FILE = os.path.join(BASE_DIR, "channels_config.json")
+CHANNELS_DEFAULTS_FILE = os.path.join(BASE_DIR, "channels_defaults.json")
 THUMBNAILS_DIR = os.path.join(BASE_DIR, "thumbnails")
 
 # Create thumbnails directory if it doesn't exist
@@ -140,24 +141,42 @@ def load_external_config():
     ]
     default_custom = []
     default_adult = []
-    
-    if os.path.exists(CHANNELS_CONFIG_FILE):
+
+    packaged_defaults = None
+    if os.path.exists(CHANNELS_DEFAULTS_FILE):
         try:
+            with open(CHANNELS_DEFAULTS_FILE, encoding='utf-8') as f:
+                data = json.load(f)
+            packaged_defaults = {
+                key: data[key]
+                for key in ('repositories', 'custom_channels', 'adult_repositories')
+                if isinstance(data.get(key), list)
+            }
+            default_repos = packaged_defaults.get('repositories', default_repos)
+            default_custom = packaged_defaults.get('custom_channels', default_custom)
+            default_adult = packaged_defaults.get('adult_repositories', default_adult)
+        except Exception as e:
+            print(f"Error loading packaged catalog defaults: {e}")
+
+    try:
+        data = packaged_defaults
+        if os.path.exists(CHANNELS_CONFIG_FILE):
             with open(CHANNELS_CONFIG_FILE, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-                repos = data.get('repositories', default_repos)
-                custom = data.get('custom_channels', default_custom)
-                adult = data.get('adult_repositories', default_adult)
-                # Load persisted first-run / onboarding state
-                global CONSENT_ACCEPTED, ONBOARDING_COMPLETED
-                CONSENT_ACCEPTED = data.get('consent_accepted', False)
-                ONBOARDING_COMPLETED = data.get('onboarding_completed', False)
-                # Adult repos are stored but NOT merged here — callers use
-                # parental_controls.is_over_18 to decide at runtime.
-                print(f"Loaded external config: {len(repos)} repositories, {len(custom)} custom channels")
-                return repos, custom
-        except Exception as e:
-            print(f"Error loading external config: {e}")
+        if data is not None:
+            repos = data.get('repositories', default_repos)
+            custom = data.get('custom_channels', default_custom)
+            adult = data.get('adult_repositories', default_adult)
+            # Load persisted first-run / onboarding state
+            global CONSENT_ACCEPTED, ONBOARDING_COMPLETED
+            CONSENT_ACCEPTED = data.get('consent_accepted', False)
+            ONBOARDING_COMPLETED = data.get('onboarding_completed', False)
+            # Adult repos are stored but NOT merged here — callers use
+            # parental_controls.is_over_18 to decide at runtime.
+            print(f"Loaded external config: {len(repos)} repositories, {len(custom)} custom channels")
+            return repos, custom
+    except Exception as e:
+        print(f"Error loading external config: {e}")
     
     return default_repos, default_custom
 

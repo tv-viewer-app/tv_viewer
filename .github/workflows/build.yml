@@ -168,10 +168,10 @@ jobs:
           $size = [math]::Round((Get-Item $exe).Length / 1MB, 2)
           Write-Host "✅ EXE built: $size MB"
 
-          $bundledConfig = "dist\TVViewer\_internal\channels_config.json"
-          if (-not (Test-Path $bundledConfig)) { $bundledConfig = "dist\TVViewer\channels_config.json" }
+          $bundledConfig = "dist\TVViewer\_internal\channels_defaults.json"
+          if (-not (Test-Path $bundledConfig)) { $bundledConfig = "dist\TVViewer\channels_defaults.json" }
           if (-not (Test-Path $bundledConfig)) { Write-Error "Bundled channel configuration missing"; exit 1 }
-          if ((Get-FileHash $bundledConfig).Hash -ne (Get-FileHash "build\package-defaults\channels_config.json").Hash) {
+          if ((Get-FileHash $bundledConfig).Hash -ne (Get-FileHash "build\package-defaults\channels_defaults.json").Hash) {
             Write-Error "Bundled channel configuration differs from release sources"; exit 1
           }
           Write-Host "Bundled channel configuration verified"
@@ -542,7 +542,7 @@ jobs:
           from pathlib import Path
           from PyInstaller.archive.readers import CArchiveReader
           archive = CArchiveReader('dist/TV_Viewer')
-          assert archive.extract('channels_config.json') == Path('build/package-defaults/channels_config.json').read_bytes()
+          assert archive.extract('channels_defaults.json') == Path('build/package-defaults/channels_defaults.json').read_bytes()
           print('Bundled channel configuration verified')
           PY
 

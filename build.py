@@ -210,7 +210,7 @@ def build_executable(onefile=True):
     """Build the executable using PyInstaller."""
     check_pyinstaller()
     create_icon()
-    channel_config = os.path.join("build", "package-defaults", "channels_config.json")
+    channel_config = os.path.join("build", "package-defaults", "channels_defaults.json")
     write_channel_config_file(channel_config)
     data_files = DATA_FILES + [(channel_config, ".")]
     

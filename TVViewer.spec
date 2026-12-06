@@ -13,7 +13,7 @@ import os
 from PyInstaller.utils.hooks import collect_data_files
 from build import write_channel_config_file
 
-channel_config = os.path.join('build', 'package-defaults', 'channels_config.json')
+channel_config = os.path.join('build', 'package-defaults', 'channels_defaults.json')
 write_channel_config_file(channel_config)
 
 # -- Defender / dependency hardening -----------------------------------------
