@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.26.0] - 2026-12-06
+
+### Added
+- **Localized Android interface:** English, German, Russian, Chinese, and Lao catalogs replace hardcoded interface text.
+- **Air Connect TV:** added the verified French music video channel to desktop/web custom sources and Android priority feeds (#313), including catalog defaults in packaged desktop builds without importing developer consent or settings.
+
+### Fixed
+- **Filtered channel scans:** validate only the selected channel list and preserve completed health checks across refreshes, cancellation, and restarts (#294).
+- **Country correction:** recognize Canal 5 Santa Fe as Argentina, including legacy cached France values, without misclassifying generic Canal names as French (#324).
+- **Cast reliability:** make the cast sheet scrollable and report delayed launch failures through a still-mounted player context after the sheet closes.
+- **Statistics recovery:** discard malformed cached statistics safely and continue loading fresh data.
+- **Analytics robustness:** handle short or whitespace-only country values without substring range errors.
+
+### Changed
+- **Release toolchain:** coordinated Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21, and connectivity_plus 7.3.1 with Flutter 3.44.4; added release APK, ABI-version, and obfuscated app-bundle preflights, preserved published ABI version codes, made bundle build failure fatal, and pinned release validation to the tagged source.
+
 ## [2.25.5] - 2026-12-06
 
 ### Changed

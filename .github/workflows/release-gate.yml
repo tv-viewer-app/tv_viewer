@@ -65,6 +65,15 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Resolved version: $VERSION"
 
+      - name: Check validated source matches release tag
+        run: |
+          VERSION="${{ steps.resolve.outputs.version }}"
+          git fetch --quiet --no-tags --depth=1 origin "refs/tags/v$VERSION"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse 'FETCH_HEAD^{commit}')" ]; then
+            echo "::error::Checked-out source differs from the release tag"
+            exit 1
+          fi
+
       - name: Check config.py version matches tag
         run: |
           VERSION="${{ steps.resolve.outputs.version }}"

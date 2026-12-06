@@ -1,0 +1,5 @@
+Localized Android interface: English, German, Russian, Chinese, and Lao.
+Channel scans respect filters and retain completed results.
+Safer cast sheets, statistics-cache recovery, and country analytics.
+Added Air Connect TV; corrected Canal 5 Santa Fe to Argentina.
+Updated Android tools and connectivity with verified ABI packaging.

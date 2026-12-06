@@ -5,7 +5,7 @@
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/tv-viewer-app/tv_viewer)](https://github.com/tv-viewer-app/tv_viewer/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)
-![Flutter](https://img.shields.io/badge/Flutter-3.32.0-02569B.svg)
+![Flutter](https://img.shields.io/badge/Flutter-3.44.4-02569B.svg)
 [![Docker](https://img.shields.io/badge/Docker-latest-2496ED.svg)](https://hub.docker.com/r/asummoner/tvviewerapp)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20LG%20webOS%20%7C%20Web%20%7C%20Docker-green.svg)
 
@@ -19,13 +19,16 @@ If TV Viewer saves you a cable bill or just makes your day better, consider supp
 
 <a href="https://ko-fi.com/tvviewerapp"><img src="https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Beer%20🍺-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 
-## ✨ What's New in v2.25.5
+## ✨ What's New in v2.26.0
 
-- Updated aiohttp, certifi, FastAPI, uvicorn, and PyInstaller dependencies after reviewing and validating the proposed maintenance updates.
-- Updated Android's get_it and cupertino_icons dependencies while retaining the compatible Gradle, Android Gradle Plugin, and Kotlin toolchain.
-- Updated GitHub Actions dependencies for validation, builds, and distribution.
-- Aligned desktop, Android, and LG webOS package versions for this release.
-- Android request user agents and the Help screen's version fallback now identify the current release instead of older versions.
+- **Localized Android interface:** English, German, Russian, Chinese, and Lao catalogs replace hardcoded interface text.
+- **Air Connect TV:** added the verified French music video channel to desktop/web custom sources and Android priority feeds (#313), including catalog defaults in packaged desktop builds without importing developer consent or settings.
+- **Filtered channel scans:** validate only the selected channel list and preserve completed health checks across refreshes, cancellation, and restarts (#294).
+- **Country correction:** recognize Canal 5 Santa Fe as Argentina, including legacy cached France values, without misclassifying generic Canal names as French (#324).
+- **Cast reliability:** make the cast sheet scrollable and report delayed launch failures through a still-mounted player context after the sheet closes.
+- **Statistics recovery:** discard malformed cached statistics safely and continue loading fresh data.
+- **Analytics robustness:** handle short or whitespace-only country values without substring range errors.
+- **Release toolchain:** coordinated Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21, and connectivity_plus 7.3.1 with Flutter 3.44.4; added release APK, ABI-version, and obfuscated app-bundle preflights, preserved published ABI version codes, made bundle build failure fatal, and pinned release validation to the tagged source.
 
 _See the [CHANGELOG](CHANGELOG.md) for the full release history._
 
@@ -102,7 +105,7 @@ python -m web.server
 | Layer | Stack | Notes |
 |------|-------|-------|
 | Desktop | Python 3.12 + CustomTkinter + VLC | Native Windows/Linux client |
-| Mobile | Flutter 3.32.0 + Material 3 | Gradle 8.9, AGP 8.7.0, Kotlin 1.9.22 |
+| Mobile | Flutter 3.44.4 + Material 3 | Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21 |
 | Web | FastAPI + vanilla JS + HLS.js | Browser UI + self-hosted Docker image |
 | LG webOS TV | Packaged HTML/CSS/JS + HLS.js | Remote-first standalone IPK |
 | Shared backend | Supabase (`cdtxpefohpwtusmqengu`) | Channels, status, analytics, aggregated stats |

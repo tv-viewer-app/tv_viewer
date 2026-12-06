@@ -78,7 +78,7 @@ jobs:
           git push origin "$TAG"
           # Tags pushed with GITHUB_TOKEN do not trigger other workflows.
           # Dispatch the release gate explicitly so automated releases continue.
-          gh workflow run release-gate.yml --ref master -f version="$TAG"
+          gh workflow run release-gate.yml --ref "$TAG" -f version="$TAG"
           echo "🏷️ Created and pushed tag: $TAG"
           echo "## 🚀 Auto-Release Triggered" >> $GITHUB_STEP_SUMMARY
           echo "Tag \`$TAG\` created and Release Gate dispatched." >> $GITHUB_STEP_SUMMARY

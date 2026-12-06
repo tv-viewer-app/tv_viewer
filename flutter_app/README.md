@@ -15,24 +15,23 @@ A native Android IPTV streaming application built with Flutter.
 
 ### Requirements
 
-- Flutter SDK 3.19.0+
-- Android SDK 34
+- Flutter SDK 3.44.4 (Dart 3.12.2, matching CI and the committed dependency lock)
+- Android SDK 36
 - Java 17
 
 ### Build APK
 
 ```bash
 cd flutter_app
-flutter pub get
-flutter build apk --release
+flutter pub get --enforce-lockfile
+flutter build apk --release --split-per-abi --no-tree-shake-icons
 ```
 
-The APK will be at: `build/app/outputs/flutter-apk/app-release.apk`
+The ABI-specific APKs will be in `build/app/outputs/flutter-apk/` for armeabi-v7a, arm64-v8a, and x86_64.
 
 ### Build via GitHub Actions
 
-Push changes to the `flutter_app/` directory to trigger automatic APK build.
-Download from the Actions tab artifacts.
+CI compiles a debug APK and validates release APKs, ABI version codes, and app-bundle packaging without publishing those artifacts. Official signed APKs and bundles are published through the versioned Release Gate workflow.
 
 ## Project Structure
 

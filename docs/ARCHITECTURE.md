@@ -5,10 +5,10 @@
 TV Viewer is a community-powered IPTV application with **three clients** sharing a common Supabase backend:
 
 - **Desktop:** Python + CustomTkinter + VLC for Windows/Linux
-- **Mobile:** Flutter 3.32.0 for Android
+- **Mobile:** Flutter 3.44.4 for Android
 - **Web/Docker:** FastAPI + vanilla JS + HLS.js for self-hosted browser playback
 
-**Current version:** 2.20.2  
+**Current version:** See `APP_VERSION` in [config.py](../config.py) and [GitHub Releases](https://github.com/tv-viewer-app/tv_viewer/releases/latest).<br>
 **Supabase project:** `cdtxpefohpwtusmqengu`  
 **Distribution:** GitHub Releases, Google Play, Docker Hub (`asummoner/tvviewerapp:latest`), with F-Droid / APKPure / Samsung storefront work in progress
 
@@ -18,8 +18,8 @@ TV Viewer is a community-powered IPTV application with **three clients** sharing
 |------|------------|-------|
 | Desktop UI | CustomTkinter + ttkbootstrap | Native dark-themed UI |
 | Desktop playback | VLC via `python-vlc` | No hardware-acceleration flags enabled |
-| Mobile UI | Flutter 3.32.0 + Material 3 | Android app |
-| Android build chain | Gradle 8.9, AGP 8.7.0, Kotlin 1.9.22 | Release-aligned toolchain |
+| Mobile UI | Flutter 3.44.4 + Material 3 | Android app |
+| Android build chain | Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21 | Release-aligned toolchain |
 | Mobile playback | `video_player`, `just_audio`, `audio_service` | Video + background radio playback |
 | Web backend | FastAPI + Uvicorn | Single-file `web/server.py` |
 | Web frontend | Vanilla JS + HLS.js | `web/static/index.html` SPA |

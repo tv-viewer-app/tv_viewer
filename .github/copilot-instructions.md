@@ -5,14 +5,14 @@ Community-powered IPTV streaming application with **three clients** sharing a
 common Supabase backend for channel data and analytics:
 
 - **Desktop** (Python + CustomTkinter): Windows / Linux native app, VLC playback
-- **Mobile** (Flutter 3.32): Android (Google Play), iOS scaffolding
+- **Mobile** (Flutter 3.44.4): Android (Google Play), iOS scaffolding
 - **Web / Docker** (FastAPI + vanilla JS): self-hosted server, browser UI
 
-**Version:** 2.20.2 (semver, kept in sync via `config.py`, `flutter_app/pubspec.yaml`, and release workflows)
+**Version:** See `APP_VERSION` in `config.py` (semver, kept in sync with `flutter_app/pubspec.yaml` and release workflows)
 **License:** MIT
 **Repo:** tv-viewer-app/tv_viewer (default branch: `master`)
 **Distribution:** GitHub Releases (Windows zip, Linux x86_64, Android APK + AAB), Docker Hub (`asummoner/tvviewerapp:latest`), Google Play, F-Droid (MR open), APKPure (pending), Samsung (pending)
-**Current release highlights:** Community Statistics page, timezone-based country detection, APKPure notify workflow
+**Current release highlights:** See the latest entry in `CHANGELOG.md`.
 **Supabase project:** `cdtxpefohpwtusmqengu`
 
 ## Build, Test, and Lint Commands
@@ -36,7 +36,7 @@ docker compose up                       # Run with persistent /data volume
 ### Flutter (Android)
 ```bash
 cd flutter_app
-flutter pub get
+flutter pub get --enforce-lockfile
 flutter test                            # Dart unit tests
 flutter build apk --release             # APK
 flutter build appbundle --release       # AAB for Play Store
@@ -49,14 +49,14 @@ flutter analyze                         # Lint (release-blocking in CI)
 |-------|------------|-------|
 | Desktop UI | CustomTkinter + ttkbootstrap | Fluent 2 dark theme |
 | Desktop player | VLC via python-vlc | No hardware-accel flags (instability) |
-| Mobile | Flutter 3.32 + Material 3 | `video_player` for video, `just_audio` + `audio_service` for radio/background playback |
+| Mobile | Flutter 3.44.4 + Material 3 | `video_player` for video, `just_audio` + `audio_service` for radio/background playback |
 | Web backend | FastAPI + uvicorn | Single-file `web/server.py` |
 | Web UI | Vanilla JS + HLS.js | `web/static/index.html` (~1500 LoC) |
 | Shared DB | Supabase (Postgres + PostgREST) | Anon key client-side, RLS-protected |
 | Analytics | Supabase `analytics_events` table | Opt-in only |
 | HTTP client | aiohttp (async) + requests | certifi CA bundle in Docker |
 | EPG | XMLTV (gzipped) from public sources | `utils/epg.py` |
-| Build | PyInstaller (desktop) / Flutter 3.32.0 / Docker buildx | Android uses Gradle 8.9, AGP 8.7.0, Kotlin 1.9.22 |
+| Build | PyInstaller (desktop) / Flutter 3.44.4 / Docker buildx | Android uses Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21 |
 | CI/CD | 28 GitHub Actions workflows | Release gate, store distribution, Docker publish, analytics and Supabase ops |
 
 ## Architecture
@@ -281,7 +281,7 @@ See session artifacts for detailed collaboration protocols and quality checklist
 **build-apk.yml** - Automated Flutter Android APK/AAB builds
 - **Triggers:** Manual dispatch (tag releases flow through `build.yml` / `release.yml`)
 - **Actions:** Builds signed APK + AAB, uploads artifacts, and can attach Android assets to GitHub Releases
-- **Uses:** Flutter 3.32.0, Java 17, Gradle 8.9, AGP 8.7.0, Kotlin 1.9.22
+- **Uses:** Flutter 3.44.4, Java 17, Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21
 - **Related store workflows:** `play-store-deploy.yml`, `fdroid-build.yml`, `apkpure-notify.yml`
 
 ### Creating New Workflows

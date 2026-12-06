@@ -53,7 +53,7 @@ Have an idea to make TV Viewer better?
 ### Prerequisites
 
 - **Python 3.12+** — for the Windows/Linux desktop app
-- **Flutter 3.x** — for the Android app
+- **Flutter 3.44.4 / Dart 3.12.2** — for the Android app and committed dependency lock
 - **VLC media player** — required for Windows video playback
 - **Git** — for version control
 

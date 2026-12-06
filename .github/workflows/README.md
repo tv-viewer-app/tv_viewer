@@ -2,6 +2,8 @@
 
 This directory contains automated CI/CD workflows for the TV Viewer project.
 
+**Current release path:** Push synchronized version metadata to `master`; `auto-release.yml` creates the tag and dispatches `release-gate.yml`, which runs validation before the canonical `build.yml` and `release.yml` publish assets. Do not create a competing tag manually. Consult those workflow files for current tool versions; the older examples below are legacy reference material.
+
 ## Workflows
 
 ### 1. `release.yml` - Automated Release Build

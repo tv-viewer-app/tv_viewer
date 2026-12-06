@@ -1,6 +1,6 @@
 {
   "id": "app.tvviewer.webos",
-  "version": "2.25.5",
+  "version": "2.26.0",
   "vendor": "TV Viewer",
   "type": "web",
   "main": "index.html",
