@@ -1,5 +1,38 @@
 # Changelog
 
+## [2.25.4] - 2026-10-13
+
+### Fixed
+- Optional Android crash telemetry selects the first stack frame instead of a
+  release-build banner, with URLs and file paths redacted.
+- Analytics reports show channel failures even when no crashes were recorded.
+- Performance reports include up to 50,000 recent events instead of only the
+  oldest 500, and label bounded crash samples accurately.
+
+## [2.25.3] - 2026-10-11
+
+### Fixed
+- Android analytics consent changes now apply immediately, discard queued
+  events on opt-out, and prevent failed in-flight uploads from restoring them.
+- Analytics reports no longer crash in the performance section; query
+  pagination, country fallback, and workflow failure propagation are corrected.
+
+### Changed
+- Settings and privacy disclosures explain optional playback analytics.
+
+## [2.25.2] - 2026-10-10
+
+### Changed
+- Community channel health reports and automatic playlist contributions now
+  require an explicit opt-in and are off by default.
+- Analytics remains separately opt-in and is off by default in Settings.
+- F-Droid metadata now explains the `NonFreeNet` and `Tracking` disclosures.
+- Added version-code-specific changelogs for all Android ABI builds.
+
+### Fixed
+- Corrected privacy disclosures to explain that URL hashes can be matched to
+  known streams and health reports can reveal checked or played channels.
+
 ## [2.25.1] - 2026-10-04
 
 ### Changed

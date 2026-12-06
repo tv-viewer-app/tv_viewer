@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-10-04T11:33:47.779188+00:00",
-  "total_channels": 21706,
-  "countries": 41,
-  "categories": 43,
+  "updated_at": "2026-12-06T14:55:51.359113+00:00",
+  "total_channels": 24905,
+  "countries": 67,
+  "categories": 47,
   "top_countries": [
-    {
-      "name": "France",
-      "count": 189
-    },
     {
       "name": "China",
       "count": 159
     },
     {
+      "name": "France",
+      "count": 110
+    },
+    {
       "name": "Brazil",
-      "count": 103
+      "count": 106
     },
     {
       "name": "CZ",
@@ -34,7 +34,7 @@
     },
     {
       "name": "Chile",
-      "count": 29
+      "count": 31
     },
     {
       "name": "AZ",
@@ -45,20 +45,28 @@
       "count": 25
     },
     {
+      "name": "CL",
+      "count": 25
+    },
+    {
       "name": "FI",
-      "count": 24
+      "count": 25
     },
     {
       "name": "ES",
       "count": 23
     },
     {
-      "name": "CL",
-      "count": 22
-    },
-    {
       "name": "Argentina",
       "count": 21
+    },
+    {
+      "name": "AU",
+      "count": 18
+    },
+    {
+      "name": "BY",
+      "count": 18
     },
     {
       "name": "Czech Republic",
@@ -69,82 +77,74 @@
       "count": 17
     },
     {
-      "name": "BY",
-      "count": 16
-    },
-    {
       "name": "FR",
-      "count": 16
+      "count": 17
     },
     {
       "name": "AL",
-      "count": 15
-    },
-    {
-      "name": "BE",
       "count": 15
     }
   ],
   "top_categories": [
     {
       "name": "Education",
-      "count": 383
+      "count": 357
     },
     {
       "name": "Documentary",
-      "count": 196
-    },
-    {
-      "name": "Entertainment",
-      "count": 137
+      "count": 220
     },
     {
       "name": "Culture",
-      "count": 44
+      "count": 59
+    },
+    {
+      "name": "Business",
+      "count": 47
     },
     {
       "name": "Czech Republic",
       "count": 42
     },
     {
-      "name": "Business",
-      "count": 33
-    },
-    {
-      "name": "Animation",
-      "count": 25
+      "name": "Animation;Kids",
+      "count": 38
     },
     {
       "name": "Comedy",
-      "count": 18
+      "count": 31
+    },
+    {
+      "name": "Animation",
+      "count": 28
+    },
+    {
+      "name": "Australia",
+      "count": 20
+    },
+    {
+      "name": "Cooking",
+      "count": 15
+    },
+    {
+      "name": "Auto",
+      "count": 14
+    },
+    {
+      "name": "Chile",
+      "count": 12
+    },
+    {
+      "name": "Classic",
+      "count": 12
+    },
+    {
+      "name": "Croatia",
+      "count": 11
     },
     {
       "name": "Azerbaijan",
       "count": 10
-    },
-    {
-      "name": "Chile",
-      "count": 9
-    },
-    {
-      "name": "Classic",
-      "count": 9
-    },
-    {
-      "name": "Auto",
-      "count": 8
-    },
-    {
-      "name": "Bulgaria",
-      "count": 8
-    },
-    {
-      "name": "Argentina",
-      "count": 7
-    },
-    {
-      "name": "Belarus",
-      "count": 6
     }
   ]
 }
