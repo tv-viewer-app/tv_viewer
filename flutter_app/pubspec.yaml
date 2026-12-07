@@ -40,7 +40,7 @@ dependencies:
   intl: ^0.20.2
   
   # Cryptography (SHA-256 hashing for analytics & shared DB)
-  crypto: ^3.0.3
+  crypto: ^3.0.8
   
   # Android-specific features
   wakelock_plus: ^1.2.0
