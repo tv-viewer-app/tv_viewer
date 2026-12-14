@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-11T22:41:51.584191+00:00",
-  "total_channels": 24981,
-  "countries": 67,
+  "updated_at": "2026-12-14T23:59:07.823108+00:00",
+  "total_channels": 25003,
+  "countries": 68,
   "categories": 47,
   "top_countries": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "name": "France",
-      "count": 109
+      "count": 108
     },
     {
       "name": "Brazil",
