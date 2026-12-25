@@ -110,6 +110,30 @@ OPTIONAL_PACKAGES = {
 }
 
 
+def check_vlc():
+    """Return actionable guidance if VLC's Python binding or native runtime fails."""
+    try:
+        __import__('vlc')
+    except ImportError:
+        return (
+            "python-vlc: Video playback will not work. "
+            "Install the Python binding with: pip install python-vlc. "
+            "Also ensure VLC media player is installed on your system."
+        )
+    except OSError:
+        # python-vlc loads native libraries at import time (#341). Do not
+        # echo loader details, which can contain private filesystem paths.
+        guidance = (
+            "python-vlc: Video playback will not work. "
+            "The native VLC libraries could not be loaded. "
+            "Install or repair VLC media player for your system and Python architecture"
+        )
+        if sys.platform == 'darwin':
+            guidance += " and place VLC.app in /Applications"
+        return guidance + ", then restart TV Viewer. Reinstalling python-vlc alone is not enough."
+    return None
+
+
 def check_requirements():
     """Check if all required packages are installed.
     
@@ -148,6 +172,11 @@ def check_requirements():
     
     # Check optional packages
     for import_name, (package_name, min_version, warning_msg) in OPTIONAL_PACKAGES.items():
+        if import_name == 'vlc':
+            vlc_warning = check_vlc()
+            if vlc_warning:
+                warnings.append(vlc_warning)
+            continue
         try:
             __import__(import_name)
         except ImportError:
@@ -311,6 +340,9 @@ def main():
     # Show warnings for optional packages
     for warning in warnings:
         print(f"Warning: {warning}")
+
+    if not any(warning.startswith("python-vlc:") for warning in warnings):
+        print("VLC library found")
     
     # Register cleanup on exit (flush analytics before exit)
     def _cleanup():
@@ -329,16 +361,6 @@ def main():
         cleanup_temp_files()
     
     atexit.register(_cleanup)
-    
-    # Check for VLC (already in optional packages but provide install hint)
-    try:
-        import vlc
-        print("VLC library found")
-    except ImportError:
-        print("Warning: python-vlc not installed.")
-        print("Install with: pip install python-vlc")
-        print("Also ensure VLC media player is installed on your system.")
-        print()
     
     # ── First-run consent dialog (Feature #140) ──────────────────────
     # Show before MainWindow creation so the user can decline and exit.

@@ -6,6 +6,7 @@ import '../models/channel.dart';
 import '../utils/error_handler.dart';
 import '../utils/logger_service.dart';
 import 'fmstream_service.dart';
+import 'settings_service.dart';
 import 'shared_db_service.dart';
 
 /// Service for fetching and parsing M3U playlists
@@ -267,7 +268,28 @@ class M3UService {
     }
   }
 
-  /// Fetch channels from all default repositories
+  /// Resolve the saved repository list, or defaults when not customized.
+  ///
+  /// An explicitly empty list is preserved. Adult sources are still opt-in,
+  /// and duplicate URLs are fetched only once, in their original order.
+  static Future<List<String>> resolveRepositories({
+    bool includeAdult = false,
+  }) async {
+    List<String> repos;
+    try {
+      final custom = await SettingsService.instance.getCustomRepos();
+      repos = List<String>.from(custom ?? defaultRepositories);
+    } catch (_) {
+      logger.warning('Failed to load custom repositories, using defaults');
+      repos = List<String>.from(defaultRepositories);
+    }
+    if (includeAdult) {
+      repos.addAll(adultRepositories);
+    }
+    return repos.toSet().toList();
+  }
+
+  /// Fetch channels from all configured repositories
   static Future<List<Channel>> fetchAllChannels({
     void Function(int current, int total)? onProgress,
     bool includeAdult = false,
@@ -290,10 +312,7 @@ class M3UService {
       logger.warning('Supabase channel fetch failed (falling back to M3U): $e');
     }
 
-    final repos = [...defaultRepositories];
-    if (includeAdult) {
-      repos.addAll(adultRepositories);
-    }
+    final repos = await resolveRepositories(includeAdult: includeAdult);
 
     logger.info('Fetching channels from ${repos.length} repositories (adult: $includeAdult)');
     
