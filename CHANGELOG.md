@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- Saved custom Android playlist repositories participate in refresh; explicitly
+  empty lists are preserved and duplicate URLs are fetched once (#342).
+- Missing native VLC libraries produce an actionable optional-playback warning
+  instead of crashing desktop startup preflight (#341).
+
 ## [2.26.0] - 2026-12-06
 
 ### Added

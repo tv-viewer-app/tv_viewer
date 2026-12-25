@@ -166,6 +166,14 @@ class SearchResults:
 
 # ========================== Issue Body Parser =============================
 
+def _form_value(value: str) -> str:
+    """Treat GitHub's optional-field placeholder as missing input."""
+    value = value.strip()
+    if value.strip("_* ").casefold() == "no response":
+        return ""
+    return value
+
+
 def parse_issue_body(body: str) -> ChannelRequest:
     """
     Parse a GitHub issue form body (markdown with ### headers).
@@ -211,7 +219,8 @@ def parse_issue_body(body: str) -> ChannelRequest:
     # --- Country ---
     for key in ("country / region", "country", "country/region", "region"):
         if key in sections:
-            raw = sections[key].strip().splitlines()[0].strip()
+            lines = sections[key].strip().splitlines()
+            raw = _form_value(lines[0]) if lines else ""
             req.country_raw = raw
             req.country_code = resolve_country_code(raw)
             break
@@ -221,11 +230,11 @@ def parse_issue_body(body: str) -> ChannelRequest:
                  "requested channels"):
         if key in sections:
             lines = sections[key].strip().splitlines()
-            req.channels = [
-                ln.strip().lstrip("-•*").strip()
-                for ln in lines
-                if ln.strip() and not ln.strip().startswith("<!--")
-            ]
+            req.channels = list(dict.fromkeys(
+                value for ln in lines
+                if not ln.strip().startswith("<!--")
+                if (value := _form_value(ln.strip().lstrip("-•*").strip()))
+            ))
             break
 
     # Cap at MAX_CHANNELS_PER_REQUEST
@@ -255,12 +264,11 @@ def parse_issue_body(body: str) -> ChannelRequest:
     # --- Notes ---
     for key in ("additional notes", "notes", "additional details"):
         if key in sections:
-            req.notes = sections[key].strip()
+            req.notes = _form_value(sections[key])
             break
 
     log.info(
-        "Parsed request: country=%s (%s), %d channels, %d genres",
-        req.country_raw, req.country_code,
+        "Parsed request: %d channels, %d genres",
         len(req.channels), len(req.genres),
     )
     return req
@@ -270,7 +278,7 @@ def resolve_country_code(raw: str) -> str:
     """
     Map a free-text country name to an ISO 3166-1 alpha-2 code.
 
-    Falls back to the raw string lowered if it looks like a 2-letter code.
+    Accepts ASCII 2-letter codes; unsupported input cannot become a URL path.
     """
     normalised = raw.strip().lower()
 
@@ -279,11 +287,11 @@ def resolve_country_code(raw: str) -> str:
         return COUNTRY_MAP[normalised]
 
     # Already a 2-letter code?
-    if len(normalised) == 2 and normalised.isalpha():
+    if re.fullmatch(r"[a-z]{2}", normalised):
         return normalised
 
-    log.warning("Could not map country '%s' to a code; using as-is.", raw)
-    return normalised
+    log.warning("Could not map country to a supported code.")
+    return ""
 
 
 # ========================== M3U Fetcher / Parser ==========================
@@ -423,12 +431,8 @@ def _normalise(name: str) -> str:
 
 def _name_matches(query: str, candidate: str) -> bool:
     """
-    Determine whether *query* fuzzy-matches *candidate*.
-
-    Strategy:
-      1. Exact normalised match
-      2. One is a substring of the other (after normalisation)
-      3. All significant tokens of the query appear in the candidate
+    Require an exact normalized identity, allowing number/quality variants.
+    Unrelated substring or token-overlap matches require manual review.
     """
     nq = _normalise(query)
     nc = _normalise(candidate)
@@ -440,16 +444,7 @@ def _name_matches(query: str, candidate: str) -> bool:
     if nq == nc:
         return True
 
-    # Substring (either direction)
-    if nq in nc or nc in nq:
-        return True
-
-    # Token-based: every token in the query must appear in the candidate
-    q_tokens = set(nq.split())
-    c_tokens = set(nc.split())
-    if q_tokens and q_tokens.issubset(c_tokens):
-        return True
-
+    # Similar names are not evidence of broadcaster identity.
     return False
 
 
