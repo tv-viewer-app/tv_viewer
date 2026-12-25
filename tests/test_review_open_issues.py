@@ -11,6 +11,13 @@ SPEC.loader.exec_module(review)
 
 
 class BacklogReviewTests(unittest.TestCase):
+    def setUp(self):
+        environment = patch.dict(
+            review.os.environ, {"GITHUB_ACTIONS": "false", "GITHUB_REPOSITORY": ""}
+        )
+        environment.start()
+        self.addCleanup(environment.stop)
+
     def issue(self, number=1, body="", title="", labels=()):
         return dict(number=number, body=body, title=title,
                     labels=[{"name": label} for label in labels])
