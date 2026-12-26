@@ -260,3 +260,76 @@ print(f"Channels: {len(channels)}")
 | Memory (10k channels) | < 200 MB |
 | CPU during scan | < 30% |
 | CPU during playback | < 10% (with HW accel) |
+# Privacy-safe analytics insights review
+
+`.github/workflows/analytics-report.yml` runs weekly (Monday 07:00 UTC) or
+manually on `master`. The legacy crash workflow now delegates to the same safe
+review instead of publishing raw crash issues. Both serialize through one
+concurrency group. No external AI service, database writes, auto-closing,
+merging, or releases are involved.
+
+**Deployment pending:** review `scripts/analytics_insights_proposed.sql` against
+the production schema before an administrator explicitly applies it. It proposes
+a new read-only, security-invoker RPC, executable only by `service_role`, and
+does not modify existing table privileges or RLS. The workflow never applies SQL.
+Without this RPC or trusted Actions secrets, live analysis is unavailable and
+no issues are created. Merge this PR before dispatching on `master`; this PR
+does not represent completed live analytics analysis.
+
+The RPC uses one snapshot of the last 7 complete UTC days and the preceding
+7 days. It projects only allowlisted platform, exact shipped app version and
+`perf_metric/stream_to_first_frame` numeric aggregates. A 200001-row sentinel
+detects the 200000-observation cap; malformed/out-of-range timings invalidate
+the entire review. The response is one bounded JSON envelope (at most 12
+groups), avoiding PostgREST row-page truncation. Each disclosed group needs at
+least 10 observations, including when thresholds are lowered. Raw `event_data`,
+device IDs, IPs, locations, channels, errors and stacks never leave the RPC.
+No raw artifacts are uploaded. The service-role credential exists only in
+the trusted Actions step environment; neither response bodies nor exceptions
+are logged. Do not run the legacy dashboard, retention/raw-monitor modes,
+`scripts/crash_monitor.py`, or `supabase-analytics.yml` for this review.
+
+Defaults and validated manual dispatch bounds:
+
+| Input | Default | Bounds |
+| --- | --- | --- |
+| `min_samples` | 100 per window | 10–100000 |
+| `relative_regression` | 0.25 (25%) | 0.05–5 |
+| `absolute_regression_ms` | 1000 ms | 100–60000 |
+| `min_active_days` | 3 per window | 1–7 |
+
+A latency issue requires **both** material increase thresholds and a difference
+greater than three estimated standard errors of the means. This heuristic is
+not a causal/significance claim: measurements can be correlated and selected.
+GitHub's latest non-draft, non-prerelease published release supplies the exact
+version (never `config.py` or a candidate tag). It must have shipped before the
+baseline window starts. New releases therefore wait for two complete comparable
+windows; missing/zero baselines, sparse data, no change or noisy changes create
+no issues. UTC client timestamps, delayed uploads, opt-in selection and changing
+network/source mix remain limitations even with complete bounded retrieval.
+
+Inspected instrumentation: mobile player emits latency once on successful
+playback, including source fallback; web `startStream` measures anew per source
+and emits once on `playing`. Only Android, iOS and web can generate findings;
+desktop instrumentation must be verified before enabling desktop findings.
+Comparisons stay within platform/version and never combine these timing contracts.
+The denominator is successful-play measurements, not users or attempts.
+Failure events can include failures after initial success and other
+client paths have different semantics; no matched terminal-outcome denominator
+is established. Reliability, activation and retention need reviewed event
+contracts/cohort denominators (and matured return windows) before they can
+produce insights. Exception `app_crash` counts do not confirm process termination.
+The reviewer explicitly skips these metrics rather than inventing rates or
+equating events/devices with users. Collection and opt-in behavior are unchanged.
+
+Before writes, the reviewer paginates open **and closed** issues (100/page,
+maximum 50 pages, abort on cap/error). Safe SHA-256 metric/platform/version
+markers and matching human issue evidence prevent duplicates. Existing closed
+evidence is not reopened; unchanged evidence adds no comments, and changed
+evidence updates only the single matching open managed issue body. No write is
+automatically retried after an uncertain response. Issues include windows,
+samples, baseline, limitations, a marked hypothesis, code areas, acceptance
+tests and a success metric; they assign no inferred severity or reproduction.
+
+Validate locally without credentials:
+`python -m pytest tests/test_analytics_insights.py -q`.
