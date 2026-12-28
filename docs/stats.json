@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T11:16:01.381284+00:00",
-  "total_channels": 25079,
-  "countries": 68,
+  "updated_at": "2026-12-28T15:12:13.455489+00:00",
+  "total_channels": 25120,
+  "countries": 69,
   "categories": 47,
   "top_countries": [
     {
@@ -9,12 +9,12 @@
       "count": 159
     },
     {
-      "name": "France",
-      "count": 107
-    },
-    {
       "name": "Brazil",
       "count": 106
+    },
+    {
+      "name": "France",
+      "count": 100
     },
     {
       "name": "CZ",
@@ -54,11 +54,15 @@
     },
     {
       "name": "ES",
-      "count": 23
+      "count": 24
     },
     {
       "name": "Argentina",
-      "count": 21
+      "count": 22
+    },
+    {
+      "name": "FR",
+      "count": 20
     },
     {
       "name": "AU",
@@ -74,10 +78,6 @@
     },
     {
       "name": "DK",
-      "count": 17
-    },
-    {
-      "name": "FR",
       "count": 17
     },
     {
