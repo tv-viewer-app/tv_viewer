@@ -1,44 +1,58 @@
-name: Analytics Report
+name: Analytics Insights Review
 
 on:
   schedule:
-    - cron: '0 7 * * 1'  # Weekly on Monday at 7 AM UTC (10 AM Israel)
+    - cron: '0 7 * * 1'
   workflow_dispatch:
+    inputs:
+      min_samples:
+        description: 'Minimum measurements per window (10-100000)'
+        default: '100'
+        type: string
+      relative_regression:
+        description: 'Minimum relative increase (0.05-5, 0.25 = 25%)'
+        default: '0.25'
+        type: string
+      absolute_regression_ms:
+        description: 'Minimum mean latency increase in ms (100-60000)'
+        default: '1000'
+        type: string
+      min_active_days:
+        description: 'Minimum observed UTC days per window (1-7)'
+        default: '3'
+        type: string
+  workflow_call:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: analytics-insights
+  cancel-in-progress: false
 
 jobs:
   report:
+    if: github.ref == 'refs/heads/master' && github.repository == 'tv-viewer-app/tv_viewer'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v7
-    
-    - uses: actions/setup-python@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        ref: master
+        persist-credentials: false
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
       with:
         python-version: '3.11'
-    
     - name: Install dependencies
       run: pip install requests
-
-    - name: Run analytics dashboard (7-day)
+    - name: Review safe aggregates and reconcile improvement issues
       env:
         SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-        SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      run: |
-        set -o pipefail
-        echo "## 📊 Weekly Analytics Report (last 7 days)" >> $GITHUB_STEP_SUMMARY
-        python scripts/analytics_dashboard.py --days 7 2>&1 | tee /tmp/report-7d.txt
-        echo '```' >> $GITHUB_STEP_SUMMARY
-        cat /tmp/report-7d.txt >> $GITHUB_STEP_SUMMARY
-        echo '```' >> $GITHUB_STEP_SUMMARY
-
-    - name: Run analytics dashboard (30-day)
-      env:
-        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-        SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      run: |
-        set -o pipefail
-        echo "## 📊 Monthly Trend (last 30 days)" >> $GITHUB_STEP_SUMMARY
-        python scripts/analytics_dashboard.py --days 30 2>&1 | tee /tmp/report-30d.txt
-        echo '```' >> $GITHUB_STEP_SUMMARY
-        cat /tmp/report-30d.txt >> $GITHUB_STEP_SUMMARY
-        echo '```' >> $GITHUB_STEP_SUMMARY
+        SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        GH_TOKEN: ${{ github.token }}
+        MIN_SAMPLES: ${{ inputs.min_samples }}
+        RELATIVE_REGRESSION: ${{ inputs.relative_regression }}
+        ABSOLUTE_REGRESSION_MS: ${{ inputs.absolute_regression_ms }}
+        MIN_ACTIVE_DAYS: ${{ inputs.min_active_days }}
+      run: python scripts/analytics_insights.py

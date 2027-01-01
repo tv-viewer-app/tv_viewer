@@ -1,15 +1,14 @@
 # =============================================================================
-# Crash Monitor — Auto-creates issues from crash analytics events
+# Compatibility entry point for aggregate-only review.
 # =============================================================================
-# Runs daily, queries Supabase analytics_events for app_crash type,
-# deduplicates by crash signature, and creates GitHub issues for new crashes.
+# Raw crash events are never fetched or published by this workflow.
 # =============================================================================
 
 name: Crash Monitor
 
 on:
   schedule:
-    - cron: '30 7 * * *'  # Daily at 7:30 AM UTC
+    - cron: '30 7 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,22 +17,6 @@ permissions:
 
 jobs:
   check-crashes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install requests
-
-      - name: Query crash events and create issues
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/crash_monitor.py
+    if: github.ref == 'refs/heads/master' && github.repository == 'tv-viewer-app/tv_viewer'
+    uses: tv-viewer-app/tv_viewer/.github/workflows/analytics-report.yml@master
+    secrets: inherit
